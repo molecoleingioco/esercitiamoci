@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Esercitiamoci con la biochimica</title>
+  <meta name="description" content="Gioco gratuito per studenti di biochimica: ricostruisci le vie di sintesi scegliendo i cofattori giusti. Dal triptofano alla serotonina e alla melatonina.">
+  <!-- Il gioco è condiviso solo con una community: chiede ai motori di ricerca di non mostrarlo -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="file.css">
+</head>
+<body>
+
+  <!-- Testata, visibile durante il gioco -->
+  <header class="testata scena" id="testata" hidden>
+    <div class="contenuto">
+      <button class="logo" id="vai-inizio" type="button" title="Torna alla schermata iniziale">Esercitiamoci con la biochimica</button>
+      <!-- Tappe, riempite dallo script -->
+      <nav class="menu" id="menu" aria-label="Tappe del gioco"></nav>
+      <p class="punteggio">Al primo tentativo: <strong id="punti">0</strong> su <span id="totale">0</span></p>
+    </div>
+  </header>
+
+  <main>
+    <!-- Schermata iniziale -->
+    <section id="inizio">
+      <div class="scena">
+        <div class="contenuto apertura">
+          <div>
+            <h1 id="titolo-inizio" tabindex="-1">Esercitiamoci con la biochimica</h1>
+            <p>Segui una molecola mentre si trasforma: dal triptofano alla serotonina, fino alla melatonina.</p>
+            <button class="avanti" id="gioca" type="button">Inizia a giocare</button>
+            <p class="regole">Dopo ogni risposta esatta scopri una curiosità. Il punto va a chi indovina al primo tentativo.</p>
+          </div>
+          <figure class="metamorfosi">
+            <div id="metamorfosi"></div>
+            <figcaption id="nome-metamorfosi"></figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="contenuto tappe">
+        <h2>Scegli una tappa</h2>
+        <ol class="mappa" id="mappa"></ol>
+      </div>
+      <noscript><p class="contenuto">Per giocare devi attivare JavaScript nel browser.</p></noscript>
+    </section>
+
+    <!-- Scena: titolo e schema della via -->
+    <div class="scena" id="scena" hidden>
+      <div class="contenuto">
+        <h1 id="titolo-via" tabindex="-1"></h1>
+        <p class="intro" id="intro-via"></p>
+        <!-- Molecole e reazioni, riempito dallo script -->
+        <ol class="via" id="via" aria-label="Schema della via di sintesi"></ol>
+      </div>
+    </div>
+
+    <div class="contenuto corpo" id="corpo" hidden>
+    <!-- Domanda del passaggio in corso -->
+    <section class="domanda" id="domanda" aria-labelledby="titolo-passaggio">
+      <div class="avanzamento">
+        <span id="conta-domande"></span>
+        <span class="passi" id="passi" aria-hidden="true"></span>
+      </div>
+      <div>
+        <h2 id="titolo-passaggio" tabindex="-1"></h2>
+        <p id="descrizione"></p>
+        <p class="quesito" id="quesito"></p>
+        <p class="suggerimento">Clicca sui termini sottolineati per leggere che cosa sono.</p>
+      </div>
+      <div class="opzioni" id="opzioni"></div>
+      <div class="riscontro" id="riscontro" role="status"></div>
+      <button class="avanti" id="avanti" type="button" hidden></button>
+    </section>
+
+    <!-- Riepilogo finale -->
+    <section class="finale" id="finale" hidden>
+      <p class="stelle" id="stelle" role="img"></p>
+      <h2 id="titolo-finale" tabindex="-1"></h2>
+      <p id="testo-finale"></p>
+      <ul id="ripasso"></ul>
+      <button class="avanti" id="apri-recap" type="button"></button>
+      <button class="avanti" id="prossima-via" type="button"></button>
+      <button class="avanti secondario" id="rigioca" type="button">Gioca di nuovo</button>
+    </section>
+
+    <!-- Pagina di approfondimento, si apre dal riepilogo -->
+    <section class="recap" id="recap" hidden>
+      <div id="testo-recap"></div>
+      <button class="avanti" id="recap-prossima" type="button"></button>
+      <button class="avanti secondario" id="chiudi-recap" type="button">Torna al riepilogo</button>
+    </section>
+    </div>
+  </main>
+
+  <!-- Riquadro del glossario -->
+  <dialog class="voce" id="voce" aria-labelledby="titolo-voce">
+    <h2 id="titolo-voce" tabindex="-1"></h2>
+    <figure class="struttura" id="struttura-voce">
+      <figcaption>Formula di struttura</figcaption>
+      <div id="disegno-voce"></div>
+      <p id="verde-voce"></p>
+    </figure>
+    <p class="formula" id="formula-voce"></p>
+    <p id="testo-voce"></p>
+    <button class="avanti" id="chiudi-voce" type="button">Chiudi</button>
+  </dialog>
+
+  <footer class="contenuto">
+    <p>Gioco didattico gratuito per studenti di biochimica.</p>
+  </footer>
+
+  <script>
+    /* =====================================================
+       1. CONTENUTI
+       VIE contiene una voce per ogni via di sintesi.
+       Per aggiungere un passaggio: una molecola in "molecole"
+       e un oggetto in "passaggi". Il passaggio n porta dalla
+       molecola n alla molecola n+1.
+       "bonus" è facoltativo: è la curiosità o il consiglio che compare
+       dopo la risposta esatta. Può avere una "fonte"
+       (o un elenco di fonti).
+       Un passaggio può avere "tripletta" al posto di "opzioni":
+       in quel caso il giocatore compone un codone con le 4 basi.
+       "recap" è facoltativo: è la pagina di approfondimento che
+       si apre alla fine della via.
+       ===================================================== */
+    const VIE = [
+      {
+        menu: "Serotonina",
+        breve: "Scegli i cofattori giusti e trasforma il triptofano in un neurotrasmettitore.",
+        titolo: "Sintesi della serotonina",
+        intro: "Dal triptofano alla serotonina: a ogni reazione scegli i cofattori di cui l'enzima ha bisogno.",
+
+        // Gruppi da disegnare sullo scheletro indolico:
+        // c5 = gruppo sul carbonio 5 ("", "HO" o "H₃CO"), cooh = carbossile, acetile = acetile sull'azoto
+        molecole: [
+          { nome: "Triptofano", sigla: "Trp", c5: "", cooh: true },
+          { nome: "5-idrossitriptofano", sigla: "5-HTP", c5: "HO", cooh: true },
+          { nome: "Serotonina", sigla: "5-HT", c5: "HO" }
+        ],
+
+        passaggi: [
+          {
+            nome: "Idrossilazione",
+            nota: "fase limitante",
+            enzima: "Triptofano idrossilasi",
+            siglaEnzima: "TPH",
+            descrizione: "La triptofano idrossilasi (TPH) aggiunge un gruppo –OH al carbonio 5 dell'anello indolico. È la reazione più lenta, quella che regola la velocità dell'intera via.",
+            quesito: "Quali cofattori servono alla TPH?",
+            cofattore: "BH4 + Fe²⁺",
+            opzioni: [
+              {
+                testo: "Tetraidrobiopterina (BH4) e ferro (Fe²⁺)",
+                corretta: true,
+                spiegazione: "La BH4 cede gli elettroni e il ferro nel sito attivo attiva l'ossigeno molecolare (O₂), che è un substrato della reazione. Un atomo di ossigeno finisce sul triptofano, che diventa 5-HTP."
+              },
+              {
+                testo: "Piridossalfosfato (PLP) e magnesio (Mg²⁺)",
+                spiegazione: "Il PLP, derivato dalla vitamina B6, lavora sul gruppo amminico: serve in transaminazioni e decarbossilazioni degli amminoacidi. Qui si deve ossidare un anello aromatico."
+              },
+              {
+                testo: "Tiamina pirofosfato (TPP) e magnesio (Mg²⁺)",
+                spiegazione: "La TPP, derivata dalla vitamina B1, serve per esempio a decarbossilare gli α-chetoacidi, come il piruvato. Qui invece serve un donatore di elettroni per attivare l'ossigeno."
+              }
+            ],
+            bonus: {
+              titolo: "Integratori di triptofano",
+              testo: [
+                "Benefici: alcuni studi indicano un modesto miglioramento del sonno e dell'umore, ma sono pochi e i risultati non sono definitivi.",
+                "Controindicazioni: non vanno associati ad antidepressivi (SSRI, SNRI, triciclici, inibitori delle MAO) né all'iperico, perché insieme possono causare la sindrome serotoninergica. Non vanno associati nemmeno ai sedativi, perché ne potenziano l'effetto. In gravidanza e allattamento vanno evitati, salvo indicazione del medico.",
+                "Effetti indesiderati: sonnolenza, mal di testa, nausea e disturbi intestinali. Prima di assumerli, chiedi al medico o al farmacista."
+              ],
+              fonte: [
+                { testo: "MedlinePlus, L-Tryptophan (sicurezza)", url: "https://medlineplus.gov/druginfo/natural/326.html" },
+                { testo: "Sutanto et al., Nutrition Reviews, 2022 (sonno)", url: "https://pubmed.ncbi.nlm.nih.gov/33942088/" },
+                { testo: "Kikuchi et al., Journal of Dietary Supplements, 2021 (umore)", url: "https://pubmed.ncbi.nlm.nih.gov/32272859/" }
+              ]
+            }
+          },
+          {
+            nome: "Decarbossilazione",
+            nota: "",
+            enzima: "Decarbossilasi degli amminoacidi aromatici",
+            siglaEnzima: "AADC",
+            descrizione: "La decarbossilasi degli L-amminoacidi aromatici (AADC) rimuove il gruppo carbossilico del 5-HTP, che si libera come CO₂. Resta un'ammina: la serotonina.",
+            quesito: "Quale cofattore serve alla AADC?",
+            cofattore: "PLP (vit. B6)",
+            opzioni: [
+              {
+                testo: "Piridossalfosfato (PLP), dalla vitamina B6",
+                corretta: true,
+                spiegazione: "Il PLP forma una base di Schiff con il gruppo amminico del 5-HTP e stabilizza la carica negativa che si crea quando si stacca la CO₂."
+              },
+              {
+                testo: "Tiamina pirofosfato (TPP), dalla vitamina B1",
+                spiegazione: "Anche la TPP partecipa a decarbossilazioni, ma di α-chetoacidi. Il 5-HTP è un amminoacido: serve un cofattore che si leghi al suo gruppo amminico."
+              },
+              {
+                testo: "Flavina adenina dinucleotide (FAD), dalla vitamina B2",
+                spiegazione: "Il FAD trasporta elettroni nelle reazioni redox. Qui non c'è un'ossidazione: si stacca soltanto una molecola di CO₂."
+              }
+            ],
+            bonus: {
+              titolo: "Muoviti, meglio se all'aperto",
+              testo: "Alcune abitudini possono favorire la produzione di serotonina da parte dell'organismo. Le più studiate sono l'attività fisica regolare e l'esposizione alla luce del giorno: una camminata a passo svelto all'aperto le unisce.",
+              fonte: { testo: "Young, Journal of Psychiatry & Neuroscience, 2007", url: "https://pubmed.ncbi.nlm.nih.gov/18043762/" }
+            }
+          },
+          {
+            // Domanda di ragionamento: non aggiunge una reazione allo schema
+            nome: "Ora ragiona",
+            descrizione: "Immagina una persona con una forte carenza di vitamina B6. Guarda lo schema in alto: hai già tutto quello che serve per rispondere.",
+            quesito: "Che cosa succede alla sintesi della serotonina?",
+            opzioni: [
+              {
+                testo: "Il 5-HTP si forma, ma diventa serotonina più lentamente",
+                corretta: true,
+                spiegazione: "Dalla vitamina B6 si ricava il PLP, il cofattore della AADC. Se scarseggia rallenta il secondo passaggio: si forma meno serotonina e il 5-HTP tende ad accumularsi. Il primo passaggio non è colpito direttamente, perché la TPH usa BH4 e ferro."
+              },
+              {
+                testo: "Il triptofano non riesce più a diventare 5-HTP",
+                spiegazione: "Questo succederebbe se mancasse la BH4, che serve alla TPH nel primo passaggio. Cerca nello schema quale enzima dipende dalla vitamina B6."
+              },
+              {
+                testo: "Nulla: un'altra vitamina B prende il posto della B6",
+                spiegazione: "I cofattori non sono intercambiabili: ognuno ha una struttura adatta al suo enzima e a una certa reazione. La TPP (vitamina B1), per esempio, non può fare il lavoro del PLP."
+              }
+            ],
+            riepilogo: "senza vitamina B6 manca il PLP, la AADC rallenta e si forma meno serotonina",
+            bonus: {
+              titolo: "Un effetto domino",
+              testo: "Nei ratti con carenza di vitamina B6 i ricercatori hanno trovato meno serotonina nell'ipotalamo, e anche la ghiandola pineale produceva meno melatonina. Perché proprio la melatonina? Lo scoprirai nella terza tappa.",
+              fonte: { testo: "Dakshinamurti et al., Neuroscience & Biobehavioral Reviews, 1988", url: "https://pubmed.ncbi.nlm.nih.gov/3067155/" }
+            }
+          }
+        ],
+
+        recap: {
+          pulsante: "A cosa serve la serotonina?",
+          titolo: "La serotonina: funzioni e patologie",
+          intro: "Hai ricostruito la sua sintesi. Ora vediamo che cosa fa nell'organismo e perché la si studia in alcune malattie.",
+          sezioni: [
+            {
+              titolo: "Che cosa fa",
+              paragrafi: [
+                "Nel sistema nervoso centrale la serotonina è prodotta soprattutto dai neuroni dei nuclei del rafe, nel tronco encefalico. Da lì raggiunge quasi tutto il cervello e contribuisce a regolare umore, sonno, appetito, dolore e memoria.",
+                "La maggior parte della serotonina, circa il 90%, si trova però fuori dal cervello: la producono le cellule enterocromaffini dell'intestino, dove regola la motilità. Una parte è immagazzinata nelle piastrine e partecipa alla coagulazione. Questa serotonina non attraversa la barriera ematoencefalica, quindi il cervello deve sintetizzare la propria a partire dal triptofano."
+              ]
+            },
+            {
+              titolo: "Malattia di Parkinson",
+              paragrafi: [
+                "Il Parkinson è noto per la perdita dei neuroni dopaminergici, ma può colpire anche quelli serotoninergici del rafe. Questa alterazione è stata associata a sintomi non motori, come depressione e disturbi del sonno.",
+                "C'è un legame con la via che hai appena studiato: i neuroni serotoninergici possiedono la AADC, che può convertire in dopamina anche la levodopa, il farmaco più usato. Non sanno però regolarne bene il rilascio, e questo può contribuire ai movimenti involontari (discinesie) che compaiono con la terapia."
+              ]
+            },
+            {
+              titolo: "Malattia di Alzheimer",
+              paragrafi: [
+                "Nell'Alzheimer si osservano meno neuroni serotoninergici nel rafe e livelli più bassi di serotonina. Il rafe è anche una delle prime regioni in cui si accumula la proteina tau alterata.",
+                "Queste alterazioni potrebbero contribuire ai disturbi dell'umore e della memoria. Si studia se gli antidepressivi SSRI, che aumentano la serotonina disponibile nelle sinapsi, possano influire sulla malattia, ma un beneficio sulle capacità cognitive non è dimostrato."
+              ]
+            },
+            {
+              titolo: "Cancro",
+              paragrafi: [
+                "Alcuni tumori neuroendocrini producono serotonina in eccesso e possono causare la sindrome da carcinoide, con diarrea e arrossamenti del viso. Per la diagnosi si misura nelle urine il 5-HIAA, il suo principale prodotto di degradazione. Contro la diarrea si può usare il telotristat, che inibisce la TPH: proprio l'enzima del primo passaggio.",
+                "In altri tumori il ruolo della serotonina è ancora discusso. In laboratorio può stimolare la crescita delle cellule tumorali e aiutarle a sfuggire al sistema immunitario, ma l'effetto cambia con la dose, il recettore e il tipo di tumore."
+              ]
+            }
+          ],
+          nota: "Un'alterazione della serotonina associata a una malattia non ne è per forza la causa. Queste informazioni hanno scopo didattico e non sostituiscono il parere del medico.",
+          fonti: [
+            { testo: "The serotonin signaling system (funzioni)", url: "https://pubmed.ncbi.nlm.nih.gov/17241888/" },
+            { testo: "Dysregulation of serotonergic neurotransmission in Parkinson disease (2025)", url: "https://pubmed.ncbi.nlm.nih.gov/39988096/" },
+            { testo: "Raphe–Hippocampal Circuits and Their Deficits in Alzheimer's Disease (2025)", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11818420/" },
+            { testo: "Serotonin Pathway in Cancer", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7865972/" }
+          ]
+        }
+      },
+      {
+        // Attività sul codice genetico: "codone" cambia lo schema in alto
+        menu: "Codone del Trp",
+        breve: "Componi la tripletta con le quattro basi e scopri come la cellula la legge.",
+        invito: "Un passo indietro: il codone del triptofano",
+        titolo: "Dal codice genetico al triptofano",
+        intro: "Il triptofano è il punto di partenza della serotonina. Ma come fa la cellula a inserirlo in una proteina?",
+        fine: "Codone decifrato",
+        codone: { mRNA: "UGG", anticodone: "ACC" },
+        molecole: [{ nome: "Triptofano", sigla: "Trp", c5: "", cooh: true }],
+
+        passaggi: [
+          {
+            nome: "La tripletta",
+            descrizione: "Le istruzioni per costruire una proteina arrivano al ribosoma sull'mRNA, che si legge a gruppi di tre basi azotate: i codoni. Quasi tutti gli amminoacidi hanno più di un codone; il triptofano ne ha uno solo.",
+            quesito: "Quali basi formano il codone del triptofano? Scegline tre, in ordine da 5′ a 3′: la stessa base può ripetersi.",
+            tripletta: "UGG",
+            indizi: [
+              "Indizio: la prima base è una pirimidina che si trova nell'RNA ma non nel DNA.",
+              "Indizio: la seconda e la terza base sono uguali. È la purina che si appaia con la citosina."
+            ],
+            spiegazione: "UGG è l'unico codone del triptofano. Nel gene, sul filamento codificante del DNA, la stessa tripletta si scrive TGG: nell'RNA l'uracile (U) prende il posto della timina (T).",
+            approfondisci: true,   // dopo la risposta propone la pagina "recap"
+            riepilogo: "DNA (filamento codificante) TGG → mRNA UGG → Trp",
+            bonus: {
+              titolo: "Perché il triptofano è la W?",
+              testo: "Nelle sequenze delle proteine ogni amminoacido ha una lettera. La T era già della treonina, così per il triptofano si scelse la W: una lettera larga e ingombrante, che ricorda il suo doppio anello.",
+              fonte: { testo: "IUPAC-IUB, One-Letter System for Amino Acids", url: "https://iupac.qmul.ac.uk/AminoAcid/A2021.html" }
+            }
+          },
+          {
+            nome: "Il legame tra codone e anticodone",
+            descrizione: "Nel ribosoma entra il tRNA che trasporta il triptofano. Il suo anticodone, 3′-ACC-5′, si appaia con il codone 5′-UGG-3′: A con U e C con G.",
+            quesito: "Che tipo di legame unisce le basi appaiate?",
+            opzioni: [
+              {
+                testo: "Legami a idrogeno",
+                corretta: true,
+                spiegazione: "Se ne formano due tra U e A e tre in ogni coppia G–C: otto in tutto. Presi uno per uno sono deboli, ma insieme tengono il tRNA al posto giusto. Poi si rompono facilmente e il tRNA può staccarsi, dopo aver ceduto il triptofano alla proteina."
+              },
+              {
+                testo: "Legami peptidici",
+                spiegazione: "Il legame peptidico è covalente e unisce due amminoacidi. Si forma subito dopo, quando il triptofano viene aggiunto alla proteina in crescita. Qui invece si incontrano delle basi azotate."
+              },
+              {
+                testo: "Legami fosfodiesterici",
+                spiegazione: "Il legame fosfodiesterico è covalente e unisce i nucleotidi uno dopo l'altro nello stesso filamento. Qui si incontrano due molecole di RNA diverse, che poi devono potersi separare."
+              }
+            ],
+            riepilogo: "codone 5′-UGG-3′ e anticodone 3′-ACC-5′, uniti da otto legami a idrogeno",
+            bonus: {
+              titolo: "Raro, ma si fa vedere",
+              testo: "Il triptofano è uno degli amminoacidi meno frequenti nelle proteine, ma è quello che assorbe di più la luce ultravioletta a 280 nanometri, grazie al suo anello indolico. In laboratorio si usa questa proprietà per misurare quanta proteina c'è in una soluzione.",
+              fonte: { testo: "Pace et al., Protein Science, 1995", url: "https://pubmed.ncbi.nlm.nih.gov/8563639/" }
+            }
+          },
+          {
+            // Domanda di ragionamento
+            nome: "Ora ragiona",
+            descrizione: "Una mutazione cambia una sola base: nell'mRNA il codone UGG diventa UGA. Un dato utile: UAA, UAG e UGA non corrispondono a nessun amminoacido, sono i codoni di stop.",
+            quesito: "Che cosa succede alla proteina?",
+            opzioni: [
+              {
+                testo: "Si interrompe in quel punto e resta più corta",
+                corretta: true,
+                spiegazione: "Il ribosoma incontra UGA e si ferma: la proteina viene rilasciata senza la parte che manca, e di solito non funziona. Si chiama mutazione nonsenso. Nel gene è bastato che TGG diventasse TGA."
+              },
+              {
+                testo: "Ha un altro amminoacido al posto del triptofano",
+                spiegazione: "Succede con altre mutazioni: se UGG diventa CGG, per esempio, entra l'arginina. Si chiamano mutazioni missenso. Controlla però che cosa indica UGA."
+              },
+              {
+                testo: "Resta uguale, perché la terza base non conta",
+                spiegazione: "Per molti amminoacidi cambiare la terza base non ha effetto, perché hanno più codoni. Il triptofano ne ha uno solo: se UGG cambia, il triptofano non c'è più."
+              }
+            ],
+            riepilogo: "se UGG diventa UGA, un codone di stop, la proteina si interrompe",
+            bonus: {
+              titolo: "Uno stop che non vale per tutti",
+              testo: "Nei mitocondri dei vertebrati, quindi anche nei nostri, UGA non è uno stop: viene letto proprio come triptofano. Lo stesso codone, nella stessa cellula, può avere due significati diversi. Il codice genetico è quasi universale, non del tutto.",
+              fonte: { testo: "NCBI, The Genetic Codes", url: "https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi" }
+            }
+          }
+        ],
+
+        // Si può aprire prima della domanda sul legame: qui non nominare i tipi di legame
+        recap: {
+          pulsante: "Vuoi saperne di più sul codice genetico?",
+          titolo: "Il codice genetico in azione",
+          intro: "Un piccolo frammento di DNA, la sua copia in RNA e il peptide che prende forma: segui la colonna evidenziata, è il triptofano.",
+          sezioni: [
+            {
+              titolo: "Dal gene al peptide",
+              frammento: "ATGGCTTGGAAA",   // filamento codificante, da 5′ a 3′
+              paragrafi: [
+                "Nella trascrizione uno dei due filamenti del DNA, lo stampo, viene copiato in mRNA. La copia ha la stessa sequenza dell'altro filamento, detto codificante, con l'uracile al posto della timina: TGG diventa UGG.",
+                "Nella traduzione il ribosoma scorre sull'mRNA un codone alla volta. Nel disegno il tRNA con la metionina e l'alanina è già al suo posto e il tRNA del triptofano è appena entrato: il peptide sta per passare sul triptofano e allungarsi. Poi toccherà alla lisina (AAA)."
+              ]
+            },
+            {
+              titolo: "Perché proprio tre basi?",
+              paragrafi: [
+                "È una questione di numeri. Con 4 basi, i gruppi di una base sarebbero solo 4 e quelli di due basi 16: troppo pochi per 20 amminoacidi. Con tre basi le combinazioni sono 4 × 4 × 4 = 64, più che sufficienti."
+              ]
+            },
+            {
+              titolo: "Un codice con i sinonimi",
+              paragrafi: [
+                "Dei 64 codoni, 61 indicano un amminoacido e 3 (UAA, UAG, UGA) sono segnali di stop. Leucina, serina e arginina hanno ben sei codoni ciascuna. Metionina e triptofano ne hanno uno solo.",
+                "I sinonimi proteggono dagli errori: spesso, se cambia la terza base, l'amminoacido resta lo stesso. Per il triptofano questa protezione non c'è: qualunque cambiamento di UGG porta a un altro amminoacido o a uno stop."
+              ]
+            },
+            {
+              titolo: "Come è stato decifrato",
+              paragrafi: [
+                "Nel 1961 Marshall Nirenberg e Heinrich Matthaei misero in provetta un RNA fatto solo di uracile e ottennero una catena di sola fenilalanina: UUU era il primo codone decifrato. In pochi anni furono letti tutti gli altri. Nel 1968 Nirenberg, Har Gobind Khorana e Robert Holley ricevettero il premio Nobel per la medicina."
+              ]
+            }
+          ],
+          nota: "Il frammento è inventato a scopo didattico e il disegno è semplificato: un gene vero è molto più lungo, e nelle nostre cellule l'mRNA viene anche modificato prima di essere tradotto.",
+          fonti: [
+            { testo: "NCBI, The Genetic Codes", url: "https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi" },
+            { testo: "The Nobel Prize in Physiology or Medicine 1968", url: "https://www.nobelprize.org/prizes/medicine/1968/summary/" }
+          ]
+        }
+      },
+      {
+        menu: "Melatonina",
+        breve: "Due reazioni e la serotonina diventa l'ormone della notte.",
+        titolo: "Sintesi della melatonina",
+        intro: "Nella ghiandola pineale la serotonina diventa melatonina in due reazioni.",
+
+        molecole: [
+          { nome: "Serotonina", sigla: "5-HT", c5: "HO" },
+          { nome: "N-acetilserotonina", sigla: "NAS", c5: "HO", acetile: true },
+          { nome: "Melatonina", sigla: "MLT", c5: "H₃CO", acetile: true }
+        ],
+
+        passaggi: [
+          {
+            nome: "N-acetilazione",
+            nota: "",
+            enzima: "Serotonina N-acetiltransferasi",
+            siglaEnzima: "AANAT",
+            descrizione: "La serotonina N-acetiltransferasi (AANAT) lega un gruppo acetile all'azoto della catena laterale. La sua attività sale di notte e cala con la luce: è lei a dare alla melatonina il ritmo giorno-notte.",
+            quesito: "Quale cofattore serve alla AANAT?",
+            cofattore: "Acetil-CoA",
+            opzioni: [
+              {
+                testo: "Acetil-coenzima A (acetil-CoA)",
+                corretta: true,
+                spiegazione: "L'acetil-CoA cede il suo gruppo acetile all'azoto della serotonina e si libera come CoA-SH. Poiché si consuma nella reazione, è più preciso chiamarlo cosubstrato."
+              },
+              {
+                testo: "S-adenosilmetionina (SAM)",
+                spiegazione: "La SAM dona gruppi metile (–CH₃). Qui si deve trasferire un gruppo acetile (–CO–CH₃)."
+              },
+              {
+                testo: "Biotina (vitamina B7)",
+                spiegazione: "La biotina trasporta CO₂ nelle carbossilazioni, per esempio quella del piruvato. Qui si deve trasferire un gruppo acetile."
+              }
+            ],
+            bonus: {
+              titolo: "La melatonina nel piatto",
+              testo: "La melatonina non si trova solo nella ghiandola pineale: è presente anche in molti alimenti. Tra i vegetali spiccano la frutta a guscio, soprattutto i pistacchi, e alcuni funghi; tra gli alimenti animali, uova e pesce. Le quantità misurate cambiano molto da uno studio all'altro.",
+              fonte: { testo: "Meng et al., Nutrients, 2017", url: "https://doi.org/10.3390/nu9040367" }
+            }
+          },
+          {
+            nome: "O-metilazione",
+            nota: "",
+            enzima: "Acetilserotonina O-metiltransferasi",
+            siglaEnzima: "ASMT",
+            descrizione: "L'acetilserotonina O-metiltransferasi (ASMT, chiamata anche HIOMT) aggiunge un gruppo metile all'ossigeno legato al carbonio 5. Il gruppo –OH diventa –OCH₃ e si ottiene la melatonina.",
+            quesito: "Quale cofattore serve alla ASMT?",
+            cofattore: "SAM",
+            opzioni: [
+              {
+                testo: "S-adenosilmetionina (SAM)",
+                corretta: true,
+                spiegazione: "La SAM cede il suo gruppo metile all'ossigeno della N-acetilserotonina e diventa S-adenosilomocisteina (SAH). Anche la SAM si consuma, quindi è un cosubstrato."
+              },
+              {
+                testo: "Acetil-coenzima A (acetil-CoA)",
+                spiegazione: "L'acetil-CoA ha già fatto la sua parte nel passaggio precedente, donando l'acetile. Qui serve un donatore di metili."
+              },
+              {
+                testo: "Tetraidrofolato (THF), dalla vitamina B9",
+                spiegazione: "I folati trasportano unità monocarboniose e aiutano a rigenerare la metionina, da cui si forma la SAM. Il metile che arriva alla ASMT, però, non viene ceduto direttamente dal folato."
+              }
+            ],
+            bonus: {
+              titolo: "Il latte della notte",
+              testo: "Anche il latte materno è una fonte naturale di melatonina: la sua concentrazione aumenta nelle ore notturne, con un picco intorno alle 3. In uno studio su 98 madri, a quell'ora il latte ne conteneva circa 20-29 picogrammi per millilitro, con i valori più alti nel colostro, il latte dei primi giorni.",
+              fonte: {
+                testo: "Qin et al., Scientific Reports, 2019",
+                url: "https://doi.org/10.1038/s41598-019-54530-2"
+              }
+            }
+          },
+          {
+            // Domanda di ragionamento: non aggiunge una reazione allo schema
+            nome: "Ora ragiona",
+            descrizione: "È notte e resti a lungo davanti a una luce intensa. Ripensa al primo passaggio: uno dei due enzimi segue il ritmo del giorno e della notte.",
+            quesito: "Che cosa succede alla sintesi della melatonina?",
+            opzioni: [
+              {
+                testo: "La AANAT diventa meno attiva e si forma meno melatonina",
+                corretta: true,
+                spiegazione: "Gli occhi avvisano l'orologio biologico che c'è luce, e il segnale che di notte tiene attiva la AANAT si interrompe. L'enzima cala in fretta e si forma meno N-acetilserotonina, quindi anche meno melatonina. La serotonina di partenza c'è: a mancare è il segnale della notte."
+              },
+              {
+                testo: "La luce consuma la SAM e la ASMT non può più lavorare",
+                spiegazione: "La luce non consuma la SAM, che la cellula continua a produrre. Agisce prima, sull'enzima la cui attività sale di notte e cala con la luce."
+              },
+              {
+                testo: "La ghiandola pineale è stimolata e produce più melatonina",
+                spiegazione: "È il contrario: la melatonina è il segnale del buio. Pensa a come cambia con la luce l'attività dell'enzima del primo passaggio."
+              }
+            ],
+            riepilogo: "la luce di notte riduce l'attività della AANAT e si forma meno melatonina",
+            bonus: {
+              titolo: "Basta la luce di casa",
+              testo: "Non serve un faro. In uno studio su 116 giovani adulti, chi passava le ore prima di dormire con la normale luce di una stanza iniziava a produrre melatonina più tardi di chi stava in penombra, e la produzione durava circa 90 minuti in meno. Abbassare le luci la sera aiuta il corpo a capire che è notte.",
+              fonte: { testo: "Gooley et al., Journal of Clinical Endocrinology & Metabolism, 2011", url: "https://pubmed.ncbi.nlm.nih.gov/21193540/" }
+            }
+          }
+        ],
+
+        recap: {
+          pulsante: "A cosa serve la melatonina?",
+          titolo: "La melatonina: funzioni e patologie",
+          intro: "Dalla serotonina hai ottenuto un ormone. Ora vediamo che cosa fa nell'organismo e perché lo si studia in alcune malattie.",
+          sezioni: [
+            {
+              titolo: "Che cosa fa",
+              paragrafi: [
+                "La melatonina è un ormone prodotto soprattutto dalla ghiandola pineale quando è buio. La produzione è comandata dal nucleo soprachiasmatico dell'ipotalamo, l'orologio biologico centrale: la luce la blocca, il buio la favorisce.",
+                "Più che far addormentare, segnala all'organismo che è notte e aiuta a sincronizzare i ritmi circadiani, compreso quello di sonno e veglia. Agisce soprattutto attraverso due recettori accoppiati a proteine G, MT1 e MT2, e partecipa anche alla regolazione delle difese immunitarie, del glucosio e della funzione della retina."
+              ]
+            },
+            {
+              titolo: "Malattia di Parkinson",
+              paragrafi: [
+                "I disturbi del sonno sono frequenti nel Parkinson e possono comparire anche anni prima dei sintomi motori. Un esempio è il disturbo comportamentale del sonno REM, in cui la persona si muove mentre sogna.",
+                "In piccoli studi clinici la melatonina ha migliorato la qualità del sonno riferita dai pazienti, ma non i sintomi motori. Sul disturbo del sonno REM i risultati sono contrastanti."
+              ]
+            },
+            {
+              titolo: "Malattia di Alzheimer",
+              paragrafi: [
+                "Nelle persone con Alzheimer la melatonina notturna è spesso ridotta e il suo ritmo di 24 ore è alterato. Questo potrebbe contribuire ai risvegli notturni e alla confusione tra giorno e notte.",
+                "In cellule e animali la melatonina sembra contrastare l'accumulo di beta-amiloide e di tau. Nei pazienti, però, non ha migliorato le capacità cognitive, e i risultati sul sonno sono discordanti, soprattutto nelle forme più avanzate."
+              ]
+            },
+            {
+              titolo: "Cancro",
+              paragrafi: [
+                "La luce notturna riduce la melatonina e altera i ritmi circadiani. È uno dei meccanismi studiati per capire gli effetti del lavoro notturno, che l'Agenzia internazionale per la ricerca sul cancro (IARC) classifica come «probabilmente cancerogeno» (gruppo 2A). Le prove nell'uomo sono limitate, e la classificazione non indica quanto sia grande il rischio.",
+                "In laboratorio la melatonina può rallentare la crescita di cellule tumorali. Alcuni piccoli studi l'hanno valutata accanto alla chemioterapia con risultati incoraggianti, ma servono studi più ampi e rigorosi: oggi non è una cura per il cancro e non sostituisce le terapie."
+              ]
+            }
+          ],
+          nota: "Un'alterazione della melatonina associata a una malattia non ne è per forza la causa. Queste informazioni hanno scopo didattico e non sostituiscono il parere del medico.",
+          fonti: [
+            { testo: "Physiological effects of melatonin: receptors and signal transduction (funzioni)", url: "https://pubmed.ncbi.nlm.nih.gov/18571301/" },
+            { testo: "Melatonin and sleep and motor symptoms in Parkinson's disease: pooled analysis (2025)", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12394315/" },
+            { testo: "Meta-analysis of trials of melatonin in Alzheimer's disease", url: "https://pubmed.ncbi.nlm.nih.gov/27645169/" },
+            { testo: "IARC Monographs Volume 124: Night Shift Work", url: "https://www.iarc.who.int/news-events/iarc-monographs-volume-124-night-shift-work" },
+            { testo: "Melatonin in the treatment of cancer: systematic review and meta-analysis (2005)", url: "https://pubmed.ncbi.nlm.nih.gov/16207291/" }
+          ]
+        }
+      }
+    ];
+
+    /* =====================================================
+       GLOSSARIO
+       Ogni voce: "forme" sono le parole da sottolineare nei testi.
+       "formula" e "molecola" (il disegno) sono facoltativi; "verde"
+       spiega la parte colorata del disegno. Le altre strutture sono
+       più sotto, in STRUTTURE.
+       Nelle voci degli enzimi non citare i cofattori: il giocatore
+       può aprirle prima di rispondere.
+       ===================================================== */
+    const GLOSSARIO = {
+      // --- Strutture e gruppi funzionali ---
+      indolo: {
+        titolo: "Gruppo indolico", forme: ["anello indolico", "gruppo indolico", "indolo"],
+        formula: "C₈H₇N", molecola: { nome: "Indolo", soloAnello: true, numeri: true },
+        testo: "È formato da due anelli fusi, cioè con un lato in comune: un benzene a sei atomi di carbonio e un pirrolo a cinque atomi, uno dei quali è azoto. È planare e aromatico: 10 elettroni π sono delocalizzati sui due anelli, e questo lo rende stabile. Gli atomi si numerano a partire dall'azoto (posizione 1). In tutte le molecole di questo gioco la catena laterale è legata al carbonio 3."
+      },
+      c5: {
+        titolo: "Carbonio 5", forme: ["carbonio 5"], molecola: { nome: "Indolo numerato", soloAnello: true, numeri: true },
+        testo: "È la posizione 5 dell'anello indolico, sulla parte benzenica. Il \"5\" nei nomi 5-idrossitriptofano e 5-idrossitriptamina (la serotonina) indica proprio questo carbonio, a cui è legato il gruppo –OH."
+      },
+      ossidrile: {
+        titolo: "Gruppo ossidrilico", forme: ["gruppo –OH"], formula: "–OH",
+        testo: "È formato da un ossigeno e un idrogeno. È polare e può formare legami a idrogeno, quindi rende la molecola più affine all'acqua. Quando è legato a un anello aromatico, come qui, si parla di ossidrile fenolico."
+      },
+      carbossile: {
+        titolo: "Gruppo carbossilico", forme: ["gruppo carbossilico"], formula: "–COOH",
+        testo: "È il gruppo acido degli amminoacidi: un carbonio legato a un ossigeno con doppio legame e a un gruppo –OH. A pH fisiologico perde un protone e diventa –COO⁻. Nelle decarbossilazioni si stacca come CO₂."
+      },
+      amminico: {
+        titolo: "Gruppo amminico", forme: ["gruppo amminico"], formula: "–NH₂",
+        testo: "È formato da un azoto e due idrogeni. L'azoto ha una coppia di elettroni libera: per questo si comporta da base e da nucleofilo, cioè può legarsi ad atomi poveri di elettroni. A pH fisiologico è di solito protonato (–NH₃⁺)."
+      },
+      acetile: {
+        titolo: "Gruppo acetile", forme: ["gruppo acetile", "acetile"], formula: "–CO–CH₃",
+        testo: "È un frammento a due atomi di carbonio: un carbonile (C=O) legato a un metile. Se si lega a un'ammina forma un'ammide, che non ha più il carattere basico dell'ammina di partenza."
+      },
+      metile: {
+        titolo: "Gruppo metile", forme: ["gruppo metile", "gruppi metile", "metile", "metili"], formula: "–CH₃",
+        testo: "È il gruppo più piccolo con un solo atomo di carbonio. È apolare: aggiungerlo a un ossidrile elimina l'idrogeno capace di formare legami a idrogeno e rende la molecola più lipofila."
+      },
+      ammina: {
+        titolo: "Ammina", forme: ["ammina"], formula: "R–NH₂",
+        testo: "È un composto organico con un azoto legato a una o più catene di carbonio. Quando un amminoacido perde il gruppo carbossilico si ottiene un'ammina biogena: serotonina, dopamina e istamina ne sono esempi."
+      },
+      amminoacido: {
+        titolo: "Amminoacido", forme: ["amminoacido", "amminoacidi"], formula: "R–CH(NH₂)–COOH",
+        testo: "È una molecola con un gruppo amminico e un gruppo carbossilico legati allo stesso carbonio, detto α. La catena laterale R cambia da un amminoacido all'altro. Nelle proteine si trovano gli amminoacidi della serie L."
+      },
+      chetoacido: {
+        titolo: "α-chetoacidi", forme: ["α-chetoacidi"], formula: "R–CO–COOH",
+        testo: "Sono acidi con un gruppo chetonico (C=O) accanto al gruppo carbossilico. Somigliano agli amminoacidi, ma al posto del gruppo amminico hanno un ossigeno. Il piruvato e l'α-chetoglutarato sono i più noti."
+      },
+      schiff: {
+        titolo: "Base di Schiff", forme: ["base di Schiff"], formula: "R–CH=N–R'",
+        testo: "È il legame C=N che si forma quando un gruppo amminico reagisce con un'aldeide, liberando acqua. È reversibile: permette all'enzima di tenere agganciato il substrato durante la reazione e poi di rilasciarlo."
+      },
+
+      // --- Molecole della via ---
+      triptofano: {
+        titolo: "Triptofano (Trp)", forme: ["triptofano", "Trp"], formula: "C₁₁H₁₂N₂O₂",
+        molecola: { nome: "Triptofano", c5: "", cooh: true },
+        testo: "È un amminoacido essenziale: il nostro organismo non lo produce e deve ricavarlo dagli alimenti. La sua catena laterale contiene un anello indolico. Serve a costruire proteine e solo una piccola parte diventa serotonina."
+      },
+      htp: {
+        titolo: "5-idrossitriptofano (5-HTP)", forme: ["5-idrossitriptofano", "5-HTP"], formula: "C₁₁H₁₂N₂O₃",
+        molecola: { nome: "5-idrossitriptofano", c5: "HO", cooh: true },
+        testo: "È il triptofano con un gruppo –OH sul carbonio 5. È l'intermedio della via: conserva ancora il gruppo carbossilico, quindi è ancora un amminoacido. Di solito non si accumula, perché viene trasformato rapidamente."
+      },
+      serotonina: {
+        titolo: "Serotonina (5-HT)", forme: ["serotonina", "5-HT"], formula: "C₁₀H₁₂N₂O",
+        molecola: { nome: "Serotonina", c5: "HO" },
+        testo: "Il nome chimico è 5-idrossitriptamina, da cui la sigla 5-HT. È un'ammina biogena: un anello indolico con un –OH sul carbonio 5 e una catena di due carboni che termina con un gruppo amminico. Fa da neurotrasmettitore nel cervello e da messaggero nell'intestino."
+      },
+      nas: {
+        titolo: "N-acetilserotonina (NAS)", forme: ["N-acetilserotonina", "NAS"], formula: "C₁₂H₁₄N₂O₂",
+        molecola: { nome: "N-acetilserotonina", c5: "HO", acetile: true },
+        testo: "È la serotonina con un gruppo acetile sull'azoto della catena laterale. La \"N\" del nome indica proprio che l'acetile è legato all'azoto. È l'intermedio tra serotonina e melatonina."
+      },
+      melatonina: {
+        titolo: "Melatonina (MLT)", forme: ["melatonina", "MLT"], formula: "C₁₃H₁₆N₂O₂",
+        molecola: { nome: "Melatonina", c5: "H₃CO", acetile: true },
+        testo: "Il nome chimico è N-acetil-5-metossitriptamina: ha un gruppo acetile sull'azoto e un gruppo metossi (–OCH₃) sul carbonio 5. Queste due modifiche la rendono più lipofila della serotonina, quindi attraversa facilmente le membrane e la barriera ematoencefalica."
+      },
+
+      // --- Enzimi ---
+      tph: {
+        titolo: "Triptofano idrossilasi (TPH)", forme: ["triptofano idrossilasi", "TPH"],
+        testo: "È l'enzima che idrossila il triptofano sul carbonio 5. Appartiene alle idrossilasi degli amminoacidi aromatici, come quelle di fenilalanina e tirosina. Ne esistono due forme: TPH1, soprattutto nell'intestino e nella ghiandola pineale, e TPH2, nei neuroni."
+      },
+      aadc: {
+        titolo: "Decarbossilasi degli L-amminoacidi aromatici (AADC)", forme: ["decarbossilasi degli L-amminoacidi aromatici", "AADC"],
+        testo: "È l'enzima che toglie il gruppo carbossilico agli amminoacidi aromatici e li trasforma in ammine. Non lavora solo sul 5-HTP: converte anche la levodopa in dopamina, per questo è chiamata anche DOPA decarbossilasi."
+      },
+      aanat: {
+        titolo: "Serotonina N-acetiltransferasi (AANAT)", forme: ["serotonina N-acetiltransferasi", "AANAT"],
+        testo: "Il nome descrive la reazione: trasferisce un gruppo acetile sull'azoto (N) della serotonina. Di notte la noradrenalina stimola la ghiandola pineale e l'enzima diventa più attivo; con la luce viene rapidamente degradato."
+      },
+      asmt: {
+        titolo: "Acetilserotonina O-metiltransferasi (ASMT)", forme: ["acetilserotonina O-metiltransferasi", "ASMT", "HIOMT"],
+        testo: "Trasferisce un gruppo metile sull'ossigeno (O) della N-acetilserotonina. HIOMT è il suo nome precedente, idrossindolo O-metiltransferasi. Si trova soprattutto nella ghiandola pineale."
+      },
+      mao: {
+        titolo: "Monoammino ossidasi (MAO)", forme: ["inibitori delle MAO", "MAO"],
+        testo: "Sono enzimi che degradano le ammine biogene, tra cui serotonina e dopamina. I farmaci che le inibiscono fanno aumentare queste ammine e sono usati contro la depressione e il Parkinson."
+      },
+
+      // --- Cofattori e cosubstrati ---
+      cofattore: {
+        titolo: "Cofattore", forme: ["cofattore", "cofattori"],
+        testo: "È un componente non proteico di cui un enzima ha bisogno per funzionare. Può essere uno ione metallico oppure una molecola organica, detta coenzima. Molti coenzimi derivano dalle vitamine: ecco perché una carenza può rallentare una via metabolica."
+      },
+      cosubstrato: {
+        titolo: "Cosubstrato", forme: ["cosubstrato"],
+        testo: "È una molecola che partecipa alla reazione insieme al substrato principale e ne esce modificata. Un cofattore legato stabilmente all'enzima torna com'era alla fine del ciclo; un cosubstrato invece si stacca e va rigenerato da altre reazioni."
+      },
+      bh4: {
+        titolo: "Tetraidrobiopterina (BH4)", forme: ["tetraidrobiopterina", "BH4"], formula: "C₉H₁₅N₅O₃",
+        testo: "È un coenzima con una struttura a due anelli ricca di azoto, la pterina, in forma ridotta. Cede elettroni per attivare l'ossigeno e si ossida; un altro enzima la riporta poi alla forma attiva. L'organismo la produce a partire dal GTP, quindi non è una vitamina."
+      },
+      ferro: {
+        titolo: "Ione ferroso (Fe²⁺)", forme: ["ferro", "Fe²⁺"],
+        testo: "È il ferro che ha perso due elettroni. Nel sito attivo di molte idrossilasi è legato a due istidine e un glutammato. Può cambiare stato di ossidazione, e questo gli permette di legare e attivare l'ossigeno molecolare."
+      },
+      magnesio: {
+        titolo: "Ione magnesio (Mg²⁺)", forme: ["magnesio", "Mg²⁺"],
+        testo: "È uno ione metallico con due cariche positive. Aiuta molti enzimi a legare molecole con gruppi fosfato, come l'ATP o la tiamina pirofosfato, schermandone le cariche negative."
+      },
+      plp: {
+        titolo: "Piridossalfosfato (PLP)", forme: ["piridossalfosfato", "PLP"], formula: "C₈H₁₀NO₆P",
+        verde: "In verde il gruppo aldeidico, che si lega agli amminoacidi.",
+        testo: "È la forma attiva della vitamina B6: un anello piridinico con un gruppo fosfato e un'aldeide. L'aldeide forma una base di Schiff con il gruppo amminico degli amminoacidi, e l'anello attira gli elettroni e stabilizza gli intermedi."
+      },
+      tpp: {
+        titolo: "Tiamina pirofosfato (TPP)", forme: ["tiamina pirofosfato", "TPP"], formula: "C₁₂H₁₉N₄O₇P₂S⁺",
+        testo: "È la forma attiva della vitamina B1. La parte reattiva è un anello tiazolico, con zolfo e azoto: il carbonio tra i due attacca il gruppo C=O degli α-chetoacidi. È il cofattore, per esempio, della piruvato deidrogenasi."
+      },
+      fad: {
+        titolo: "Flavina adenina dinucleotide (FAD)", forme: ["flavina adenina dinucleotide", "FAD"], formula: "C₂₇H₃₃N₉O₁₅P₂",
+        testo: "È un coenzima derivato dalla vitamina B2 (riboflavina). Il suo anello isoallossazinico può accettare due elettroni e due protoni, diventando FADH₂. Lavora nelle ossidoriduzioni, per esempio nella succinato deidrogenasi."
+      },
+      acetilcoa: {
+        titolo: "Acetil-coenzima A (acetil-CoA)", forme: ["acetil-coenzima A", "acetil-CoA"], formula: "C₂₃H₃₈N₇O₁₇P₃S",
+        verde: "In verde il gruppo acetile, la parte che viene ceduta.",
+        testo: "È un gruppo acetile unito al coenzima A da un legame tioestere (–CO–S–). Questo legame è ricco di energia, perciò l'acetile si trasferisce facilmente ad altre molecole. È anche il punto d'ingresso del ciclo di Krebs."
+      },
+      coash: {
+        titolo: "Coenzima A libero (CoA-SH)", forme: ["CoA-SH"], formula: "C₂₁H₃₆N₇O₁₆P₃S",
+        verde: "In verde il gruppo tiolico, a cui si lega l'acetile.",
+        testo: "È il coenzima A senza l'acetile. La sigla SH indica il gruppo tiolico terminale, cioè il punto a cui si legano gli acili. Deriva dalla vitamina B5 (acido pantotenico)."
+      },
+      sam: {
+        titolo: "S-adenosilmetionina (SAM)", forme: ["S-adenosilmetionina", "SAM"], formula: "C₁₅H₂₂N₆O₅S",
+        verde: "In verde il gruppo metile, la parte che viene ceduta.",
+        testo: "Nasce dall'unione di metionina e ATP. Il suo zolfo ha una carica positiva, che rende il metile vicino facile da cedere. È il principale donatore di metili della cellula: serve anche a metilare DNA, proteine e altri neurotrasmettitori."
+      },
+      sah: {
+        titolo: "S-adenosilomocisteina (SAH)", forme: ["S-adenosilomocisteina", "SAH"], formula: "C₁₄H₂₀N₆O₅S",
+        testo: "È ciò che resta della SAM dopo aver ceduto il metile. Viene scissa in adenosina e omocisteina; l'omocisteina può poi tornare metionina e ricominciare il ciclo."
+      },
+      metionina: {
+        titolo: "Metionina", forme: ["metionina"], formula: "C₅H₁₁NO₂S",
+        testo: "È un amminoacido essenziale che contiene zolfo. Oltre a far parte delle proteine, reagisce con l'ATP per formare la SAM."
+      },
+      biotina: {
+        titolo: "Biotina", forme: ["biotina"], formula: "C₁₀H₁₆N₂O₃S",
+        testo: "È la vitamina B7. È legata in modo covalente a una lisina delle carbossilasi e fa da braccio mobile: prende la CO₂ in un punto dell'enzima e la consegna al substrato in un altro."
+      },
+      thf: {
+        titolo: "Tetraidrofolato (THF)", forme: ["tetraidrofolato", "THF", "folati", "folato"], formula: "C₁₉H₂₃N₇O₆",
+        testo: "È la forma attiva della vitamina B9 (acido folico). Trasporta unità con un solo atomo di carbonio a diversi stati di ossidazione, necessarie per esempio a costruire le basi del DNA."
+      },
+      piruvato: {
+        titolo: "Piruvato", forme: ["piruvato"], formula: "C₃H₃O₃⁻",
+        testo: "È l'α-chetoacido a tre atomi di carbonio che si forma alla fine della glicolisi. Può diventare acetil-CoA, lattato oppure ossalacetato."
+      },
+
+      // --- Codice genetico ---
+      // Nelle basi e nel codone non citare la tripletta né il tipo di legame
+      baseAzotata: {
+        titolo: "Base azotata", forme: ["basi azotate", "base azotata"],
+        testo: "È una molecola ad anello ricca di azoto, la parte variabile di ogni nucleotide. Nell'RNA le basi sono adenina (A), guanina (G), citosina (C) e uracile (U); nel DNA al posto dell'uracile c'è la timina (T). L'ordine delle basi è ciò che porta l'informazione genetica."
+      },
+      purina: {
+        titolo: "Purine", forme: ["purina", "purine"],
+        testo: "Sono le basi azotate più grandi, formate da due anelli fusi: adenina e guanina. Nella doppia elica si appaiano con una pirimidina."
+      },
+      pirimidina: {
+        titolo: "Pirimidine", forme: ["pirimidina", "pirimidine"],
+        testo: "Sono le basi azotate più piccole, con un solo anello a sei atomi: citosina, uracile e timina. Nella doppia elica si appaiano con una purina."
+      },
+      adenina: {
+        titolo: "Adenina (A)", forme: ["adenina"], formula: "C₅H₅N₅",
+        testo: "È una purina presente sia nel DNA sia nell'RNA. Si appaia con la timina nel DNA e con l'uracile nell'RNA. Fa parte anche di ATP, FAD e coenzima A."
+      },
+      guanina: {
+        titolo: "Guanina (G)", forme: ["guanina"], formula: "C₅H₅N₅O",
+        testo: "È una purina presente sia nel DNA sia nell'RNA. Rispetto all'adenina ha un ossigeno in più e il gruppo amminico in un'altra posizione. Si appaia con la citosina."
+      },
+      citosina: {
+        titolo: "Citosina (C)", forme: ["citosina"], formula: "C₄H₅N₃O",
+        testo: "È una pirimidina presente sia nel DNA sia nell'RNA. Si appaia con la guanina."
+      },
+      uracile: {
+        titolo: "Uracile (U)", forme: ["uracile"], formula: "C₄H₄N₂O₂",
+        testo: "È una pirimidina tipica dell'RNA, dove prende il posto della timina. Rispetto alla timina gli manca solo un gruppo metile. Si appaia con l'adenina."
+      },
+      timina: {
+        titolo: "Timina (T)", forme: ["timina"], formula: "C₅H₆N₂O₂",
+        testo: "È la pirimidina che nel DNA si appaia con l'adenina. È un uracile con un gruppo metile in più."
+      },
+      nucleotide: {
+        titolo: "Nucleotide", forme: ["nucleotide", "nucleotidi"],
+        testo: "È l'unità che si ripete in DNA e RNA. È formato da tre parti: una base azotata, uno zucchero a cinque atomi di carbonio (ribosio nell'RNA, desossiribosio nel DNA) e un gruppo fosfato."
+      },
+      codone: {
+        titolo: "Codone", forme: ["codone", "codoni", "tripletta"],
+        testo: "È un gruppo di tre basi consecutive dell'mRNA. Le quattro basi si combinano in 64 codoni: 61 corrispondono a un amminoacido e 3 segnalano la fine della proteina (codoni di stop). Dato che gli amminoacidi sono 20, quasi tutti hanno più di un codone."
+      },
+      anticodone: {
+        titolo: "Anticodone", forme: ["anticodone"],
+        testo: "È un gruppo di tre basi del tRNA, complementari a quelle del codone. I due filamenti sono antiparalleli: il codone si legge da 5′ a 3′, mentre l'anticodone gli sta di fronte da 3′ a 5′."
+      },
+      mrna: {
+        titolo: "mRNA (RNA messaggero)", forme: ["mRNA"],
+        testo: "È la copia di un gene che porta le istruzioni dal DNA ai ribosomi. Si forma con la trascrizione e viene letto da 5′ a 3′, un codone alla volta."
+      },
+      trna: {
+        titolo: "tRNA (RNA di trasporto)", forme: ["tRNA"],
+        testo: "È una piccola molecola di RNA che fa da adattatore: a un'estremità porta un amminoacido, dall'altra espone l'anticodone che riconosce il codone. Un enzima specifico, l'amminoacil-tRNA sintetasi, vi carica l'amminoacido giusto."
+      },
+      ribosoma: {
+        titolo: "Ribosoma", forme: ["ribosoma", "ribosomi"],
+        testo: "È il complesso di RNA e proteine in cui avviene la traduzione, cioè la sintesi delle proteine. Scorre lungo l'mRNA e aggiunge un amminoacido per ogni codone."
+      },
+      legameH: {
+        titolo: "Legame a idrogeno", forme: ["legami a idrogeno", "legame a idrogeno"], formula: "X–H ··· Y",
+        testo: "È un'attrazione tra un idrogeno legato a un atomo molto elettronegativo (N oppure O) e un altro atomo elettronegativo vicino. È molto più debole di un legame covalente, ma molti insieme danno stabilità: è quello che tiene vicine le molecole d'acqua e aiuta le proteine a mantenere la loro forma."
+      },
+      peptidico: {
+        titolo: "Legame peptidico", forme: ["legame peptidico", "legami peptidici"], formula: "–CO–NH–",
+        testo: "È il legame covalente che unisce due amminoacidi: si forma tra il gruppo carbossilico di uno e il gruppo amminico dell'altro, con perdita di una molecola d'acqua. È rigido e planare. Nel ribosoma lo catalizza l'RNA ribosomiale."
+      },
+      fosfodiesterico: {
+        titolo: "Legame fosfodiesterico", forme: ["legame fosfodiesterico", "legami fosfodiesterici"], formula: "R–O–PO₂⁻–O–R′",
+        testo: "È il legame covalente che unisce i nucleotidi di uno stesso filamento: un gruppo fosfato fa da ponte tra il carbonio 3′ di uno zucchero e il carbonio 5′ del successivo. Forma l'impalcatura di DNA e RNA."
+      },
+
+      // --- Molecole citate nei bonus e negli approfondimenti ---
+      dopamina: {
+        titolo: "Dopamina", forme: ["dopamina"], formula: "C₈H₁₁NO₂",
+        testo: "È un'ammina biogena con un anello catecolico, cioè un benzene con due –OH vicini. Deriva dalla tirosina. Come neurotrasmettitore partecipa al controllo del movimento, della motivazione e della ricompensa."
+      },
+      levodopa: {
+        titolo: "Levodopa (L-DOPA)", forme: ["levodopa"], formula: "C₉H₁₁NO₄",
+        testo: "È l'amminoacido da cui si forma la dopamina. Si usa nel Parkinson perché, a differenza della dopamina, attraversa la barriera ematoencefalica: nel cervello la AADC la trasforma poi in dopamina."
+      },
+      hiaa: {
+        titolo: "Acido 5-idrossindolacetico (5-HIAA)", forme: ["5-HIAA"], formula: "C₁₀H₉NO₃",
+        testo: "È il principale prodotto di degradazione della serotonina. Si forma in due tappe: le MAO trasformano la serotonina in un'aldeide, che poi viene ossidata ad acido. Viene eliminato con le urine."
+      },
+      telotristat: {
+        titolo: "Telotristat", forme: ["telotristat"], formula: "C₂₅H₂₂ClF₃N₆O₃",
+        testo: "È un farmaco che inibisce la TPH e riduce così la produzione di serotonina. Entra poco nel cervello, quindi agisce soprattutto sulla serotonina prodotta nell'intestino."
+      },
+      ssri: {
+        titolo: "SSRI e SNRI", forme: ["SSRI", "SNRI"],
+        testo: "Gli SSRI sono inibitori selettivi della ricaptazione della serotonina: bloccano il trasportatore che la riporta nel neurone, quindi ne resta di più nella sinapsi. Gli SNRI bloccano anche la ricaptazione della noradrenalina."
+      },
+      amiloide: {
+        titolo: "Beta-amiloide", forme: ["beta-amiloide"],
+        testo: "È un peptide di circa 40 amminoacidi che si forma dal taglio di una proteina di membrana, la APP. Nell'Alzheimer si aggrega in fibre e forma le placche all'esterno dei neuroni."
+      },
+      tau: {
+        titolo: "Proteina tau", forme: ["proteina tau", "tau"],
+        testo: "È una proteina che stabilizza i microtubuli, le strutture di sostegno e trasporto dei neuroni. Nell'Alzheimer lega troppi gruppi fosfato, si stacca dai microtubuli e forma grovigli dentro le cellule."
+      },
+      recettoriMT: {
+        titolo: "Recettori MT1 e MT2", forme: ["MT1", "MT2"],
+        testo: "Sono i due recettori di membrana della melatonina. Quando la legano attivano le proteine G, che di solito riducono il cAMP nella cellula. MT1 frena soprattutto l'attività dei neuroni del nucleo soprachiasmatico; MT2 contribuisce a spostare l'orario dell'orologio biologico."
+      }
+    };
+
+    /* =====================================================
+       FORMULE DI STRUTTURA
+       Disegni già pronti (non vanno modificati a mano), uno per
+       voce del glossario. Le molecole sono disegnate a partire
+       dalle coordinate 2D di PubChem; l'indolo e le molecole
+       delle due vie li disegna invece disegnaMolecola().
+       ===================================================== */
+    const STRUTTURE = {
+      uracile: `<svg viewBox="-30 -74 95.9 129" style="--largo:125px"><path d="M7.8 25.5L26 15M26 15L26 -6M18.2 -19.5L0 -30M0 -30L-26 -15M-26 -15L-26 15M-21 -10.5L-21 10.5M-26 15L-7.8 25.5M24.8 17.1L43 27.6M27.2 12.9L45.4 23.4M2.4 -30L2.4 -51M-2.4 -30L-2.4 -51"/><text x="0" y="35" text-anchor="middle">N</text><text x="0" y="49" text-anchor="middle">H</text><text x="20.5" y="-10">NH</text><text x="52" y="35" text-anchor="middle">O</text><text x="0" y="-55" text-anchor="middle">O</text></svg>`,
+      timina: `<svg viewBox="-56 -74 121.9 129" style="--largo:158px"><path d="M7.8 25.5L26 15M26 15L26 -6M18.2 -19.5L0 -30M0 -30L-26 -15M-26 -15L-26 15M-21 -10.5L-21 10.5M-26 15L-7.8 25.5M24.8 17.1L43 27.6M27.2 12.9L45.4 23.4M2.4 -30L2.4 -51M-2.4 -30L-2.4 -51M-26 -15L-52 -30"/><text x="0" y="35" text-anchor="middle">N</text><text x="0" y="49" text-anchor="middle">H</text><text x="20.5" y="-10">NH</text><text x="52" y="35" text-anchor="middle">O</text><text x="0" y="-55" text-anchor="middle">O</text></svg>`,
+      citosina: `<svg viewBox="-30 -74 95.9 129" style="--largo:125px"><path d="M7.8 25.5L26 15M26 15L26 -6M18.2 -19.5L0 -30M15.7 -15.2L1.4 -23.4M0 -30L-26 -15M-26 -15L-26 15M-21 -10.5L-21 10.5M-26 15L-7.8 25.5M24.8 17.1L43 27.6M27.2 12.9L45.4 23.4M0 -30L0 -51"/><text x="0" y="35" text-anchor="middle">N</text><text x="0" y="49" text-anchor="middle">H</text><text x="26" y="-10" text-anchor="middle">N</text><text x="52" y="35" text-anchor="middle">O</text><text x="-5.5" y="-55">NH₂</text></svg>`,
+      adenina: `<svg viewBox="-40 -74 116.1 123.3" style="--largo:151px"><path d="M-26 -6L-26 15M-26 15L-7.8 25.5M-19.6 12.9L-5.3 21.2M7.8 25.5L26 15M26 15L26 -15M21 10.5L21 -10.5M26 -15L0 -30M0 -30L-18.2 -19.5M-1.4 -23.4L-15.7 -15.2M26 -15L46 -21.5M59.8 -17L72.1 0M55.8 -14.1L65.5 -0.7M72.1 0L59.8 17M46 21.5L26 15M0 -30L0 -51"/><text x="-26" y="-10" text-anchor="middle">N</text><text x="0" y="35" text-anchor="middle">N</text><text x="54.5" y="-19.3" text-anchor="middle">N</text><text x="54.5" y="29.3" text-anchor="middle">N</text><text x="54.5" y="43.3" text-anchor="middle">H</text><text x="-5.5" y="-55">NH₂</text></svg>`,
+      guanina: `<svg viewBox="-84 -74 160.1 123.3" style="--largo:208px"><path d="M-26 -6L-26 15M-26 15L-7.8 25.5M-19.6 12.9L-5.3 21.2M7.8 25.5L26 15M26 15L26 -15M21 10.5L21 -10.5M26 -15L0 -30M0 -30L-18.2 -19.5M26 -15L46 -21.5M59.8 -17L72.1 0M55.8 -14.1L65.5 -0.7M72.1 0L59.8 17M46 21.5L26 15M2.4 -30L2.4 -51M-2.4 -30L-2.4 -51M-26 15L-44.2 25.5"/><text x="-20.5" y="-10" text-anchor="end">HN</text><text x="0" y="35" text-anchor="middle">N</text><text x="54.5" y="-19.3" text-anchor="middle">N</text><text x="54.5" y="29.3" text-anchor="middle">N</text><text x="54.5" y="43.3" text-anchor="middle">H</text><text x="0" y="-55" text-anchor="middle">O</text><text x="-46.5" y="35" text-anchor="end">H₂N</text></svg>`,
+      peptidico: `<svg viewBox="-40 -44 105.9 84" style="--largo:138px"><path d="M-18.2 10.5L0 0M2.4 0L2.4 -21M-2.4 0L-2.4 -21M0 0L18.2 10.5M33.8 10.5L44.2 4.5"/><text x="-26" y="20" text-anchor="middle">R</text><text x="0" y="-25" text-anchor="middle">O</text><text x="26" y="20" text-anchor="middle">N</text><text x="26" y="34" text-anchor="middle">H</text><text x="52" y="5" text-anchor="middle">R′</text></svg>`,
+      fosfodiesterico: `<svg viewBox="-74 -44 148 88" style="--largo:192px"><path d="M-51 0L-39 0M-21 0L-9 0M2.4 -9L2.4 -21M-2.4 -9L-2.4 -21M0 9L0 21M9 0L21 0M39 0L51 0"/><text x="-60" y="5" text-anchor="middle">R</text><text x="-30" y="5" text-anchor="middle">O</text><text x="0" y="5" text-anchor="middle">P</text><text x="0" y="-25" text-anchor="middle">O</text><text x="0" y="35" text-anchor="middle">O⁻</text><text x="30" y="5" text-anchor="middle">O</text><text x="60" y="5" text-anchor="middle">R′</text></svg>`,
+      acetilcoa: `<svg viewBox="45 -265.4 527 530.6" style="--largo:527px"><path d="M112.2 -216L118.7 -196M100.6 -226.5L80.1 -230.9M507.1 59.8L508.3 71.7M505.2 41.9L504 29.9M515.1 49.9L527.1 48.7M497 49.4L485 50.6M497.5 54.1L485.5 55.4M411.4 34.1L415.1 45.5M405.9 17L402.2 5.6M400.1 28.3L388.7 32M418 25.1L429.4 21.4M416.5 20.5L427.9 16.8M378.9 -7.4L390.6 -4.9M361.3 -11.2L349.6 -13.7M372 -18.1L374.5 -29.8M365.9 -1L363.4 10.7M370.6 0L368.1 11.7M444.1 105.9L456.4 88.9M444 120.5L456.4 137.5M426.7 56L447.2 60.4M338 -24.1L331.6 -44.1M276 -102.4L261.9 -86.9M279.5 -99.2L265.4 -83.6M198.9 -172.1L184.8 -156.5M202.4 -168.9L188.3 -153.3M438.5 168.7L418.6 175.1M452.3 173.3L464.5 190.1M452.3 207L464.5 190.1M448.3 204L457.9 190.8M438.5 211.5L418.6 205.1M400.5 164.6L418.6 175.1M398 169L412.2 177.2M384.9 164.6L366.7 175.1M374.5 209.6L392.7 220.1M366.7 196.1L366.7 175.1M371.7 196.1L371.7 179.6M392.7 241.1L392.7 220.1M243.1 -89.7L263.7 -85.2M231.6 -100.1L225.1 -120.1M166 -159.3L186.6 -154.9M154.5 -169.8L148 -189.8M485 98.2L484.9 128.2M485 98.2L456.4 88.9M484.9 128.2L456.4 137.5M418.6 175.1L418.6 205.1M418.6 205.1L392.7 220.1M412.2 203L394.1 213.5M302.2 -50.4L272.9 -56.7M302.2 -50.4L331.6 -44.1M302.2 -50.4L308.5 -79.7M302.2 -50.4L295.9 -21.1M272.9 -56.7L263.7 -85.2M225.1 -120.1L195.8 -126.4M195.8 -126.4L186.6 -154.9M148 -189.8L118.7 -196"/><path class="aggiunto" d="M67.8 -213.7L81.9 -229.3M64.3 -216.9L78.3 -232.5M80.1 -230.9L70.9 -259.4"/><path d="M454.3 140.5L456.2 141.1M452.7 143.6L455.7 144.6M451 146.8L455.1 148.1M449.4 149.9L454.6 151.6M447.8 153.1L454.1 155.1M446.1 156.2L453.5 158.6M455.8 83.9L454 84.5M454.9 78.9L451.9 79.9M453.9 74L449.8 75.3M452.9 69.1L447.7 70.7M451.9 64.1L445.6 66.2M450.9 59.2L443.5 61.6"/><path class="pieno" d="M485 98.2L504 88.8L499.9 83.1ZM484.9 128.2L499.8 143.5L503.9 137.8ZM272.9 -56.7L256.2 -43.5L261.4 -38.8Z"/><text x="109.4" y="-219.6" text-anchor="middle">S</text><text x="506.2" y="55.8" text-anchor="middle">P</text><text x="408.7" y="30.5" text-anchor="middle">P</text><text x="370.1" y="-4.3" text-anchor="middle">P</text><text x="438.8" y="118.2" text-anchor="middle">O</text><text x="509.3" y="85.7" text-anchor="middle">O</text><text x="503.6" y="150.9">OH</text><text x="417.9" y="59.1" text-anchor="middle">O</text><text x="508.6" y="26" text-anchor="end">HO</text><text x="530.5" y="52.7">OH</text><text x="399.4" y="2" text-anchor="middle">O</text><text x="340.8" y="-10.6" text-anchor="middle">O</text><text x="476.3" y="58.9" text-anchor="middle">O</text><text x="258.3" y="-29.4" text-anchor="end">HO</text><text x="385.6" y="39.8" text-anchor="end">HO</text><text x="437.2" y="21.3" text-anchor="middle">O</text><text x="370.9" y="-33.6">OH</text><text x="283.8" y="-102.5" text-anchor="middle">O</text><text x="363.8" y="25" text-anchor="middle">O</text><text x="206.7" y="-172.2" text-anchor="middle">O</text><text class="aggiunto" x="60" y="-203.6" text-anchor="middle">O</text><text x="447" y="171" text-anchor="middle">N</text><text x="447" y="219.3" text-anchor="middle">N</text><text x="392.7" y="165.1" text-anchor="middle">N</text><text x="366.7" y="210.1" text-anchor="middle">N</text><text x="387.2" y="255.1">NH₂</text><text x="234.3" y="-86.5" text-anchor="middle">N</text><text x="234.3" y="-72.5" text-anchor="middle">H</text><text x="157.2" y="-156.2" text-anchor="middle">N</text><text x="157.2" y="-142.2" text-anchor="middle">H</text></svg>`,
+      bh4: `<svg viewBox="40.1 -68 281.8 134" style="--largo:282px"><path d="M235 42.1L235.2 21.1M230.2 42L230.4 21M172.2 15.5L154 5M187.8 15.5L206 5M172.2 -35.5L154 -25M187.8 -35.5L206 -25M225.1 -36.4L206 -25M240.6 -36.6L260 -25.6M238.2 -32.2L253.6 -23.5M252.2 10.1L232.8 21M260 -3.4L260 -25.6M278.1 -36.2L260 -25.6M154 5L128.1 20M154 5L154 -25M128.1 20L102.1 5M102.1 5L102.1 -25M206 5L206 -25M211 0.5L211 -20.5M206 5L232.8 21"/><path d="M153.1 7.8L155 7.8M152.5 10.5L155.6 10.5M151.9 13.3L156.2 13.3M151.3 16L156.8 16M150.7 18.8L157.4 18.8M150.1 21.5L157.9 21.5"/><path class="pieno" d="M128.1 20L124.6 41L131.6 41ZM102.1 5L82.1 12.5L85.6 18.5Z"/><text x="122.6" y="55">OH</text><text x="81.6" y="25" text-anchor="end">HO</text><text x="232.5" y="56" text-anchor="middle">O</text><text x="180" y="25" text-anchor="middle">N</text><text x="180" y="39" text-anchor="middle">H</text><text x="180" y="-35" text-anchor="middle">N</text><text x="180" y="-49" text-anchor="middle">H</text><text x="232.8" y="-36" text-anchor="middle">N</text><text x="254.5" y="10.6">NH</text><text x="280.4" y="-35.7">NH₂</text><text x="154" y="35.5" text-anchor="middle">H</text></svg>`,
+      biotina: `<svg viewBox="29.8 -107.4 271.6 214.9" style="--largo:272px"><path d="M169.6 44.7L181.8 27.8M169.6 59.3L181.8 76.1M277.4 49.6L256.4 49.6M277.4 54.4L256.4 54.4M74.6 -74.4L95.1 -70.1M107.4 -87.3L93.3 -71.7M110.9 -84.1L96.9 -68.5M230.2 30.5L210.2 37M244 35L256.4 52M230.2 73.5L210.2 67M244 69L256.4 52M210.2 37L210.2 67M210.2 37L181.8 27.8M210.2 67L181.8 76.1M172.5 -0.7L143.1 -6.9M143.1 -6.9L133.8 -35.4M133.8 -35.4L104.5 -41.6M104.5 -41.6L95.1 -70.1"/><path d="M211.2 34.2L209.2 34.2M211.7 31.5L208.6 31.5M212.3 28.7L208 28.7M212.9 26L207.4 26M213.5 23.2L206.9 23.2M214.1 20.5L206.3 20.5M209.2 69.7L211.2 69.7M208.6 72.5L211.7 72.5M208 75.2L212.3 75.2M207.4 78L212.9 78M206.9 80.7L213.5 80.7M206.3 83.5L214.1 83.5"/><path class="pieno" d="M181.8 27.8L175.8 -1.8L169.2 0.4Z"/><text x="164.3" y="57" text-anchor="middle">S</text><text x="286.4" y="57" text-anchor="middle">O</text><text x="71.3" y="-71.3" text-anchor="end">HO</text><text x="115.2" y="-87.4" text-anchor="middle">O</text><text x="238.7" y="32.7" text-anchor="middle">N</text><text x="238.7" y="18.7" text-anchor="middle">H</text><text x="238.7" y="81.3" text-anchor="middle">N</text><text x="238.7" y="95.3" text-anchor="middle">H</text><text x="210.2" y="16.5" text-anchor="middle">H</text><text x="210.2" y="97.5" text-anchor="middle">H</text></svg>`,
+      coash: `<svg viewBox="42.2 -255.1 498.6 504.7" style="--largo:499px"><path d="M81 -231.5L87.4 -211.5M475.8 44.3L477.1 56.2M474 26.4L472.8 14.5M483.9 34.4L495.8 33.2M465.7 33.9L453.8 35.1M466.2 38.7L454.3 39.9M380.2 18.6L383.9 30.1M374.6 1.5L370.9 -9.9M368.8 12.8L357.4 16.5M386.7 9.6L398.1 5.9M385.2 5L396.6 1.3M330 -26.6L318.3 -29.2M347.7 -22.9L359.4 -20.4M340.7 -33.6L343.3 -45.3M334.6 -16.5L332.1 -4.7M339.3 -15.5L336.8 -3.7M412.8 90.4L425.2 73.5M412.8 105L425.1 122M395.4 40.5L416 44.9M306.7 -39.6L300.3 -59.6M244.7 -117.9L230.6 -102.3M248.3 -114.7L234.2 -99.1M167.6 -187.6L153.5 -172M171.2 -184.4L157.1 -168.8M407.2 153.3L387.4 159.7M421.1 157.8L433.3 174.7M421.1 191.5L433.3 174.7M417 188.6L426.6 175.4M407.2 196L387.4 189.7M369.2 149.2L387.4 159.7M366.7 153.5L381 161.7M353.6 149.2L335.4 159.7M343.2 194.2L361.4 204.7M335.4 180.7L335.4 159.7M340.4 180.7L340.4 164.2M211.9 -105.1L232.4 -100.7M200.3 -115.6L193.9 -135.6M361.4 225.7L361.4 204.7M134.8 -174.8L155.3 -170.4M123.2 -185.2L116.7 -205.2M453.7 82.8L453.6 112.8M453.7 82.8L425.2 73.5M453.6 112.8L425.1 122M387.4 159.7L387.4 189.7M271 -65.9L241.6 -72.2M271 -65.9L300.3 -59.6M271 -65.9L277.2 -95.2M271 -65.9L264.7 -36.5M387.4 189.7L361.4 204.7M381 187.6L362.8 198.1M241.6 -72.2L232.4 -100.7M193.9 -135.6L164.5 -141.8M164.5 -141.8L155.3 -170.4M116.7 -205.2L87.4 -211.5"/><path d="M423.1 125L424.9 125.6M421.4 128.2L424.4 129.1M419.8 131.3L423.9 132.7M418.1 134.5L423.3 136.2M416.5 137.6L422.8 139.7M414.9 140.8L422.3 143.2M424.6 68.4L422.7 69M423.6 63.5L420.6 64.4M422.6 58.5L418.5 59.8M421.6 53.6L416.4 55.3M420.7 48.7L414.3 50.7M419.7 43.7L412.2 46.1"/><path class="pieno" d="M453.7 82.8L472.8 73.3L468.7 67.6ZM453.6 112.8L468.5 128L472.7 122.3ZM241.6 -72.2L225 -58.9L230.1 -54.2Z"/><text class="aggiunto" x="83.7" y="-235.1" text-anchor="end">HS</text><text x="474.9" y="40.3" text-anchor="middle">P</text><text x="377.4" y="15.1" text-anchor="middle">P</text><text x="338.8" y="-19.8" text-anchor="middle">P</text><text x="407.5" y="102.7" text-anchor="middle">O</text><text x="478" y="70.2" text-anchor="middle">O</text><text x="472.4" y="135.5">OH</text><text x="386.6" y="43.6" text-anchor="middle">O</text><text x="309.5" y="-26" text-anchor="middle">O</text><text x="368.2" y="-13.5" text-anchor="middle">O</text><text x="477.3" y="10.5" text-anchor="end">HO</text><text x="499.3" y="37.3">OH</text><text x="445.1" y="43.4" text-anchor="middle">O</text><text x="227" y="-44.9" text-anchor="end">HO</text><text x="354.4" y="24.3" text-anchor="end">HO</text><text x="406" y="5.9" text-anchor="middle">O</text><text x="339.6" y="-49.1">OH</text><text x="252.5" y="-118" text-anchor="middle">O</text><text x="332.6" y="9.6" text-anchor="middle">O</text><text x="175.4" y="-187.6" text-anchor="middle">O</text><text x="415.8" y="155.5" text-anchor="middle">N</text><text x="415.8" y="203.8" text-anchor="middle">N</text><text x="361.4" y="149.7" text-anchor="middle">N</text><text x="335.4" y="194.7" text-anchor="middle">N</text><text x="203.1" y="-102" text-anchor="middle">N</text><text x="203.1" y="-88" text-anchor="middle">H</text><text x="355.9" y="239.7">NH₂</text><text x="126" y="-171.7" text-anchor="middle">N</text><text x="126" y="-157.7" text-anchor="middle">H</text></svg>`,
+      dopamina: `<svg viewBox="40.1 -87.1 201.9 165" style="--largo:202px"><path d="M128.1 -63.1L128.1 -42.2M83.9 -37.7L102.1 -27.2M198.2 58.4L180 47.9M180 17.9L154.1 2.9M180 17.9L180 47.9M154.1 2.9L154.1 -27.2M149.1 -1.6L149.1 -22.7M154.1 2.9L128.1 17.9M154.1 -27.2L128.1 -42.2M128.1 17.9L102.1 2.9M126.7 11.3L108.5 0.8M128.1 -42.2L102.1 -27.2M126.7 -35.6L108.5 -25.1M102.1 2.9L102.1 -27.2"/><text x="122.6" y="-67.1">OH</text><text x="81.6" y="-37.2" text-anchor="end">HO</text><text x="200.5" y="67.9">NH₂</text></svg>`,
+      fad: `<svg viewBox="-281.9 -465.4 553.6 420.4" style="--largo:554px"><path d="M-48.8 -232.8L-54.8 -222.4M-39.8 -248.4L-33.8 -258.8M-52.1 -245.1L-62.5 -251.1M-37.7 -234L-27.3 -228M-35.3 -238.2L-24.9 -232.2M-8.3 -266.6L-20.3 -266.6M9.7 -266.6L21.7 -266.6M0.7 -257.6L0.7 -245.6M3.1 -275.6L3.1 -287.6M-1.7 -275.6L-1.7 -287.6M-136 -176.7L-140.3 -156.1M-125.2 -186.4L-104.3 -188.6M-68.3 -214.6L-89.3 -214.6M35.2 -274.4L45.7 -292.6M247.8 -399.5L226.8 -399.7M247.7 -394.7L226.7 -394.9M167.5 -441.4L178 -423.3M171.6 -443.8L182.2 -425.7M-169.6 -135.1L-173.9 -114.8M-175.5 -148.5L-193.6 -158.9M-209.1 -145L-193.6 -158.9M-205.7 -141.3L-193.6 -152.2M-212.2 -130.7L-203.8 -111.7M-161.6 -97.8L-173.9 -114.8M-165.7 -94.8L-175.3 -108.2M-160 -82.3L-168.6 -63.1M156.7 -344.5L135.7 -344.5M170.2 -336.7L180.7 -318.5M170.2 -352.3L180.7 -370.5M-203.7 -67.3L-216 -84.3M-189.5 -60.9L-168.6 -63.1M-190 -65.9L-173.6 -67.6M-236.9 -82.1L-216 -84.3M221.2 -336.7L210.7 -318.5M221.2 -352.3L210.7 -370.5M216.9 -349.8L208.6 -364.1M169.3 -389.6L180.7 -370.5M173.6 -392.2L182.7 -376.9M169.1 -405.1L180.1 -424.5M215.8 -416.7L226.8 -397.3M202.4 -424.5L180.1 -424.5M-114.4 -141.1L-92.1 -161.2M-114.4 -141.1L-140.3 -156.1M-92.1 -161.2L-104.3 -188.6M-173.9 -114.8L-203.8 -111.7M-203.8 -111.7L-216 -84.3M-201 -105.5L-209.6 -86.4M120.7 -318.5L90.7 -318.5M120.7 -318.5L135.7 -344.5M90.7 -318.5L75.7 -292.6M75.7 -292.6L45.7 -292.6M180.7 -318.5L210.7 -318.5M185.2 -313.5L206.2 -313.5M180.7 -318.5L164.7 -291.7M180.7 -370.5L210.7 -370.5M210.7 -318.5L226.8 -291.7M164.7 -291.7L180.1 -264.5M171.3 -290.3L182.2 -270.9M210.7 -370.5L226.8 -397.3M180.1 -264.5L211.4 -264.5M180.1 -264.5L165 -238.6M226.8 -291.7L211.4 -264.5M220.2 -290.3L209.2 -270.9M211.4 -264.5L226.5 -238.6"/><path d="M121.6 -315L123.3 -316M122.9 -311.7L125.6 -313.3M124.1 -308.4L127.8 -310.5M125.4 -305L130.1 -307.8M126.6 -301.7L132.4 -305M127.9 -298.4L134.6 -302.3M76.6 -289L78.3 -290M77.9 -285.7L80.6 -287.3M79.1 -282.4L82.8 -284.5M80.4 -279.1L85.1 -281.8M81.6 -275.7L87.4 -279.1M82.9 -272.4L89.6 -276.3M-143.9 -155.6L-143.1 -153.8M-147.4 -154.7L-146.1 -151.9M-150.8 -153.8L-149.1 -149.9M-154.2 -153L-152 -148M-157.7 -152.1L-155 -146M-161.1 -151.2L-157.9 -144M-100.9 -192.5L-102.6 -193.5M-97.9 -196.5L-100.6 -198.1M-94.9 -200.5L-98.6 -202.7M-91.9 -204.6L-96.6 -207.3M-88.9 -208.6L-94.6 -211.9M-85.9 -212.7L-92.7 -216.6"/><path class="pieno" d="M-114.4 -141.1L-115.7 -119.9L-108.7 -120.6ZM-92.1 -161.2L-72.3 -153.4L-70.8 -160.3ZM90.7 -318.5L83.3 -338.5L77.2 -335Z"/><text x="-44.3" y="-235.6" text-anchor="middle">P</text><text x="0.7" y="-261.6" text-anchor="middle">P</text><text x="-134.1" y="-180.5" text-anchor="middle">O</text><text x="-116.7" y="-106.3">OH</text><text x="-68.2" y="-150">OH</text><text x="-59.3" y="-209.6" text-anchor="middle">O</text><text x="-29.3" y="-261.6" text-anchor="middle">O</text><text x="130.2" y="-287.6">OH</text><text x="81.2" y="-339.5" text-anchor="end">HO</text><text x="30.7" y="-261.6" text-anchor="middle">O</text><text x="-64.8" y="-250.6" text-anchor="end">HO</text><text x="85.2" y="-261.6">OH</text><text x="-18.3" y="-220.6" text-anchor="middle">O</text><text x="-4.8" y="-231.6">OH</text><text x="0.7" y="-291.6" text-anchor="middle">O</text><text x="256.8" y="-392" text-anchor="middle">O</text><text x="165" y="-445.4" text-anchor="middle">O</text><text x="-167.8" y="-138.9" text-anchor="middle">N</text><text x="-215.8" y="-134" text-anchor="middle">N</text><text x="-156.3" y="-85.5" text-anchor="middle">N</text><text x="165.7" y="-339.5" text-anchor="middle">N</text><text x="-198.4" y="-55" text-anchor="middle">N</text><text x="-240.4" y="-76.2" text-anchor="end">H₂N</text><text x="225.7" y="-339.5" text-anchor="middle">N</text><text x="164.7" y="-392.3" text-anchor="middle">N</text><text x="211.4" y="-419.5" text-anchor="middle">N</text><text x="211.4" y="-433.5" text-anchor="middle">H</text></svg>`,
+      hiaa: `<svg viewBox="40.1 -77.7 226.3 153.5" style="--largo:226px"><path d="M83.9 -0.8L102.1 9.7M227.6 -54.1L221.1 -34.2M236.9 -20.1L222.9 -35.8M233.4 -16.9L219.3 -32.6M173.9 46.1L154.1 39.7M187.7 41.5L199.9 24.7M154.1 9.7L182.4 0.5M154.1 9.7L154.1 39.7M149.1 14.2L149.1 35.2M154.1 9.7L128.1 -5.3M182.4 0.5L199.9 24.7M181 7.1L193.3 24M182.4 0.5L191.8 -28M154.1 39.7L128.1 54.7M191.8 -28L221.1 -34.2M128.1 -5.3L102.1 9.7M126.7 1.3L108.5 11.8M128.1 54.7L102.1 39.7M126.7 48.1L108.5 37.6M102.1 9.7L102.1 39.7"/><text x="81.6" y="-0.3" text-anchor="end">HO</text><text x="224.9" y="-57.7">OH</text><text x="241.2" y="-6.8" text-anchor="middle">O</text><text x="182.4" y="53.8" text-anchor="middle">N</text><text x="182.4" y="67.8" text-anchor="middle">H</text></svg>`,
+      levodopa: `<svg viewBox="-121.4 -195 252 133.9" style="--largo:252px"><path d="M60.2 -83.9L49.7 -102.1M-80.9 -172.2L-70.4 -154.1M85.7 -128.1L64.7 -128.1M-78.8 -134.7L-68.3 -152.9M-82.9 -137.1L-72.4 -155.3M-25.4 -128.1L-40.4 -154.1M-25.4 -128.1L4.7 -128.1M-40.4 -154.1L-70.4 -154.1M4.7 -128.1L19.7 -102.1M11.2 -126.7L21.7 -108.5M4.7 -128.1L19.7 -154.1M19.7 -102.1L49.7 -102.1M19.7 -154.1L49.7 -154.1M24.2 -149.1L45.2 -149.1M49.7 -102.1L64.7 -128.1M47.6 -108.5L58.1 -126.7M49.7 -154.1L64.7 -128.1"/><path class="pieno" d="M-40.4 -154.1L-26.8 -170.5L-32.9 -174Z"/><text x="59.2" y="-71.1">OH</text><text x="-79.9" y="-175" text-anchor="end">HO</text><text x="89.2" y="-123.1">OH</text><text x="-85.4" y="-123.1" text-anchor="middle">O</text><text x="-30.9" y="-175">NH₂</text></svg>`,
+      metionina: `<svg viewBox="-82.5 -178.9 156 124.9" style="--largo:156px"><path d="M43.5 -86L22.5 -86M57 -78.2L67.5 -60M-27 -156.1L-37.5 -137.9M-58.5 -135.5L-37.5 -135.5M-58.5 -140.3L-37.5 -140.3M7.5 -112L-22.5 -112M7.5 -112L22.5 -86M-22.5 -112L-37.5 -137.9"/><path d="M-25.1 -109.4L-23.4 -108.4M-27.4 -106.7L-24.6 -105.1M-29.6 -103.9L-25.9 -101.8M-31.9 -101.2L-27.1 -98.5M-34.1 -98.5L-28.4 -95.1M-36.4 -95.7L-29.6 -91.8"/><text x="52.5" y="-81" text-anchor="middle">S</text><text x="-28" y="-158.9">OH</text><text x="-67.5" y="-132.9" text-anchor="middle">O</text><text x="-32" y="-81" text-anchor="end">H₂N</text></svg>`,
+      piruvato: `<svg viewBox="46 -52.5 97.9 105" style="--largo:98px"><path d="M109.6 -28.5L109.6 -7.5M114.4 -28.5L114.4 -7.5M67.8 -3L86 7.5M88.4 28.5L88.4 7.5M83.6 28.5L83.6 7.5M137.9 7.5L112 -7.5M112 -7.5L86 7.5"/><text x="112" y="-32.5" text-anchor="middle">O</text><text x="54.5" y="-2.5">O⁻</text><text x="86" y="42.5" text-anchor="middle">O</text></svg>`,
+      plp: `<svg viewBox="40.1 -67.5 253.9 135" style="--largo:254px"><path d="M224.2 -3L213.8 3M239.8 -12L250.2 -18M236.5 0.3L242.5 10.7M229.6 -16.5L223.6 -26.9M225.4 -14.1L219.4 -24.5M198.2 3L180 -7.5M83.9 -3L102.1 7.5M120.3 48L102.1 37.5M122.8 43.7L108.5 35.4M135.9 48L154.1 37.5M154.1 7.5L128.1 -7.5M154.1 7.5L180 -7.5M154.1 7.5L154.1 37.5M149.1 12L149.1 33M128.1 -7.5L102.1 7.5M126.7 -0.9L108.5 9.6M128.1 -7.5L128.1 -37.5M102.1 7.5L102.1 37.5M102.1 37.5L76.1 52.5"/><path class="aggiunto" d="M145.1 -50.1L126.9 -39.6M147.5 -45.9L129.3 -35.4"/><text x="232" y="-2.5" text-anchor="middle">P</text><text x="206" y="12.5" text-anchor="middle">O</text><text x="81.6" y="-2.5" text-anchor="end">HO</text><text x="252.5" y="-17.5">OH</text><text x="241.5" y="23.5">OH</text><text class="aggiunto" x="154.1" y="-47.5" text-anchor="middle">O</text><text x="217" y="-28.5" text-anchor="middle">O</text><text x="128.1" y="57.5" text-anchor="middle">N</text></svg>`,
+      sah: `<svg viewBox="45 -119.2 348.6 240" style="--largo:349px"><path d="M221.7 -55.1L202.6 -63.7M237.2 -56.7L254.3 -69M178.2 -25.1L178.3 -46.1M169.7 -13.3L149.7 -6.9M350.3 -74.4L333.3 -62.1M337.9 -41.5L335.7 -62.4M333.1 -41L330.9 -61.9M131.8 24.4L112 30.8M145.6 28.9L157.9 45.8M145.6 62.7L157.9 45.8M141.6 59.7L151.2 46.5M131.8 67.2L112 60.8M93.8 20.3L112 30.8M91.3 24.6L105.6 32.9M78.2 20.3L60 30.8M67.8 65.3L86 75.8M60 51.8L60 30.8M65 51.8L65 35.3M86 96.8L86 75.8M149.8 -55.4L132.1 -31.2M149.8 -55.4L178.3 -46.1M132.1 -31.2L149.7 -6.9M112 30.8L112 60.8M112 60.8L86 75.8M105.6 58.7L87.4 69.2M254.3 -69L281.6 -56.8M281.6 -56.8L305.9 -74.4M305.9 -74.4L333.3 -62.1"/><path d="M149.6 -59L147.7 -58.4M149.1 -62.5L146.1 -61.6M148.6 -66.1L144.5 -64.7M148.1 -69.6L142.8 -67.9M147.5 -73.1L141.2 -71M147 -76.6L139.6 -74.2M128.6 -32.1L128.6 -30.2M125.1 -32.7L125.1 -29.6M121.6 -33.3L121.6 -29M118.1 -33.9L118.1 -28.4M114.6 -34.5L114.6 -27.9M111.1 -35.1L111.1 -27.3M306.6 -77.9L304.6 -77.7M306.8 -81.5L303.7 -81.2M307 -85L302.7 -84.6M307.2 -88.6L301.8 -88M307.4 -92.1L300.8 -91.4M307.7 -95.6L299.9 -94.8"/><path class="pieno" d="M149.7 -6.9L139.8 12L146.5 14.2ZM178.3 -46.1L204.6 -60.8L200.5 -66.5Z"/><text x="230" y="-46.4" text-anchor="middle">S</text><text x="178.2" y="-11.1" text-anchor="middle">O</text><text x="146" y="-78.9" text-anchor="end">HO</text><text x="107.6" y="-26.2" text-anchor="end">HO</text><text x="352.1" y="-74.7">OH</text><text x="336.4" y="-27.3" text-anchor="middle">O</text><text x="140.4" y="26.7" text-anchor="middle">N</text><text x="140.4" y="74.9" text-anchor="middle">N</text><text x="86" y="20.8" text-anchor="middle">N</text><text x="60" y="65.8" text-anchor="middle">N</text><text x="80.5" y="110.8">NH₂</text><text x="308.4" y="-99.2" text-anchor="end">H₂N</text></svg>`,
+      sam: `<svg viewBox="45 -133.4 324.3 257.6" style="--largo:324px"><path d="M221.7 -51.8L202.6 -60.3M237.2 -53.4L254.3 -65.7M230.9 -39.1L232.1 -27.2M178.2 -21.7L178.3 -42.7M169.7 -10L149.7 -3.5M319.9 -113.2L302.9 -100.9M282.7 -107.2L301.9 -98.7M284.7 -111.6L303.8 -103M131.8 27.8L112 34.1M145.6 32.3L157.9 49.1M145.6 66L157.9 49.1M141.6 63.1L151.2 49.9M131.8 70.5L112 64.1M93.8 23.6L112 34.1M91.3 28L105.6 36.2M78.2 23.6L60 34.1M67.8 68.6L86 79.1M60 55.1L60 34.1M65 55.1L65 38.6M86 100.1L86 79.1M178.3 -42.7L149.8 -52.1M149.8 -52.1L132.1 -27.8M132.1 -27.8L149.7 -3.5M254.3 -65.7L281.6 -53.4M112 34.1L112 64.1M281.6 -53.4L305.9 -71M112 64.1L86 79.1M105.6 62.1L87.4 72.6M305.9 -71L302.9 -100.9"/><path d="M149.6 -55.7L147.7 -55.1M149.1 -59.2L146.1 -58.2M148.6 -62.7L144.5 -61.4M148.1 -66.2L142.8 -64.5M147.5 -69.7L141.2 -67.7M147 -73.2L139.6 -70.8M128.6 -28.8L128.6 -26.8M125.1 -29.4L125.1 -26.3M121.6 -30L121.6 -25.7M118.1 -30.6L118.1 -25.1M114.6 -31.2L114.6 -24.5M111.1 -31.8L111.1 -24"/><path class="pieno" d="M149.7 -3.5L139.8 15.4L146.5 17.5ZM305.9 -71L323.7 -59.2L326.5 -65.6ZM178.3 -42.7L204.6 -57.5L200.5 -63.2Z"/><text x="224.5" y="-43.1">S⁺</text><text x="178.2" y="-7.7" text-anchor="middle">O</text><text x="146" y="-75.6" text-anchor="end">HO</text><text x="107.6" y="-22.9" text-anchor="end">HO</text><text x="321.7" y="-113.4">O⁻</text><text x="275.5" y="-108.1" text-anchor="middle">O</text><text x="140.3" y="30" text-anchor="middle">N</text><text x="140.3" y="78.3" text-anchor="middle">N</text><text x="86" y="24.1" text-anchor="middle">N</text><text x="327.8" y="-53.8">NH₂</text><text x="60" y="69.1" text-anchor="middle">N</text><text x="80.5" y="114.1">NH₂</text><text class="aggiunto" x="227.5" y="-13.2">CH₃</text></svg>`,
+      telotristat: `<svg viewBox="-192.2 -334.8 396 289.8" style="--largo:396px"><path d="M-168.2 -267.9L-147.2 -267.9M-31.7 -312L-42.2 -293.8M-24 -283.3L-42.2 -293.8M-60.3 -304.3L-42.2 -293.8M-33.2 -241.9L-12.2 -241.9M158.9 -86L137.9 -86M129.4 -66.6L139.9 -84.8M125.3 -69L135.8 -87.2M-78.2 -214.9L-66.3 -213.7M-91.7 -223.7L-102.2 -241.9M-90.8 -207.7L-99.4 -188.5M-55.4 -203.9L-51.1 -183.4M-60.3 -202.9L-56.9 -186.8M-1.7 -260.1L-12.2 -241.9M2.7 -257.6L-5.6 -243.3M11.9 -267.9L32.9 -267.9M43.4 -234.1L32.9 -215.9M43.4 -249.7L32.9 -267.9M39 -247.2L30.8 -261.5M43.4 -286L32.9 -267.9M-57.2 -267.9L-87.2 -267.9M-57.2 -267.9L-42.2 -293.8M-87.2 -267.9L-102.2 -241.9M-93.7 -266.5L-104.2 -248.3M-87.2 -267.9L-102.2 -293.8M-102.2 -241.9L-132.2 -241.9M92.9 -112L77.9 -137.9M92.9 -112L122.9 -112M-102.2 -293.8L-132.2 -293.8M-106.7 -288.8L-127.7 -288.8M77.9 -137.9L47.9 -137.9M73.4 -142.9L52.4 -142.9M77.9 -137.9L92.9 -163.9M122.9 -112L137.9 -86M-132.2 -241.9L-147.2 -267.9M-130.1 -248.3L-140.6 -266.5M47.9 -189.9L32.9 -215.9M47.9 -189.9L32.9 -163.9M49.9 -183.5L39.4 -165.3M47.9 -189.9L77.9 -189.9M-132.2 -293.8L-147.2 -267.9M-12.2 -241.9L2.9 -215.9M47.9 -137.9L32.9 -163.9M92.9 -163.9L77.9 -189.9M86.3 -165.3L75.8 -183.5M32.9 -215.9L2.9 -215.9M28.4 -220.9L7.4 -220.9M-99.4 -188.5L-77.1 -168.4M-92.7 -189.2L-77.1 -175.1M-51.1 -183.4L-77.1 -168.4M-51.1 -183.4L-23.7 -171.2"/><path d="M-56.3 -264.3L-54.5 -265.3M-55 -261L-52.3 -262.6M-53.8 -257.7L-50 -259.8M-52.5 -254.4L-47.8 -257.1M-51.3 -251L-45.5 -254.4M-50 -247.7L-43.3 -251.6M125.5 -114.5L123.8 -115.5M127.7 -117.2L125 -118.8M130 -120L126.2 -122.1M132.2 -122.7L127.5 -125.5M134.5 -125.5L128.7 -128.8M136.7 -128.2L130 -132.1"/><text x="-177.2" y="-262.9" text-anchor="middle">Cl</text><text x="-27.2" y="-314.8" text-anchor="middle">F</text><text x="-16.2" y="-273.8" text-anchor="middle">F</text><text x="-68.1" y="-303.8" text-anchor="middle">F</text><text x="-42.2" y="-236.9" text-anchor="middle">O</text><text x="162.4" y="-81">OH</text><text x="122.9" y="-55" text-anchor="middle">O</text><text x="-87.2" y="-210.9" text-anchor="middle">N</text><text x="-57.3" y="-207.8" text-anchor="middle">N</text><text x="132.4" y="-132.9">NH₂</text><text x="2.9" y="-262.9" text-anchor="middle">N</text><text x="47.9" y="-236.9" text-anchor="middle">N</text><text x="42.4" y="-288.8">NH₂</text></svg>`,
+      thf: `<svg viewBox="40.1 -126.8 463.5 240.7" style="--largo:464px"><path d="M130.5 -16.8L130.5 -37.8M125.7 -16.8L125.7 -37.8M366 29.4L366.1 8.4M361.2 29.4L361.3 8.4M459.8 4.3L441.7 -6.3M439.4 -27.3L439.3 -6.3M444.2 -27.3L444.1 -6.3M459.5 94.3L441.4 83.7M424.3 96.2L442.5 85.8M421.9 92.1L440.2 81.6M188.7 -41.2L208 -52.2M173.1 -41.4L154 -52.8M188.7 -94.4L208 -83.4M173.1 -94.2L154 -82.8M252.2 -47.5L234 -37.1M267.8 -47.4L285.9 -36.9M135.9 -93.3L154 -82.8M120.3 -93.3L102.1 -82.8M122.8 -89L108.5 -80.7M109.9 -48.3L128.1 -37.8M102.1 -61.8L102.1 -82.8M381.9 -2L363.7 8.4M83.9 -93.3L102.1 -82.8M208 -52.2L208 -83.4M208 -52.2L234 -37.1M154 -52.8L154 -82.8M149 -57.3L149 -78.3M154 -52.8L128.1 -37.8M285.9 -36.9L285.8 -6.9M290.9 -32.3L290.8 -11.3M285.9 -36.9L312 -51.8M415.7 8.6L415.5 38.6M415.7 8.6L441.7 -6.3M415.5 38.6L441.5 53.7M285.8 -6.9L311.7 8.2M312 -51.8L337.9 -36.7M313.3 -45.2L331.5 -34.6M337.8 -6.7L311.7 8.2M331.4 -8.8L313.2 1.7M337.8 -6.7L337.9 -36.7M337.8 -6.7L363.7 8.4M441.5 53.7L441.4 83.7"/><path d="M413.1 6L412.1 7.7M410.4 3.8L408.8 6.5M407.7 1.5L405.5 5.2M404.9 -0.8L402.2 3.9M402.2 -3L398.9 2.7M399.5 -5.3L395.6 1.4"/><text x="128.1" y="-2.8" text-anchor="middle">O</text><text x="363.6" y="43.4" text-anchor="middle">O</text><text x="462.1" y="13.8">OH</text><text x="441.8" y="-31.3" text-anchor="middle">O</text><text x="461.8" y="103.8">OH</text><text x="415.3" y="103.6" text-anchor="middle">O</text><text x="180.9" y="-31.8" text-anchor="middle">N</text><text x="180.9" y="-17.8" text-anchor="middle">H</text><text x="180.9" y="-93.8" text-anchor="middle">N</text><text x="180.9" y="-107.8" text-anchor="middle">H</text><text x="260" y="-47" text-anchor="middle">N</text><text x="260" y="-61" text-anchor="middle">H</text><text x="128.1" y="-92.8" text-anchor="middle">N</text><text x="107.6" y="-47.8" text-anchor="end">HN</text><text x="389.7" y="-1.5" text-anchor="middle">N</text><text x="389.7" y="-15.5" text-anchor="middle">H</text><text x="81.6" y="-92.8" text-anchor="end">H₂N</text></svg>`,
+      tpp: `<svg viewBox="-194.5 -194.2 387.5 140.2" style="--largo:387px"><path d="M20.8 -78.3L20.8 -99.3M29.3 -66.5L49.3 -60M-74.4 -113.8L-63.4 -118.7M-90.8 -106.5L-101.8 -101.6M-86.3 -118.4L-91.1 -129.3M-81.1 -100.9L-76.2 -90M-76.7 -102.9L-71.9 -91.9M-127 -110.3L-117.3 -103.2M-141.5 -120.9L-151.3 -127.9M-139.6 -108.3L-146.6 -98.6M-127 -121.4L-120 -131.1M-130.9 -124.3L-123.9 -134M-47.9 -117L-30.9 -104.7M61.6 -91.6L49.3 -108.5M75.9 -84.3L96.9 -84.3M61.6 -77L49.3 -60M57.6 -79.9L47.9 -66.6M152.4 -128.4L141.9 -110.3M148.1 -130.9L139.9 -116.6M152.4 -144L141.9 -162.2M107.4 -154.4L96.9 -136.2M120.9 -162.2L141.9 -162.2M120.9 -157.2L137.4 -157.2M152.4 -92.1L141.9 -110.3M49.3 -108.5L20.8 -99.3M46.6 -102.4L26.6 -95.9M49.3 -108.5L58.6 -137.1M20.8 -99.3L-3.5 -116.9M96.9 -84.3L111.9 -110.3M-3.5 -116.9L-30.9 -104.7M111.9 -110.3L141.9 -110.3M111.9 -110.3L96.9 -136.2M114 -116.6L103.5 -134.8M141.9 -162.2L156.9 -188.2"/><text x="20.8" y="-64.3" text-anchor="middle">S</text><text x="-82.6" y="-105.1" text-anchor="middle">P</text><text x="-134.3" y="-110.6" text-anchor="middle">P</text><text x="-55.2" y="-117.3" text-anchor="middle">O</text><text x="-110" y="-92.9" text-anchor="middle">O</text><text x="-100.3" y="-132.5">OH</text><text x="-70.4" y="-77.7" text-anchor="middle">O</text><text x="-153" y="-128.2" text-anchor="end">HO</text><text x="-146.4" y="-86.3" text-anchor="end">HO</text><text x="-116.6" y="-134.8" text-anchor="middle">O</text><text x="61.4" y="-79.3">N⁺</text><text x="156.9" y="-131.2" text-anchor="middle">N</text><text x="111.9" y="-157.2" text-anchor="middle">N</text><text x="151.4" y="-79.3">NH₂</text></svg>`,
+      carbossile: `<svg viewBox="-41 -45 103 75" style="--largo:103px"><path d="M-18.2 10.5L0 0M2.4 0L2.4 -21M-2.4 0L-2.4 -21M0 0L18.2 10.5"/><text x="-26" y="20" text-anchor="middle">R</text><text x="0" y="-25" text-anchor="middle">O</text><text x="20.5" y="20">OH</text></svg>`,
+      acetile: `<svg viewBox="-41 -45 73 75" style="--largo:73px"><path d="M-18.2 10.5L0 0M2.4 0L2.4 -21M-2.4 0L-2.4 -21M0 0L26 15"/><text x="-26" y="20" text-anchor="middle">R</text><text x="0" y="-25" text-anchor="middle">O</text></svg>`,
+      amminoacido: `<svg viewBox="-62 -60 149.9 105" style="--largo:150px"><path d="M0 21L0 0M0 0L-18.2 -10.5M0 0L26 -15M28.4 -15L28.4 -36M23.6 -15L23.6 -36M26 -15L44.2 -4.5"/><text x="0" y="35" text-anchor="middle">R</text><text x="-20.5" y="-10" text-anchor="end">H₂N</text><text x="26" y="-40" text-anchor="middle">O</text><text x="46.5" y="5">OH</text></svg>`,
+      chetoacido: `<svg viewBox="-41 -45 128.9 105" style="--largo:129px"><path d="M-18.2 10.5L0 0M2.4 0L2.4 -21M-2.4 0L-2.4 -21M0 0L26 15M23.6 15L23.6 36M28.4 15L28.4 36M26 15L44.2 4.5"/><text x="-26" y="20" text-anchor="middle">R</text><text x="0" y="-25" text-anchor="middle">O</text><text x="26" y="50" text-anchor="middle">O</text><text x="46.5" y="5">OH</text></svg>`,
+      schiff: `<svg viewBox="-41 -45 107.9 75" style="--largo:108px"><path d="M-18.2 10.5L0 0M-1.2 2.1L17 12.6M1.2 -2.1L19.4 8.4M33.8 10.5L44.2 4.5M0 0L0 -21"/><text x="-26" y="20" text-anchor="middle">R</text><text x="26" y="20" text-anchor="middle">N</text><text x="52" y="5" text-anchor="middle">R′</text><text x="0" y="-25" text-anchor="middle">H</text></svg>`,
+      metile: `<svg viewBox="-45 -45 90 90" style="--largo:90px"><path d="M-21 0L-9 0M0 -9L0 -21M0 9L0 21M9 0L21 0"/><text x="-30" y="5" text-anchor="middle">R</text><text x="0" y="5" text-anchor="middle">C</text><text x="0" y="-25" text-anchor="middle">H</text><text x="0" y="35" text-anchor="middle">H</text><text x="30" y="5" text-anchor="middle">H</text></svg>`,
+      ossidrile: `<svg viewBox="-45 -15 86 45" style="--largo:86px"><path d="M-21 0L-9 0M7.8 4.5L18.2 10.5"/><text x="-30" y="5" text-anchor="middle">R</text><text x="0" y="5" text-anchor="middle">O</text><text x="26" y="20" text-anchor="middle">H</text></svg>`,
+      amminico: `<svg viewBox="-45 -39 78 78" style="--largo:78px"><path d="M-21 0L-9 0M5.4 -7.2L12.6 -16.8M5.4 7.2L12.6 16.8"/><text x="-30" y="5" text-anchor="middle">R</text><text x="0" y="5" text-anchor="middle">N</text><text x="18" y="-19" text-anchor="middle">H</text><text x="18" y="29" text-anchor="middle">H</text></svg>`,
+      ammina: `<svg viewBox="-45 -39 78 78" style="--largo:78px"><path d="M-21 0L-9 0M5.4 -7.2L12.6 -16.8M5.4 7.2L12.6 16.8"/><text x="-30" y="5" text-anchor="middle">R</text><text x="0" y="5" text-anchor="middle">N</text><text x="18" y="-19" text-anchor="middle">H</text><text x="18" y="29" text-anchor="middle">H</text></svg>`
+    };
+
+    /* =====================================================
+       2. STATO DELLA PARTITA
+       ===================================================== */
+    let numeroVia = 0;      // via in corso
+    let via = VIE[0];
+    let passaggio = 0;      // passaggio in corso
+    let risolti = 0;        // passaggi già completati
+    let punti = 0;          // risposte esatte al primo tentativo
+    let haSbagliato = false;
+    // Solo per l'esercizio sul codone: basi scelte, posizioni già giuste
+    let tripletta = [], ferme = [];
+
+    const el = id => document.getElementById(id);
+
+    // Tappe completate: restano segnate finché la scheda del browser è aperta
+    const completate = new Set();
+    try {
+      JSON.parse(sessionStorage.getItem("tappe") || "[]").forEach(tappa => completate.add(tappa));
+    } catch { /* memoria del browser non disponibile: si riparte da zero */ }
+
+    function segnaCompletata() {
+      completate.add(via.menu);
+      try {
+        sessionStorage.setItem("tappe", JSON.stringify([...completate]));
+      } catch { /* la spunta vale solo fino al prossimo caricamento */ }
+      disegnaMenu();
+    }
+
+    /* =====================================================
+       3. DISEGNO
+       ===================================================== */
+    // Numerazione dell'indolo: numero e posizione
+    const NUMERI = [[1, 70, 34], [2, 82, 5], [3, 60, -32], [4, 0, -37], [5, -36, -13], [6, -36, 24], [7, 0, 47]];
+
+    function disegnaMolecola({ nome, c5, cooh, acetile, soloAnello, numeri }) {
+      const linea = (x1, y1, x2, y2, c = "") =>
+        `<line class="${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+      return `
+        <svg viewBox="${soloAnello ? "-74 -54 188 110" : "-96 -108 248 160"}" role="img" aria-label="Formula di struttura: ${nome}">
+          <path d="M0-30 26-15 26 15 0 30-26 15-26-15Z M26-15 54.5-24.3 72.2 0 60 16.8 M47 21.9 26 15"/>
+          <path d="M-1-23.5-20.500-12.200 M-20.500 12.200-1 23.500 M20.500-11V11 M53-18 65.500-0.500"/>
+          ${soloAnello ? "" : '<path d="M54.500-24.300 63.800-52.800 93.100-59 99.500-78"/>'}
+          <text x="54" y="31" text-anchor="middle">N</text>
+          <text x="54" y="45" text-anchor="middle">H</text>
+          ${soloAnello ? "" : acetile
+            ? '<text x="112" y="-84" text-anchor="end"><tspan class="aggiunto">H₃C–CO</tspan>–NH</text>'
+            : '<text x="97" y="-84">NH₂</text>'}
+          ${c5 ? linea(-26, -15, -46, -26.5, "aggiunto") + `<text class="aggiunto" x="-49" y="-25" text-anchor="end">${c5}</text>` : ""}
+          ${cooh ? linea(93.1, -59, 107, -43, "rimosso") + '<text class="rimosso" x="101" y="-29">COOH</text>' : ""}
+          ${numeri ? NUMERI.map(([n, x, y]) => `<text class="numero" x="${x}" y="${y}" text-anchor="middle">${n}</text>`).join("") : ""}
+        </svg>`;
+    }
+
+    // Schema del codone: mRNA, anticodone (dopo il secondo passaggio) e amminoacido
+    function disegnaCodone() {
+      const { mRNA, anticodone } = via.codone;
+      const trovato = risolti >= 1, appaiato = risolti >= 2;
+      const fila = (basi, da, a) =>
+        `<span class="estremo">${da}</span>${[...basi].map(b => `<span class="base">${b}</span>`).join("")}<span class="estremo">${a}</span>`;
+      const legami = [...mRNA].map(b => `<span class="legami-h">${"<i></i>".repeat("GC".includes(b) ? 3 : 2)}</span>`).join("");
+      return `
+        <li class="molecola codone">
+          <span class="filamenti">
+            ${fila(trovato ? mRNA : "???", "5′", "3′")}
+            ${appaiato ? `<span></span>${legami}<span></span>${fila(anticodone, "3′", "5′")}` : ""}
+          </span>
+          <strong>${collega(appaiato ? "Codone e anticodone" : "Codone")}</strong>
+          <span>${appaiato ? "mRNA sopra, tRNA sotto" : "sull'mRNA"}</span>
+        </li>
+        <li class="reazione ${trovato ? "fatta" : "in-corso"}">
+          <span class="enzima">${collega("Ribosoma")}</span>
+          <span class="freccia" aria-hidden="true"></span>
+          <span class="cofattore">${appaiato ? "legami a idrogeno" : trovato ? "legame?" : "basi?"}</span>
+        </li>
+        <li class="molecola">
+          ${disegnaMolecola(via.molecole[0])}
+          <strong>${collega(via.molecole[0].nome)}</strong>
+          <span>${via.molecole[0].sigla}</span>
+        </li>`;
+    }
+
+    // Frammento di DNA, mRNA e peptide durante la traduzione, a partire dal filamento
+    // codificante (12 basi). Nel ribosoma ci sono il secondo e il terzo codone.
+    function disegnaFrammento(codificante) {
+      const coppia = { A: "T", T: "A", G: "C", C: "G" };
+      const stampo = [...codificante].map(b => coppia[b]).join("");
+      const mRNA = codificante.replaceAll("T", "U");
+      const anticodoni = stampo.replaceAll("T", "U");
+      const peptide = mRNA.match(/.../g).map(codone => SIGLE[traduci(codone)]);
+
+      const x = i => 40 + i * 34 + Math.floor(i / 3) * 12;   // bordo sinistro della base i
+      const centro = k => x(k * 3 + 1) + 15;                 // centro del codone k
+      const scritta = (px, y, testo, classe = "", ancora = "start") =>
+        `<text class="${classe}" x="${px}" y="${y}" text-anchor="${ancora}">${testo}</text>`;
+      const fila = (basi, y, da, a, primo = 0, ultimo = 11) =>
+        [...basi].map((b, i) => i < primo || i > ultimo ? "" :
+          `<rect class="${i >= 6 && i < 9 ? "scelta" : ""}" x="${x(i)}" y="${y}" width="30" height="28" rx="5"/>
+           <text class="${i >= 6 && i < 9 ? "scelta" : ""}" x="${x(i) + 15}" y="${y + 20}" text-anchor="middle">${b}</text>`).join("") +
+        (da ? scritta(x(primo) - 8, y + 19, da, "nota", "end") + scritta(x(ultimo) + 38, y + 19, a, "nota") : "");
+      const ponti = (y, primo = 0, ultimo = 11) => Array.from({ length: ultimo - primo + 1 }, (_, n) =>
+        `<line class="ponte" x1="${x(primo + n) + 15}" y1="${y}" x2="${x(primo + n) + 15}" y2="${y + 10}"/>`).join("");
+      const amminoacido = (cx, cy, nome, scelto) =>
+        `<circle class="${scelto ? "scelta" : ""}" cx="${cx}" cy="${cy}" r="21"/>` + scritta(cx, cy + 5, nome, scelto ? "scelta" : "", "middle");
+
+      return `
+        <div class="frammento" tabindex="0" role="img" aria-label="Frammento di DNA ${codificante}, il suo mRNA ${mRNA} nel ribosoma e il peptide ${peptide[0]}-${peptide[1]} a cui si sta per aggiungere ${peptide[2]}">
+          <svg viewBox="0 0 520 408" aria-hidden="true">
+            ${scritta(x(0), 18, "DNA: filamento codificante e filamento stampo")}
+            ${fila(codificante, 28, "5′", "3′")}${ponti(56)}${fila(stampo, 66, "3′", "5′")}
+            <path class="freccia-svg" d="M${centro(0)} 102V132M${centro(0) - 6} 125l6 8 6-8"/>
+            ${scritta(centro(0) + 16, 122, "trascrizione", "nota")}
+
+            <rect class="ribosoma" x="${x(3) - 16}" y="160" width="${x(8) + 46 - x(3) + 16}" height="138" rx="34"/>
+            ${scritta(x(0), 158, "mRNA")}
+            ${fila(mRNA, 170, "5′", "3′")}${ponti(198, 3, 8)}${fila(anticodoni, 208, "", "", 3, 8)}
+            ${[1, 2].map(k => `<path class="trna" d="M${centro(k)} 236V318"/>` + scritta(centro(k) + 9, 264, "tRNA", "nota")).join("")}
+            ${scritta(x(9) + 8, 264, "ribosoma", "nota")}
+
+            <path class="catena" d="M${centro(1) - 64} 339H${centro(1)}"/>
+            ${amminoacido(centro(1) - 64, 339, peptide[0])}${amminoacido(centro(1), 339, peptide[1])}${amminoacido(centro(2), 339, peptide[2], true)}
+            <path class="freccia-svg" d="M${centro(1) + 27} 339H${centro(2) - 28}M${centro(2) - 35} 333l8 6-8 6"/>
+            ${scritta(centro(1) - 32, 382, "peptide in crescita", "nota", "middle")}
+            ${scritta(centro(2), 382, "nuovo amminoacido", "nota", "middle")}
+          </svg>
+        </div>`;
+    }
+
+    // Sugli schermi piccoli la via scorre di lato: porta al centro il punto in cui si è arrivati
+    function centraVia() {
+      const attuale = el("via").querySelector(".in-corso") || el("via").querySelector(".nuova") || el("via").lastElementChild;
+      el("via").scrollLeft = attuale.offsetLeft - (el("via").clientWidth - attuale.offsetWidth) / 2;
+    }
+
+    function disegnaVia() {
+      disegnaSchema();
+      centraVia();
+    }
+
+    function disegnaSchema() {
+      if (via.codone) {
+        el("via").innerHTML = disegnaCodone();
+        return;
+      }
+      el("via").innerHTML = via.molecole.map((m, i) => {
+        const formata = i <= risolti;
+        const molecola = `
+          <li class="molecola ${formata ? "" : "da-formare"} ${i === risolti && i > 0 ? "nuova" : ""}">
+            ${formata ? disegnaMolecola(m) : '<span class="ignota" aria-hidden="true">?</span>'}
+            <strong>${collega(m.nome)}</strong>
+            <span>${m.sigla}${formata ? "" : " · da ottenere"}</span>
+          </li>`;
+
+        const p = via.passaggi[i];
+        if (!p || i === via.molecole.length - 1) return molecola;   // dopo l'ultima molecola non ci sono reazioni
+        const fatto = i < risolti;
+        const inCorso = i === passaggio && !fatto;
+        return molecola + `
+          <li class="reazione ${fatto ? "fatta" : ""} ${inCorso ? "in-corso" : ""}">
+            <span class="enzima">${collega(p.siglaEnzima)}</span>
+            <span class="freccia" aria-hidden="true"></span>
+            <span class="cofattore">${fatto ? p.cofattore : "cofattori?"}</span>
+          </li>`;
+      }).join("");
+    }
+
+    // Trova i termini del glossario in un testo e li rende cliccabili
+    // (solo la prima volta che compaiono nello stesso testo)
+    const CHIAVI = new Map(Object.entries(GLOSSARIO).flatMap(([chiave, voce]) =>
+      voce.forme.map(forma => [forma.toLowerCase(), chiave])));
+    const TERMINI = new RegExp(
+      "(?<![\\p{L}\\p{N}-])(?:" +
+      [...CHIAVI.keys()].sort((a, b) => b.length - a.length).join("|") +
+      ")(?![\\p{L}\\p{N}])", "giu");
+
+    function collega(testo, escludi) {
+      const gia = new Set([escludi]);
+      return testo.replace(TERMINI, parola => {
+        const chiave = CHIAVI.get(parola.toLowerCase());
+        if (gia.has(chiave)) return parola;
+        gia.add(chiave);
+        return `<a class="termine" href="#voce" data-voce="${chiave}" aria-haspopup="dialog">${parola}</a>`;
+      });
+    }
+
+    // Nella schermata visibile lascia cliccabile ogni termine una volta sola:
+    // la prima, a partire dallo schema in alto. Va chiamata dopo ogni aggiornamento.
+    function togliDoppioni() {
+      const gia = new Set();
+      let sezione = null;
+      document.querySelectorAll("main .termine").forEach(termine => {
+        if (termine.closest("[hidden]")) return;
+        // Negli approfondimenti è aperta una sezione alla volta: si riparte da capo in ognuna
+        if (termine.closest(".sezione") !== sezione) {
+          sezione = termine.closest(".sezione");
+          gia.clear();
+        }
+        if (gia.has(termine.dataset.voce)) termine.replaceWith(termine.textContent);
+        else gia.add(termine.dataset.voce);
+      });
+    }
+
+    function apriVoce(chiave) {
+      const { titolo, formula, molecola, verde, testo } = GLOSSARIO[chiave];
+      const disegno = molecola ? disegnaMolecola(molecola) : STRUTTURE[chiave];
+      el("titolo-voce").textContent = titolo;
+      el("struttura-voce").hidden = !disegno;
+      el("disegno-voce").innerHTML = disegno || "";
+      el("disegno-voce").scrollLeft = 0;
+      el("disegno-voce").firstElementChild?.setAttribute("role", "img");
+      el("disegno-voce").firstElementChild?.setAttribute("aria-label", `Formula di struttura: ${titolo}`);
+      el("verde-voce").hidden = !verde;
+      el("verde-voce").textContent = verde || "";
+      el("formula-voce").hidden = !formula;
+      el("formula-voce").textContent = formula
+        ? `${/^C[₀-₉]/.test(formula) ? "Formula bruta" : "Formula"}: ${formula}` : "";
+      el("testo-voce").innerHTML = collega(testo, chiave);
+      if (!el("voce").open) el("voce").showModal();
+      el("voce").scrollTop = 0;
+      el("titolo-voce").focus();
+    }
+
+    /* =====================================================
+       4. GIOCO
+       ===================================================== */
+    function mescola(lista) {
+      const a = [...lista];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function mostraPassaggio() {
+      const p = via.passaggi[passaggio];
+      haSbagliato = false;
+
+      el("titolo-passaggio").textContent =
+        `${p.nome}${p.nota ? ` (${p.nota})` : ""}`;
+      el("intro-via").hidden = passaggio > 0;
+      el("via").classList.remove("festa");
+      el("descrizione").innerHTML = collega(p.descrizione);
+      el("quesito").innerHTML = collega(p.quesito);
+      el("riscontro").className = "riscontro";
+      el("riscontro").textContent = "";
+      el("avanti").hidden = true;
+
+      el("opzioni").classList.toggle("composizione", Boolean(p.tripletta));
+      if (p.tripletta) {
+        tripletta = ["", "", ""];
+        ferme = [false, false, false];
+        disegnaTripletta();
+      } else el("opzioni").replaceChildren(...mescola(p.opzioni).map(opzione => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "opzione";
+        b.textContent = opzione.testo;
+        b.addEventListener("click", () => rispondi(opzione, b));
+        return b;
+      }));
+      disegnaPassi();
+      disegnaVia();
+      togliDoppioni();
+    }
+
+    // Barra di avanzamento della tappa
+    function disegnaPassi() {
+      const tot = via.passaggi.length;
+      el("conta-domande").textContent = `Domanda ${passaggio + 1} di ${tot}`;
+      el("passi").innerHTML = via.passaggi.map((_, i) =>
+        `<i class="${i < risolti ? "fatto" : i === passaggio ? "attuale" : ""}"></i>`).join("");
+    }
+
+    /* ----- Esercizio sul codone: comporre la tripletta ----- */
+    const BASI = { U: "Uracile", C: "Citosina", A: "Adenina", G: "Guanina" };
+    // Codice genetico standard, con le basi nell'ordine U, C, A, G (* = stop)
+    const CODICE = "FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG";
+    const AMMINOACIDI = {
+      F: "la fenilalanina", L: "la leucina", S: "la serina", Y: "la tirosina", C: "la cisteina", W: "il triptofano",
+      P: "la prolina", H: "l'istidina", Q: "la glutammina", R: "l'arginina", I: "l'isoleucina", M: "la metionina",
+      T: "la treonina", N: "l'asparagina", K: "la lisina", V: "la valina", A: "l'alanina", D: "l'acido aspartico",
+      E: "l'acido glutammico", G: "la glicina"
+    };
+
+    const SIGLE = {
+      F: "Phe", L: "Leu", S: "Ser", Y: "Tyr", C: "Cys", W: "Trp", P: "Pro", H: "His", Q: "Gln", R: "Arg",
+      I: "Ile", M: "Met", T: "Thr", N: "Asn", K: "Lys", V: "Val", A: "Ala", D: "Asp", E: "Glu", G: "Gly", "*": "stop"
+    };
+
+    function traduci(codone) {
+      const [a, b, c] = [...codone].map(base => Object.keys(BASI).indexOf(base));
+      return CODICE[a * 16 + b * 4 + c];
+    }
+
+    function creaBottone(classe, html, azione, etichetta) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = classe;
+      b.innerHTML = html;
+      if (etichetta) b.setAttribute("aria-label", etichetta);
+      b.addEventListener("click", azione);
+      return b;
+    }
+
+    function disegnaTripletta() {
+      const posti = document.createElement("div");
+      posti.className = "posti";
+      posti.append("5′", ...tripletta.map((base, i) => {
+        const stato = !base ? "vuota" : BASI[base] + (ferme[i] ? ", corretta" : ", premi per toglierla");
+        const b = creaBottone(`posto${base ? " pieno" : ""}${ferme[i] ? " ferma" : ""}`, base || "&nbsp;",
+          () => { tripletta[i] = ""; disegnaTripletta(); }, `Posizione ${i + 1}: ${stato}`);
+        b.disabled = ferme[i] || !base;
+        return b;
+      }), "3′");
+      if (ferme.every(Boolean)) {   // tripletta completata
+        el("opzioni").replaceChildren(posti);
+        return;
+      }
+
+      const piena = !tripletta.includes("");
+      const scelta = document.createElement("div");
+      scelta.className = "basi";
+      scelta.append(...Object.entries(BASI).map(([sigla, nome]) => {
+        const b = creaBottone("opzione", `<strong>${sigla}</strong> ${nome}`, () => {
+          tripletta[tripletta.indexOf("")] = sigla;
+          disegnaTripletta();
+          document.querySelector(tripletta.includes("") ? `[data-base=${sigla}]` : ".verifica").focus();
+        });
+        b.dataset.base = sigla;
+        b.disabled = piena;
+        return b;
+      }));
+      const verifica = creaBottone("avanti verifica", "Verifica la tripletta", verificaTripletta);
+      verifica.disabled = !piena;
+      el("opzioni").replaceChildren(posti, scelta, verifica);
+    }
+
+    function verificaTripletta() {
+      const p = via.passaggi[passaggio];
+      const scelta = tripletta.join("");
+      ferme = tripletta.map((base, i) => base === p.tripletta[i]);
+      if (ferme.every(Boolean)) {
+        mostraEsito(true, p.spiegazione);
+        disegnaTripletta();
+        completaPassaggio();
+        return;
+      }
+
+      haSbagliato = true;
+      const codificato = traduci(scelta);
+      const giuste = ferme.flatMap((ok, i) => ok ? [`${i + 1}ª`] : []);
+      mostraEsito(false, [
+        codificato === "*" ? `${scelta} è un codone di stop: segnala la fine della proteina.`
+          : `${scelta} codifica per ${AMMINOACIDI[codificato]}.`,
+        giuste.length === 0 ? "Nessuna base è al posto giusto."
+          : giuste.length === 1 ? `La ${giuste[0]} base è giusta.`
+          : `La ${giuste.join(" e la ")} base sono giuste.`,
+        p.indizi[ferme[0] ? 1 : 0]   // un indizio sulla prima base o sulle altre due
+      ].join(" "));
+      tripletta = tripletta.map((base, i) => ferme[i] ? base : "");   // le basi giuste restano
+      disegnaTripletta();
+      togliDoppioni();
+      document.querySelector(".basi button").focus();
+    }
+
+    function mostraEsito(giusta, spiegazione) {
+      const esito = document.createElement("strong");
+      esito.textContent = giusta ? "Esatto. " : "Non è questa. ";
+      el("riscontro").className = `riscontro ${giusta ? "ok" : "no"}`;
+      const riquadro = document.createElement("div");
+      riquadro.className = "spiegazione";
+      riquadro.append(esito);
+      esito.insertAdjacentHTML("afterend", collega(spiegazione) + (giusta ? "" : " Riprova."));
+      el("riscontro").replaceChildren(riquadro);
+    }
+
+    function rispondi(opzione, bottone) {
+      const giusta = Boolean(opzione.corretta);
+      bottone.classList.add(giusta ? "giusta" : "sbagliata");
+      bottone.disabled = true;
+
+      mostraEsito(giusta, opzione.spiegazione);
+
+      if (!giusta) {
+        haSbagliato = true;
+        togliDoppioni();
+        el("opzioni").querySelector("button:not(:disabled)").focus();
+        return;
+      }
+
+      // A domanda chiusa le opzioni non sono più pulsanti, così i loro termini diventano cliccabili
+      el("opzioni").querySelectorAll("button").forEach(b => {
+        const riquadro = document.createElement("div");
+        riquadro.className = `${b.className} chiusa`;
+        riquadro.innerHTML = `<span>${collega(b.textContent)}</span>`;
+        b.replaceWith(riquadro);
+      });
+      completaPassaggio();
+    }
+
+    // Comune a tutti gli esercizi, dopo la risposta esatta
+    function completaPassaggio() {
+      if (!haSbagliato) punti++;
+      mostraBonus(via.passaggi[passaggio].bonus);
+      risolti++;
+      if (via.passaggi[passaggio].approfondisci) {
+        const invito = creaBottone("avanti secondario", via.recap.pulsante, () => mostraRecap(true));
+        invito.id = "approfondisci";
+        el("riscontro").querySelector(".spiegazione").append(invito);
+      }
+      el("punti").textContent = punti;
+      el("via").classList.add("festa");
+      disegnaPassi();
+      disegnaVia();
+
+      el("avanti").textContent =
+        risolti < via.passaggi.length ? "Passaggio successivo" : "Vedi il riepilogo";
+      togliDoppioni();
+      el("avanti").hidden = false;
+      // Prima si legge la spiegazione, poi si va avanti
+      el("avanti").focus({ preventScroll: true });
+      el("riscontro").scrollIntoView({ block: "nearest" });
+    }
+
+    function mostraBonus(bonus) {
+      if (!bonus) return;
+      const riquadro = document.createElement("div");
+      riquadro.className = "bonus";
+      const titolo = document.createElement("h3");
+      titolo.textContent = `Curiosità: ${bonus.titolo}`;
+      // "testo" può essere una frase sola o un elenco di paragrafi
+      const paragrafi = [bonus.testo].flat().map(frase => {
+        const p = document.createElement("p");
+        p.innerHTML = collega(frase);
+        return p;
+      });
+      riquadro.append(titolo, ...paragrafi);
+      if (bonus.fonte) {
+        const fonte = document.createElement("p");
+        fonte.className = "fonte";
+        const fonti = [bonus.fonte].flat();
+        fonte.innerHTML = (fonti.length > 1 ? "Fonti" : "Fonte") + " (in inglese): " +
+          fonti.map(f => `<a href="${f.url}" target="_blank" rel="noopener">${f.testo}</a>`).join("; ");
+        riquadro.append(fonte);
+      }
+      el("riscontro").append(riquadro);
+    }
+
+    function avanza() {
+      passaggio++;
+      if (passaggio < via.passaggi.length) {
+        mostraPassaggio();
+        el("titolo-passaggio").focus();
+      } else {
+        mostraFinale();
+      }
+    }
+
+    function mostraFinale() {
+      const tot = via.passaggi.length;
+      mostraSchermata("finale");
+      segnaCompletata();
+      el("titolo-finale").textContent = via.fine || `${via.molecole.at(-1).nome} ottenuta`;
+      el("testo-finale").textContent = punti === tot
+        ? "Hai risposto bene al primo tentativo a tutte le domande."
+        : `Domande indovinate al primo tentativo: ${punti} su ${tot}. Ripassa lo schema e riprova.`;
+      el("stelle").setAttribute("aria-label", `${punti} stelle su ${tot}`);
+      el("stelle").innerHTML = via.passaggi.map((_, i) => `<span class="${i < punti ? "presa" : ""}">★</span>`).join("");
+      el("ripasso").innerHTML = via.passaggi.map((p, i) =>
+        `<li><strong>${p.nome}</strong>: ${collega(p.riepilogo || `${via.molecole[i].sigla} → ${via.molecole[i + 1].sigla}, enzima ${p.siglaEnzima}, cofattori: ${p.cofattore}`)}</li>`
+      ).join("");
+
+      const prossima = VIE[numeroVia + 1];
+      el("apri-recap").hidden = !via.recap;
+      if (via.recap) el("apri-recap").textContent = via.recap.pulsante;
+      el("prossima-via").hidden = !prossima;
+      el("prossima-via").classList.toggle("secondario", Boolean(via.recap));
+      if (prossima) el("prossima-via").textContent = invitoA(prossima);
+      togliDoppioni();
+      el("titolo-finale").focus();
+    }
+
+    const invitoA = prossima => prossima.invito || `Continua con la ${prossima.menu.toLowerCase()}`;
+
+    // Mostra una sola schermata: "inizio", "domanda", "finale" o "recap"
+    function mostraSchermata(nome) {
+      for (const s of ["inizio", "domanda", "finale", "recap"]) el(s).hidden = s !== nome;
+      for (const s of ["testata", "scena", "corpo"]) el(s).hidden = nome === "inizio";
+      if (nome !== "inizio") disegnaMenu();
+      fermaMetamorfosi();
+      if (nome === "inizio") return;
+
+      const testi = nome === "recap" ? via.recap : via;
+      el("via").hidden = nome === "recap";
+      el("scena").classList.toggle("senza-schema", nome === "recap");
+      el("titolo-via").textContent = testi.titolo;
+      el("intro-via").textContent = testi.intro;
+      el("intro-via").hidden = nome === "finale" || (nome === "domanda" && passaggio > 0);
+    }
+
+    /* ----- Schermata iniziale ----- */
+    let orologio = null;
+    function fermaMetamorfosi() { clearInterval(orologio); }
+
+    // Il triptofano diventa melatonina, una molecola alla volta; alla fine si ferma
+    function avviaMetamorfosi() {
+      const molecole = [...VIE[0].molecole, ...VIE.at(-1).molecole.slice(1)];
+      const mostra = i => {
+        el("metamorfosi").innerHTML = `<div class="cambia">${disegnaMolecola(molecole[i])}</div>`;
+        el("nome-metamorfosi").textContent = molecole[i].nome;
+      };
+      fermaMetamorfosi();
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        mostra(molecole.length - 1);
+        return;
+      }
+      let i = 0;
+      mostra(0);
+      orologio = setInterval(() => {
+        mostra(++i);
+        if (i === molecole.length - 1) fermaMetamorfosi();
+      }, 1600);
+    }
+
+    function mostraInizio() {
+      mostraSchermata("inizio");
+      const prossima = VIE.findIndex(v => !completate.has(v.menu));
+      el("gioca").textContent = completate.size === 0 ? "Inizia a giocare" : prossima < 0 ? "Rigioca dall'inizio" : "Continua a giocare";
+      el("gioca").onclick = () => scegliVia(Math.max(prossima, 0));
+      el("mappa").replaceChildren(...VIE.map((v, i) => {
+        const fatta = completate.has(v.menu);
+        const voce = document.createElement("li");
+        voce.append(creaBottone(`tappa${fatta ? " fatta" : ""}`, `
+          <span class="numero-tappa">${fatta ? "✓" : i + 1}</span>
+          <strong>${v.titolo}</strong>
+          <span class="breve">${v.breve}</span>
+          <span class="stato">${fatta ? "Completata" : `${v.passaggi.length} domande`}</span>`, () => scegliVia(i)));
+        return voce;
+      }));
+      avviaMetamorfosi();
+    }
+
+    // daEsercizio: la pagina è stata aperta a metà via, quindi si torna all'esercizio
+    function mostraRecap(daEsercizio = false) {
+      const { sezioni, nota, fonti } = via.recap;
+      const prossima = daEsercizio ? null : VIE[numeroVia + 1];
+      mostraSchermata("recap");
+      el("testo-recap").innerHTML =
+        sezioni.map((s, i) => `<details class="sezione" name="sezione"${i === 0 ? " open" : ""}><summary><h2>${s.titolo}</h2></summary>${s.frammento ? disegnaFrammento(s.frammento) : ""}${s.paragrafi.map(p => `<p>${collega(p)}</p>`).join("")}</details>`).join("") +
+        `<p class="nota">${nota}</p>
+         <details><summary>Per approfondire (in inglese)</summary><ul>${
+           fonti.map(f => `<li><a href="${f.url}" target="_blank" rel="noopener">${f.testo}</a></li>`).join("")
+         }</ul></details>`;
+      // Aprendo una sezione l'altra si chiude: il titolo deve restare visibile
+      el("testo-recap").querySelectorAll(".sezione").forEach(s => s.addEventListener("toggle", () => {
+        if (s.open) s.firstElementChild.scrollIntoView({ block: "nearest" });
+      }));
+      el("chiudi-recap").textContent = daEsercizio ? "Torna all'esercizio" : "Torna al riepilogo";
+      el("chiudi-recap").onclick = daEsercizio ? tornaAllEsercizio : mostraFinale;
+      el("recap-prossima").hidden = !prossima;
+      if (prossima) el("recap-prossima").textContent = invitoA(prossima);
+      togliDoppioni();
+      el("titolo-via").focus();
+      window.scrollTo(0, 0);
+    }
+
+    function tornaAllEsercizio() {
+      mostraSchermata("domanda");
+      el("avanti").focus();
+    }
+
+    function disegnaMenu() {
+      el("menu").replaceChildren(...VIE.map((v, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        const fatta = completate.has(v.menu);
+        b.textContent = `${i + 1}. ${v.menu}${fatta ? " ✓" : ""}`;
+        if (fatta) b.setAttribute("aria-label", `${i + 1}. ${v.menu}, completata`);
+        if (i === numeroVia) b.setAttribute("aria-current", "true");
+        b.addEventListener("click", () => scegliVia(i));
+        return b;
+      }));
+      // Sui telefoni il menu scorre di lato: la tappa in corso deve vedersi
+      const attuale = el("menu").children[numeroVia];
+      el("menu").scrollLeft = attuale.offsetLeft - el("menu").offsetLeft;
+    }
+
+    function scegliVia(i) {
+      numeroVia = i;
+      via = VIE[i];
+      nuovaPartita();
+      window.scrollTo(0, 0);
+      el("titolo-via").focus({ preventScroll: true });
+    }
+
+    function nuovaPartita() {
+      passaggio = risolti = punti = 0;
+      disegnaMenu();
+      el("punti").textContent = 0;
+      el("totale").textContent = via.passaggi.length;
+      mostraSchermata("domanda");
+      mostraPassaggio();
+    }
+
+    document.addEventListener("click", evento => {
+      const termine = evento.target.closest(".termine");
+      if (termine) {
+        evento.preventDefault();
+        apriVoce(termine.dataset.voce);
+      } else if (evento.target === el("voce")) {
+        el("voce").close();   // clic fuori dal riquadro
+      }
+    });
+    el("chiudi-voce").addEventListener("click", () => el("voce").close());
+
+    el("avanti").addEventListener("click", avanza);
+    el("apri-recap").addEventListener("click", () => mostraRecap());
+    el("recap-prossima").addEventListener("click", () => scegliVia(numeroVia + 1));
+    el("prossima-via").addEventListener("click", () => scegliVia(numeroVia + 1));
+    el("rigioca").addEventListener("click", () => {
+      nuovaPartita();
+      el("titolo-passaggio").focus();
+    });
+    el("vai-inizio").addEventListener("click", () => {
+      mostraInizio();
+      window.scrollTo(0, 0);
+      el("titolo-inizio").focus({ preventScroll: true });
+    });
+    mostraInizio();
+  </script>
+</body>
+</html>
