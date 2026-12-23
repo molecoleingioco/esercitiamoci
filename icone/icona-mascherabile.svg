@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Icona dell'app (versione con margine per Android): l'anello indolico, comune a tutte le molecole del gioco -->
+  <rect width="512" height="512"  fill="#262b7c"/>
+  <g transform="translate(256 256) scale(2.5) translate(-33.5 11.5)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#ffffff" stroke-width="5" d="M0-30 26-15 26 15 0 30-26 15-26-15Z M26-15 54.5-24.3 72.2 0 63 12.5 M45 20 26 15"/>
+    <path stroke="#ffffff" stroke-width="5" d="M-3-22-19.5-12.5 M-19.5 12.5-3 22 M19.5-10V10 M53-16.5 64-1"/>
+    <path stroke="#ffd27a" stroke-width="5" d="M54.5-24.3 63.8-52.8 93.1-59"/>
+    <text x="54" y="33" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle">N</text>
+  </g>
+</svg>

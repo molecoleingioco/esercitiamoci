@@ -500,3 +500,9 @@ button.sbagliata { animation: scuoti .35s ease-out; }
   .opzione { min-height: 3.5rem; }
   #avanti { justify-self: stretch; }
 }
+
+/* ---------- App installabile ---------- */
+.installa { margin-top: 1.25rem; }
+.installa .avanti { margin: 0; }
+.installa p { margin: 0; font-size: 1rem; color: var(--testo-tenue); max-width: 40ch; }
+@media (display-mode: standalone) { .installa { display: none !important; } }

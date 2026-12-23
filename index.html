@@ -8,6 +8,12 @@
   <!-- Il gioco è condiviso solo con una community: chiede ai motori di ricerca di non mostrarlo -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="file.css">
+  <!-- App installabile: scheda dell'app, icone e colore della barra del browser -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icone/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icone/apple-touch-icon.png">
+  <meta name="theme-color" content="#262b7c">
+  <meta name="apple-mobile-web-app-title" content="Biochimica">
 </head>
 <body>
 
@@ -31,6 +37,11 @@
             <p>Segui una molecola mentre si trasforma: dal triptofano alla serotonina, fino alla melatonina.</p>
             <button class="avanti" id="gioca" type="button">Inizia a giocare</button>
             <p class="regole">Dopo ogni risposta esatta scopri una curiosità. Il punto va a chi indovina al primo tentativo.</p>
+            <!-- Compare solo dove il gioco si può installare come app -->
+            <div class="installa" id="installa" hidden>
+              <button class="avanti secondario" id="installa-app" type="button" hidden>Installa l'app</button>
+              <p id="installa-iphone" hidden>Vuoi il gioco tra le tue app? In Safari tocca Condividi e poi «Aggiungi alla schermata Home».</p>
+            </div>
           </div>
           <figure class="metamorfosi">
             <div id="metamorfosi"></div>
@@ -1507,6 +1518,37 @@
       el("titolo-inizio").focus({ preventScroll: true });
     });
     mostraInizio();
+
+    /* =====================================================
+       5. APP INSTALLABILE
+       ===================================================== */
+    // Salva il gioco sul dispositivo per usarlo senza internet (solo da un sito https, non dal file aperto con doppio clic)
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      navigator.serviceWorker.register("sw.js").catch(() => { /* senza: il gioco funziona lo stesso, ma solo online */ });
+    }
+
+    const giaInstallata = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+    let richiestaInstallazione = null;
+
+    // Chrome, Edge e Android: il browser segnala che l'app si può installare
+    window.addEventListener("beforeinstallprompt", evento => {
+      evento.preventDefault();
+      richiestaInstallazione = evento;
+      el("installa").hidden = el("installa-app").hidden = false;
+    });
+    el("installa-app").addEventListener("click", async () => {
+      if (!richiestaInstallazione) return;
+      richiestaInstallazione.prompt();
+      await richiestaInstallazione.userChoice;
+      richiestaInstallazione = null;
+      el("installa").hidden = true;
+    });
+    window.addEventListener("appinstalled", () => { el("installa").hidden = true; });
+
+    // iPhone e iPad: Safari non ha un pulsante, quindi spieghiamo come fare
+    const iOS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (iOS && !giaInstallata) el("installa").hidden = el("installa-iphone").hidden = false;
   </script>
 </body>
 </html>

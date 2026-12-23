@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Esercitiamoci con la biochimica",
+  "short_name": "Biochimica",
+  "description": "Gioco gratuito per studenti di biochimica: dal codice genetico del triptofano alla serotonina e alla melatonina.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#262b7c",
+  "theme_color": "#262b7c",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icone/icona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icone/icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icone/icona-mascherabile-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
