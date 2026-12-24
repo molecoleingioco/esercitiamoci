@@ -36,6 +36,7 @@
             <h1 id="titolo-inizio" tabindex="-1">Esercitiamoci con la biochimica</h1>
             <p>Segui una molecola mentre si trasforma: dal triptofano alla serotonina, fino alla melatonina.</p>
             <button class="avanti" id="gioca" type="button">Inizia a giocare</button>
+            <p class="dove" id="dove" hidden></p>
             <p class="regole">Dopo ogni risposta esatta scopri una curiosità. Il punto va a chi indovina al primo tentativo.</p>
             <!-- Compare solo dove il gioco si può installare come app -->
             <div class="installa" id="installa" hidden>
@@ -49,9 +50,22 @@
           </figure>
         </div>
       </div>
+      <!-- Appuntamento quotidiano: ripasso e curiosità, riempiti dallo script -->
+      <section class="contenuto oggi" aria-labelledby="titolo-oggi">
+        <div class="intestazione-oggi">
+          <h2 id="titolo-oggi">Il tuo appuntamento di oggi</h2>
+          <p class="serie" id="serie"></p>
+        </div>
+        <div class="schede-oggi">
+          <article class="scheda" id="ripasso-oggi"></article>
+          <article class="scheda curiosita-oggi" id="curiosita-oggi"></article>
+        </div>
+      </section>
+
       <div class="contenuto tappe">
         <h2>Scegli una tappa</h2>
         <ol class="mappa" id="mappa"></ol>
+        <p class="azzera"><button type="button" id="azzera">Usi un dispositivo condiviso? Ricomincia da zero</button></p>
       </div>
       <noscript><p class="contenuto">Per giocare devi attivare JavaScript nel browser.</p></noscript>
     </section>
@@ -133,6 +147,7 @@
        (o un elenco di fonti).
        Un passaggio può avere "tripletta" al posto di "opzioni":
        in quel caso il giocatore compone un codone con le 4 basi.
+       "ripasso" (facoltativo) sostituisce il quesito nel ripasso quotidiano.
        "recap" è facoltativo: è la pagina di approfondimento che
        si apre alla fine della via.
        ===================================================== */
@@ -307,6 +322,7 @@
             descrizione: "Le istruzioni per costruire una proteina arrivano al ribosoma sull'mRNA, che si legge a gruppi di tre basi azotate: i codoni. Quasi tutti gli amminoacidi hanno più di un codone; il triptofano ne ha uno solo.",
             quesito: "Quali basi formano il codone del triptofano? Scegline tre, in ordine da 5′ a 3′: la stessa base può ripetersi.",
             tripletta: "UGG",
+            ripasso: "Qual è il codone del triptofano sull'mRNA?",   // domanda per il ripasso quotidiano
             indizi: [
               "Indizio: la prima base è una pirimidina che si trova nell'RNA ma non nel DNA.",
               "Indizio: la seconda e la terza base sono uguali. È la purina che si appaia con la citosina."
@@ -903,18 +919,45 @@
 
     const el = id => document.getElementById(id);
 
-    // Tappe completate: restano segnate finché la scheda del browser è aperta
-    const completate = new Set();
-    try {
-      JSON.parse(sessionStorage.getItem("tappe") || "[]").forEach(tappa => completate.add(tappa));
-    } catch { /* memoria del browser non disponibile: si riparte da zero */ }
+    /* ----- Memoria sul dispositivo -----
+       I progressi restano solo su questo dispositivo (localStorage) e non vengono inviati a nessuno:
+       tappe completate, giorni in cui si è giocato, domande risolte (con la data) e punto in cui ci si è fermati. */
+    const MEMORIA = "esercitiamoci";
+    const oggi = (giorno = new Date()) => giorno.toLocaleDateString("sv");   // AAAA-MM-GG, ora locale
+    const VUOTA = () => ({ tappe: [], giorni: [], risposte: {}, ultimo: null });
+    let memoria = VUOTA();
+    try { memoria = { ...VUOTA(), ...JSON.parse(localStorage.getItem(MEMORIA) || "{}") }; } catch { /* si riparte da zero */ }
+    const completate = new Set(memoria.tappe);
+
+    function salvaMemoria() {
+      memoria.tappe = [...completate];
+      try { localStorage.setItem(MEMORIA, JSON.stringify(memoria)); } catch { /* memoria piena o non disponibile */ }
+    }
 
     function segnaCompletata() {
       completate.add(via.menu);
-      try {
-        sessionStorage.setItem("tappe", JSON.stringify([...completate]));
-      } catch { /* la spunta vale solo fino al prossimo caricamento */ }
+      salvaMemoria();
       disegnaMenu();
+    }
+
+    // Una domanda risolta: la ricorda per il ripasso e segna dove riprendere
+    function segnaRisposta() {
+      memoria.risposte[`${numeroVia}-${passaggio}`] = oggi();
+      const fine = passaggio + 1 >= via.passaggi.length;
+      memoria.ultimo = !fine ? { via: numeroVia, passaggio: passaggio + 1, punti }
+        : numeroVia + 1 < VIE.length ? { via: numeroVia + 1, passaggio: 0, punti: 0 } : null;
+      segnaGiorno();
+    }
+
+    function segnaGiorno() {
+      if (!memoria.giorni.includes(oggi())) memoria.giorni = [...memoria.giorni, oggi()].slice(-90);
+      salvaMemoria();
+    }
+
+    function giorniDiFila() {
+      let n = 0;
+      for (const giorno = new Date(); memoria.giorni.includes(oggi(giorno)); giorno.setDate(giorno.getDate() - 1)) n++;
+      return n;
     }
 
     /* =====================================================
@@ -1292,6 +1335,7 @@
     // Comune a tutti gli esercizi, dopo la risposta esatta
     function completaPassaggio() {
       if (!haSbagliato) punti++;
+      segnaRisposta();
       mostraBonus(via.passaggi[passaggio].bonus);
       risolti++;
       if (via.passaggi[passaggio].approfondisci) {
@@ -1394,8 +1438,17 @@
     function fermaMetamorfosi() { clearInterval(orologio); }
 
     // Il triptofano diventa melatonina, una molecola alla volta; alla fine si ferma
+    // Fin dove arriva la molecola animata: il punto raggiunto nell'ultima tappa giocata
+    function traguardo() {
+      const u = memoria.ultimo;
+      if (completate.size === VIE.length || (!u && completate.size)) return 4;
+      if (!u) return 4;                                   // primo accesso: mostra tutta la trasformazione
+      const p = Math.min(u.passaggio, 2);
+      return VIE[u.via].codone ? 0 : u.via === 0 ? p : 2 + p;
+    }
+
     function avviaMetamorfosi() {
-      const molecole = [...VIE[0].molecole, ...VIE.at(-1).molecole.slice(1)];
+      const molecole = [...VIE[0].molecole, ...VIE.at(-1).molecole.slice(1)].slice(0, traguardo() + 1);
       const mostra = i => {
         el("metamorfosi").innerHTML = `<div class="cambia">${disegnaMolecola(molecole[i])}</div>`;
         el("nome-metamorfosi").textContent = molecole[i].nome;
@@ -1413,11 +1466,101 @@
       }, 1600);
     }
 
+    // Riprende una tappa dalla domanda in cui ci si era fermati
+    function riprendi({ via: numero, passaggio: da, punti: fatti }) {
+      scegliVia(numero);
+      if (da === 0) return;
+      passaggio = risolti = da;
+      punti = fatti;
+      el("punti").textContent = punti;
+      mostraPassaggio();
+    }
+
+    /* ----- Appuntamento quotidiano ----- */
+    const numeroDelGiorno = () => Math.floor(Date.parse(oggi()) / 864e5);
+
+    // Le domande già risolte, dalla più recente; le "chiavi" sono "tappa-domanda"
+    function domandeRisolte() {
+      return Object.entries(memoria.risposte)
+        .map(([chiave, data]) => { const [v, p] = chiave.split("-").map(Number); return { v, p, data, passo: VIE[v]?.passaggi[p] }; })
+        .filter(d => d.passo)
+        .map(d => ({ ...d, opzioni: d.passo.opzioni || (d.passo.tripletta && opzioniTripletta(d.passo)) }))
+        .sort((a, b) => b.data.localeCompare(a.data));
+    }
+
+    // Per il ripasso, la tripletta diventa una domanda a tre opzioni: quella giusta e due che cambiano l'ultima base
+    function opzioniTripletta(passo) {
+      const giusta = passo.tripletta;
+      return [
+        { testo: giusta, corretta: true, spiegazione: passo.spiegazione },
+        ...["A", "C"].map(base => {
+          const altra = giusta.slice(0, 2) + base, aa = traduci(altra);
+          return { testo: altra, spiegazione: aa === "*" ? `${altra} è un codone di stop: segnala la fine della proteina.` : `${altra} codifica per ${AMMINOACIDI[aa]}.` };
+        })
+      ];
+    }
+
+    function disegnaOggi() {
+      const n = giorniDiFila();
+      el("serie").textContent = n > 1 ? `🔥 ${n} giorni di fila` : "Torna domani: inizierai una serie di giorni di fila.";
+
+      const risolte = domandeRisolte();
+      const ieri = new Date(); ieri.setDate(ieri.getDate() - 1);
+
+      // Ripasso: una domanda a scelta multipla dell'ultimo giorno di studio prima di oggi
+      const candidate = risolte.filter(d => d.opzioni);
+      const giornoPrima = candidate.find(d => d.data < oggi())?.data;
+      const delGiorno = candidate.filter(d => d.data === (giornoPrima || candidate[0]?.data));
+      const scheda = el("ripasso-oggi");
+      if (!delGiorno.length) {
+        scheda.innerHTML = `<h3>Ripasso</h3><p>Ogni giorno qui troverai una domanda su quello che hai studiato l'ultima volta. Per cominciare, rispondi alla prima domanda di una tappa.</p>`;
+      } else {
+        const d = delGiorno[numeroDelGiorno() % delGiorno.length];
+        const quando = d.data === oggi(ieri) ? "Ieri hai studiato" : d.data === oggi() ? "Oggi hai studiato" : "L'ultima volta hai studiato";
+        scheda.innerHTML = `<h3>Ripasso</h3>
+          <p class="contesto">${quando}: <strong>${VIE[d.v].titolo}</strong></p>
+          <p class="piccolo">${collega(d.passo.descrizione)}</p>
+          <p class="quesito">${collega(d.passo.ripasso || d.passo.quesito)}</p>
+          <div class="opzioni-ripasso"></div><div class="esito-ripasso" role="status"></div>`;
+        scheda.querySelector(".opzioni-ripasso").append(...mescola(d.opzioni).map(opzione => {
+          const b = creaBottone("opzione", opzione.testo, () => {
+            b.classList.add(opzione.corretta ? "giusta" : "sbagliata");
+            b.disabled = true;
+            scheda.querySelector(".esito-ripasso").innerHTML =
+              `<strong>${opzione.corretta ? "Esatto!" : "Non è questa."}</strong> ${collega(opzione.spiegazione)}`;
+            if (opzione.corretta) scheda.querySelectorAll(".opzioni-ripasso button").forEach(x => x.disabled = true);
+            togliDoppioni();
+          });
+          return b;
+        }));
+      }
+
+      // Curiosità del giorno: ruota fra quelle già scoperte, una diversa ogni giorno
+      const curiosita = [...new Set(risolte.map(d => d.passo.bonus).filter(Boolean))];
+      const box = el("curiosita-oggi");
+      if (!curiosita.length) {
+        box.innerHTML = `<h3>Curiosità del giorno</h3><p>Quando risponderai alla tua prima domanda, da domani qui troverai ogni giorno una curiosità da riscoprire.</p>`;
+      } else {
+        const b = curiosita[numeroDelGiorno() % curiosita.length];
+        const fonti = b.fonte ? [b.fonte].flat() : [];
+        box.innerHTML = `<h3>Curiosità del giorno</h3><p class="titolo-curiosita">${b.titolo}</p>
+          ${[b.testo].flat().map(t => `<p>${collega(t)}</p>`).join("")}
+          ${fonti.length ? `<p class="fonte">Fonte (in inglese): ${fonti.map(f => `<a href="${f.url}" target="_blank" rel="noopener">${f.testo}</a>`).join("; ")}</p>` : ""}`;
+      }
+      togliDoppioni();
+    }
+
     function mostraInizio() {
       mostraSchermata("inizio");
+      segnaGiorno();
       const prossima = VIE.findIndex(v => !completate.has(v.menu));
-      el("gioca").textContent = completate.size === 0 ? "Inizia a giocare" : prossima < 0 ? "Rigioca dall'inizio" : "Continua a giocare";
-      el("gioca").onclick = () => scegliVia(Math.max(prossima, 0));
+      const u = memoria.ultimo;
+      const iniziato = completate.size > 0 || Object.keys(memoria.risposte).length > 0;
+      el("gioca").textContent = !iniziato ? "Inizia a giocare" : !u && prossima < 0 ? "Rigioca dall'inizio" : "Continua a giocare";
+      el("gioca").onclick = () => u ? riprendi(u) : scegliVia(Math.max(prossima, 0));
+      el("dove").hidden = !u || !iniziato;
+      if (u) el("dove").textContent = `Tappa ${u.via + 1} · ${VIE[u.via].menu} · domanda ${u.passaggio + 1} di ${VIE[u.via].passaggi.length}`;
+      disegnaOggi();
       el("mappa").replaceChildren(...VIE.map((v, i) => {
         const fatta = completate.has(v.menu);
         const voce = document.createElement("li");
@@ -1516,6 +1659,13 @@
       mostraInizio();
       window.scrollTo(0, 0);
       el("titolo-inizio").focus({ preventScroll: true });
+    });
+    el("azzera").addEventListener("click", () => {
+      if (!confirm("Cancellare i progressi salvati su questo dispositivo?")) return;
+      try { localStorage.removeItem(MEMORIA); } catch { /* niente da cancellare */ }
+      memoria = VUOTA();
+      completate.clear();
+      mostraInizio();
     });
     mostraInizio();
 

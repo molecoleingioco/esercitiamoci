@@ -197,6 +197,29 @@ button:focus-visible { outline: 3px solid var(--accento); outline-offset: 3px; }
 .tappa.fatta .numero-tappa { color: var(--superficie); background: var(--ok); }
 .tappa.fatta .stato { color: var(--ok); }
 
+.apertura .dove { max-width: none; margin: -.75rem 0 1.25rem; font-size: 1rem; font-weight: 600; color: var(--accento); }
+
+/* ---------- Appuntamento quotidiano ---------- */
+.oggi { padding-top: 2.5rem; }
+.intestazione-oggi { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; }
+.serie { margin: 0 0 .75rem; font-weight: 700; color: var(--testo-tenue); }
+.schede-oggi { display: grid; grid-template-columns: 1.25fr 1fr; align-items: start; gap: 1rem; }
+.scheda { padding: 1.25rem 1.375rem; background: var(--superficie); border: 2px solid var(--bordo); border-radius: 16px; }
+.scheda h3 { margin: 0 0 .5rem; font-size: .9375rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--accento); }
+.scheda .contesto { margin-bottom: .5rem; }
+.scheda .piccolo { font-size: .9375rem; color: var(--testo-tenue); }
+.scheda .quesito { font-size: 1.0625rem; }
+.opzioni-ripasso { display: grid; gap: .5rem; }
+.opzioni-ripasso .opzione { min-height: 3rem; }
+.esito-ripasso:not(:empty) { margin-top: .875rem; }
+.curiosita-oggi { background: var(--bonus-sfondo); border-color: transparent; }
+.curiosita-oggi h3, .curiosita-oggi .fonte a { color: var(--bonus); }
+.curiosita-oggi .titolo-curiosita { margin-bottom: .375rem; font-size: 1.1875rem; font-weight: 800; }
+.curiosita-oggi p:last-child { margin-bottom: 0; }
+.curiosita-oggi .fonte { font-size: .9375rem; }
+.azzera { margin: 1.5rem 0 0; }
+.azzera button { padding: 0; font-size: .9375rem; color: var(--testo-tenue); background: none; border: 0; text-decoration: underline; }
+
 /* ---------- Scena: schema della via ---------- */
 #scena { padding-block: 1.25rem 4rem; }   /* la domanda sale sopra il bordo della scena */
 #scena.senza-schema { padding-bottom: 3.5rem; }
@@ -481,7 +504,7 @@ button.sbagliata { animation: scuoti .35s ease-out; }
   .apertura { grid-template-columns: 1fr; gap: 1rem; padding-block: 2rem; }
   .metamorfosi { order: -1; }
   .metamorfosi svg { max-width: 17rem; }
-  .mappa { grid-template-columns: 1fr; }
+  .mappa, .schede-oggi { grid-template-columns: 1fr; }
 
   /* La via scorre di lato, così la domanda resta vicina */
   .via { overflow-x: auto; margin-inline: -1.25rem; padding-inline: 1.25rem; padding-bottom: .5rem; scrollbar-width: thin; scrollbar-color: var(--bordo) transparent; }
