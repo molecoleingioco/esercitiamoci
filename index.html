@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Esercitiamoci con la biochimica</title>
-  <meta name="description" content="Gioco gratuito per studenti di biochimica: ricostruisci le vie di sintesi scegliendo i cofattori giusti. Dal triptofano alla serotonina e alla melatonina.">
+  <meta name="description" content="Gioco gratuito per studenti di biochimica: ricostruisci le vie di sintesi scegliendo i cofattori giusti. Dal triptofano alla serotonina e alla melatonina, fino alla dopamina.">
   <!-- Il gioco è condiviso solo con una community: chiede ai motori di ricerca di non mostrarlo -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="file.css">
@@ -34,7 +34,7 @@
         <div class="contenuto apertura">
           <div>
             <h1 id="titolo-inizio" tabindex="-1">Esercitiamoci con la biochimica</h1>
-            <p>Segui una molecola mentre si trasforma: dal triptofano alla serotonina, fino alla melatonina.</p>
+            <p>Segui le molecole mentre si trasformano: dal codice genetico alla serotonina, alla melatonina e alla dopamina.</p>
             <button class="avanti" id="gioca" type="button">Inizia a giocare</button>
             <p class="dove" id="dove" hidden></p>
             <p class="regole">Dopo ogni risposta esatta scopri una curiosità. Il punto va a chi indovina al primo tentativo.</p>
@@ -578,6 +578,165 @@
             { testo: "Melatonin in the treatment of cancer: systematic review and meta-analysis (2005)", url: "https://pubmed.ncbi.nlm.nih.gov/16207291/" }
           ]
         }
+      },
+      {
+        menu: "Dopamina",
+        breve: "Dalla tirosina alla molecola della motivazione, con un enzima che conosci già.",
+        titolo: "Sintesi della dopamina",
+        intro: "Nei neuroni dopaminergici la tirosina diventa dopamina in due reazioni. Una delle due ti sembrerà familiare.",
+
+        // benzene: disegno con l'anello benzenico; oh3 = secondo –OH sull'anello, cooh = carbossile
+        molecole: [
+          { nome: "Tirosina", sigla: "Tyr", benzene: true, cooh: true },
+          { nome: "L-DOPA", sigla: "levodopa", benzene: true, oh3: true, cooh: true },
+          { nome: "Dopamina", sigla: "DA", benzene: true, oh3: true }
+        ],
+
+        passaggi: [
+          {
+            nome: "Idrossilazione",
+            nota: "fase limitante",
+            enzima: "Tirosina idrossilasi",
+            siglaEnzima: "TH",
+            descrizione: "La tirosina idrossilasi (TH) aggiunge un gruppo –OH all'anello della tirosina, accanto a quello che c'è già: si ottiene la L-DOPA, con due –OH vicini. È la reazione più lenta, quella che regola quanta dopamina si produce.",
+            quesito: "Quali cofattori servono alla TH?",
+            cofattore: "BH4 + Fe²⁺",
+            opzioni: [
+              {
+                testo: "Tetraidrobiopterina (BH4) e ferro (Fe²⁺)",
+                corretta: true,
+                spiegazione: "Proprio come la TPH della serotonina: le due idrossilasi appartengono alla stessa famiglia. La BH4 cede elettroni e il ferro attiva l'ossigeno, che aggiunge un –OH all'anello della tirosina."
+              },
+              {
+                testo: "Vitamina C e rame (Cu⁺)",
+                spiegazione: "Servono a un enzima che viene dopo, la dopamina β-idrossilasi, che trasforma la dopamina in noradrenalina. Qui lavora un'idrossilasi della stessa famiglia della TPH."
+              },
+              {
+                testo: "Piridossalfosfato (PLP) e magnesio (Mg²⁺)",
+                spiegazione: "Il PLP serve alla decarbossilazione degli amminoacidi, che è il passaggio successivo. Qui si deve aggiungere un –OH a un anello aromatico."
+              }
+            ],
+            bonus: {
+              titolo: "Una catena di messaggeri",
+              testo: "La dopamina non è un punto d'arrivo. Nei neuroni del sistema nervoso simpatico e nella parte interna del surrene, un altro enzima, la dopamina β-idrossilasi, la trasforma in noradrenalina con l'aiuto della vitamina C e del rame. Nel surrene, poi, la noradrenalina riceve un gruppo metile dalla SAM e diventa adrenalina, l'ormone delle situazioni di allarme.",
+              fonte: { testo: "Daubner et al., Archives of Biochemistry and Biophysics, 2011", url: "https://pubmed.ncbi.nlm.nih.gov/21176768/" }
+            }
+          },
+          {
+            nome: "Decarbossilazione",
+            nota: "",
+            enzima: "Decarbossilasi degli amminoacidi aromatici",
+            siglaEnzima: "AADC",
+            descrizione: "La L-DOPA perde il gruppo carbossilico, che si libera come CO₂, e diventa dopamina. L'enzima lo hai già incontrato: è la stessa decarbossilasi degli L-amminoacidi aromatici (AADC) che forma la serotonina.",
+            quesito: "Quale cofattore serve alla AADC?",
+            cofattore: "PLP (vit. B6)",
+            opzioni: [
+              {
+                testo: "Piridossalfosfato (PLP), dalla vitamina B6",
+                corretta: true,
+                spiegazione: "La AADC è la stessa della serotonina, quindi anche il cofattore è lo stesso: il PLP si lega al gruppo amminico della L-DOPA e aiuta a staccare la CO₂."
+              },
+              {
+                testo: "Tetraidrobiopterina (BH4)",
+                spiegazione: "La BH4 è servita alla TH nel primo passaggio. Per staccare la CO₂ da un amminoacido serve un cofattore diverso."
+              },
+              {
+                testo: "S-adenosilmetionina (SAM)",
+                spiegazione: "La SAM dona gruppi metile: servirà più avanti, per trasformare la noradrenalina in adrenalina. Qui non si aggiunge nulla, si stacca una CO₂."
+              }
+            ],
+            bonus: {
+              titolo: "Perché la musica ci emoziona",
+              testo: [
+                "Un brano che amiamo attiva lo stesso sistema della ricompensa del cibo. In uno studio, nei momenti di massima emozione, quelli dei «brividi», il cervello rilasciava dopamina nello striato. E non solo al culmine: mentre si aspettava il passaggio preferito, la dopamina saliva già in un'altra zona, il nucleo caudato.",
+                "Un secondo studio lo ha confermato con i farmaci: con la levodopa i volontari provavano più piacere ascoltando musica, con un farmaco che blocca la dopamina ne provavano meno. Anche l'attesa del passaggio preferito, quindi, fa parte del piacere della musica."
+              ],
+              fonte: [
+                { testo: "Salimpoor et al., Nature Neuroscience, 2011", url: "https://pubmed.ncbi.nlm.nih.gov/21217764/" },
+                { testo: "Ferreri et al., PNAS, 2019", url: "https://pubmed.ncbi.nlm.nih.gov/30670642/" }
+              ]
+            }
+          },
+          {
+            // Domanda di ragionamento: non aggiunge una reazione allo schema
+            nome: "Ora ragiona",
+            descrizione: "Nella malattia di Parkinson si perdono i neuroni che producono dopamina, e il cervello ne resta a corto. Per compensare si somministra la L-DOPA, non la dopamina.",
+            quesito: "Perché si usa la L-DOPA e non direttamente la dopamina?",
+            opzioni: [
+              {
+                testo: "La L-DOPA riesce a entrare nel cervello, la dopamina no",
+                corretta: true,
+                spiegazione: "La dopamina non attraversa la barriera ematoencefalica. La L-DOPA invece è un amminoacido ed entra grazie ai trasportatori degli amminoacidi; nel cervello la AADC la trasforma in dopamina. Perché non lo faccia già nel sangue, si dà insieme a un inibitore della AADC che resta fuori dal cervello, come la carbidopa."
+              },
+              {
+                testo: "La dopamina è troppo difficile da produrre in laboratorio",
+                spiegazione: "La dopamina si produce senza problemi ed è usata come farmaco in terapia intensiva, per sostenere il cuore e la pressione. Il problema è un altro: dove deve arrivare."
+              },
+              {
+                testo: "La L-DOPA attiva i recettori più della dopamina",
+                spiegazione: "Da sola la L-DOPA non attiva i recettori della dopamina: prima deve essere trasformata. Pensa a dove deve arrivare per poterlo fare."
+              }
+            ],
+            riepilogo: "la L-DOPA entra nel cervello, dove la AADC la trasforma in dopamina; la dopamina da sola non ci arriva",
+            bonus: {
+              titolo: "Da comparsa a protagonista",
+              testo: "Fino agli anni Cinquanta la dopamina era considerata solo un passaggio verso la noradrenalina. Arvid Carlsson scoprì che è un neurotrasmettitore vero e proprio, concentrato nei gangli della base, che controllano il movimento. Negli animali a cui un farmaco, la reserpina, aveva svuotato le riserve di neurotrasmettitori, la L-DOPA faceva tornare il movimento. Nel 2000 Carlsson ricevette il premio Nobel per la medicina.",
+              fonte: { testo: "The Nobel Prize in Physiology or Medicine 2000", url: "https://www.nobelprize.org/prizes/medicine/2000/press-release/" }
+            }
+          }
+        ],
+
+        recap: {
+          pulsante: "A cosa serve la dopamina?",
+          titolo: "La dopamina: motivazione, apprendimento e dipendenze",
+          intro: "Hai ricostruito la sua sintesi. Ora vediamo perché la dopamina ci spinge ad agire e a imparare, e che cosa succede quando questo sistema viene ingannato.",
+          sezioni: [
+            {
+              titolo: "Due vie, due compiti",
+              paragrafi: [
+                "La dopamina del cervello viene da pochi gruppi di neuroni nel mesencefalo. Quelli della substantia nigra la portano allo striato e controllano il movimento: sono i neuroni che si perdono nella malattia di Parkinson.",
+                "Quelli dell'area tegmentale ventrale la portano al nucleo accumbens e alla corteccia prefrontale. È il cosiddetto sistema della ricompensa, che riguarda motivazione, apprendimento e decisioni."
+              ]
+            },
+            {
+              titolo: "La molecola del «lo voglio»",
+              paragrafi: [
+                "La dopamina viene spesso chiamata «molecola del piacere», ma è una semplificazione. Secondo molti ricercatori conta di più nel volere che nel provare piacere: dà a ciò che ci circonda un valore di richiamo e ci spinge a darci da fare per ottenerlo.",
+                "Gli studiosi distinguono infatti il «volere» (in inglese wanting), legato alla dopamina, dal piacere vero e proprio (liking), che dipende soprattutto da altri sistemi del cervello. Per questo la dopamina è il motore della motivazione: senza, anche ciò che ci piace smette di spingerci ad agire."
+              ]
+            },
+            {
+              titolo: "Come ci aiuta a imparare",
+              paragrafi: [
+                "I neuroni dopaminergici non segnalano semplicemente un premio: segnalano la differenza tra ciò che ci aspettavamo e ciò che è successo. Si chiama errore di previsione della ricompensa.",
+                "Se il risultato è migliore del previsto, la loro attività aumenta; se è proprio quello atteso, non cambia; se manca, diminuisce. È un segnale che aggiorna le nostre previsioni e ci porta a ripetere ciò che ha funzionato: è così che impariamo dall'esperienza."
+              ]
+            },
+            {
+              titolo: "Il lato positivo: la sorpresa",
+              paragrafi: [
+                "Proprio perché risponde a ciò che non ci aspettiamo, la dopamina è sensibile alle sorprese e alle novità. Secondo un modello molto studiato, quando l'ippocampo riconosce un'informazione nuova invia un segnale all'area tegmentale ventrale, che a sua volta rilascia dopamina nell'ippocampo e aiuta a fissare il ricordo.",
+                "Potrebbe essere uno dei motivi per cui una scoperta inattesa, una curiosità o una domanda che ci spiazza si ricordano meglio di una lezione ripetuta. È anche l'idea alla base delle curiosità di questo gioco."
+              ]
+            },
+            {
+              titolo: "Il lato negativo: le dipendenze",
+              paragrafi: [
+                "Le sostanze d'abuso fanno salire la dopamina nello striato in modo rapido e intenso. Il sistema dell'apprendimento le registra come qualcosa di estremamente importante, e tutto ciò che vi è associato (luoghi, persone, oggetti) diventa un richiamo potente.",
+                "Con l'uso ripetuto il cervello si adatta: i recettori D2 della dopamina diminuiscono e la sostanza dà sempre meno effetto, mentre il desiderio scatenato dai richiami resta forte. Si indebolisce anche il controllo della corteccia prefrontale, che aiuta a frenare gli impulsi: per questo smettere è così difficile.",
+                "Meccanismi simili sono studiati anche nelle dipendenze senza sostanze, come il gioco d'azzardo."
+              ]
+            }
+          ],
+          nota: "La dopamina lavora sempre insieme ad altri neurotrasmettitori, e queste descrizioni sono semplificate. Le informazioni hanno scopo didattico e non sostituiscono il parere del medico.",
+          fonti: [
+            { testo: "Berridge, The debate over dopamine's role in reward: the case for incentive salience (2007)", url: "https://pubmed.ncbi.nlm.nih.gov/17072591/" },
+            { testo: "Schultz, Dayan e Montague, A neural substrate of prediction and reward (1997)", url: "https://pubmed.ncbi.nlm.nih.gov/9054347/" },
+            { testo: "Lisman e Grace, The hippocampal-VTA loop (2005)", url: "https://pubmed.ncbi.nlm.nih.gov/15924857/" },
+            { testo: "Volkow et al., Addiction: beyond dopamine reward circuitry (2011)", url: "https://pubmed.ncbi.nlm.nih.gov/21402948/" },
+            { testo: "Volkow, Koob e McLellan, Neurobiologic Advances from the Brain Disease Model of Addiction (2016)", url: "https://pubmed.ncbi.nlm.nih.gov/26816013/" }
+          ]
+        }
       }
     ];
 
@@ -831,11 +990,50 @@
       // --- Molecole citate nei bonus e negli approfondimenti ---
       dopamina: {
         titolo: "Dopamina", forme: ["dopamina"], formula: "C₈H₁₁NO₂",
+        molecola: { nome: "Dopamina", benzene: true, oh3: true },
         testo: "È un'ammina biogena con un anello catecolico, cioè un benzene con due –OH vicini. Deriva dalla tirosina. Come neurotrasmettitore partecipa al controllo del movimento, della motivazione e della ricompensa."
       },
+      tirosina: {
+        titolo: "Tirosina (Tyr)", forme: ["tirosina", "Tyr"], formula: "C₉H₁₁NO₃",
+        molecola: { nome: "Tirosina", benzene: true, cooh: true },
+        testo: "È un amminoacido con un anello fenolico, cioè un benzene con un –OH. Il corpo può ricavarla dalla fenilalanina, quindi non è essenziale se la dieta ne fornisce abbastanza. Oltre a far parte delle proteine, è il punto di partenza di dopamina, noradrenalina, adrenalina e degli ormoni tiroidei."
+      },
+      th: {
+        titolo: "Tirosina idrossilasi (TH)", forme: ["tirosina idrossilasi", "TH"],
+        testo: "È l'enzima che aggiunge un –OH alla tirosina e forma la L-DOPA. Da lui dipende quanta dopamina, noradrenalina e adrenalina si producono. Quando le catecolamine sono abbondanti l'enzima rallenta: è un controllo a retroazione."
+      },
+      catecolamine: {
+        titolo: "Catecolamine", forme: ["catecolamine", "catecolamina"],
+        testo: "Sono le ammine biogene con un anello catecolico, cioè un benzene con due –OH vicini: dopamina, noradrenalina e adrenalina. Derivano tutte dalla tirosina."
+      },
+      noradrenalina: {
+        titolo: "Noradrenalina", forme: ["noradrenalina"], formula: "C₈H₁₁NO₃",
+        testo: "È la catecolamina che si forma dalla dopamina, con l'aggiunta di un –OH sulla catena laterale. Fa da neurotrasmettitore, per esempio per l'attenzione e la vigilanza, e da ormone nella risposta allo stress."
+      },
+      adrenalina: {
+        titolo: "Adrenalina", forme: ["adrenalina"], formula: "C₉H₁₃NO₃",
+        testo: "Si forma dalla noradrenalina, che riceve un gruppo metile. È prodotta soprattutto dalla parte interna del surrene e prepara il corpo all'azione: accelera il cuore e libera glucosio nel sangue."
+      },
+      striato: {
+        titolo: "Striato", forme: ["striato"],
+        testo: "È un insieme di nuclei in profondità nel cervello, che fa parte dei gangli della base. Riceve molta dopamina e partecipa al controllo del movimento e alla ricompensa. Comprende il nucleo caudato, il putamen e, nella parte ventrale, il nucleo accumbens."
+      },
+      accumbens: {
+        titolo: "Nucleo accumbens", forme: ["nucleo accumbens"],
+        testo: "È la parte ventrale dello striato. Riceve dopamina dall'area tegmentale ventrale ed è uno dei centri principali del sistema della ricompensa."
+      },
+      vta: {
+        titolo: "Area tegmentale ventrale", forme: ["area tegmentale ventrale"],
+        testo: "È un gruppo di neuroni dopaminergici nel mesencefalo. Invia dopamina al nucleo accumbens, alla corteccia prefrontale e all'ippocampo: è il punto di partenza del sistema della ricompensa."
+      },
+      nigra: {
+        titolo: "Substantia nigra", forme: ["substantia nigra"],
+        testo: "È un nucleo del mesencefalo, scuro per la presenza di neuromelanina. I suoi neuroni dopaminergici inviano dopamina allo striato e controllano il movimento: sono quelli che si perdono nella malattia di Parkinson."
+      },
       levodopa: {
-        titolo: "Levodopa (L-DOPA)", forme: ["levodopa"], formula: "C₉H₁₁NO₄",
-        testo: "È l'amminoacido da cui si forma la dopamina. Si usa nel Parkinson perché, a differenza della dopamina, attraversa la barriera ematoencefalica: nel cervello la AADC la trasforma poi in dopamina."
+        titolo: "Levodopa (L-DOPA)", forme: ["levodopa", "L-DOPA"], formula: "C₉H₁₁NO₄",
+        molecola: { nome: "L-DOPA", benzene: true, oh3: true, cooh: true },
+        testo: "È l'amminoacido che si forma dalla tirosina e da cui si ottiene la dopamina. Il nome viene da diidrossifenilalanina: sull'anello ha due –OH vicini. È anche il farmaco più usato nella malattia di Parkinson."
       },
       hiaa: {
         titolo: "Acido 5-idrossindolacetico (5-HIAA)", forme: ["5-HIAA"], formula: "C₁₀H₉NO₃",
@@ -966,7 +1164,27 @@
     // Numerazione dell'indolo: numero e posizione
     const NUMERI = [[1, 70, 34], [2, 82, 5], [3, 60, -32], [4, 0, -37], [5, -36, -13], [6, -36, 24], [7, 0, 47]];
 
-    function disegnaMolecola({ nome, c5, cooh, acetile, soloAnello, numeri }) {
+    // Molecole con l'anello benzenico (tirosina, L-DOPA, dopamina), nello stesso stile dell'indolo
+    function disegnaFenile({ nome, oh3, cooh }) {
+      const v = [[30, 0], [15, 26], [-15, 26], [-30, 0], [-15, -26], [15, -26]];
+      const interno = (a, b) => {   // doppi legami, disegnati dentro l'anello
+        const p = v[a].map(x => x * .78), q = v[b].map(x => x * .78);
+        const d = [q[0] - p[0], q[1] - p[1]];
+        return `M${p[0] + d[0] * .16} ${p[1] + d[1] * .16}L${q[0] - d[0] * .16} ${q[1] - d[1] * .16}`;
+      };
+      return `
+        <svg viewBox="-78 -91 236 152" role="img" aria-label="Formula di struttura: ${nome}">
+          <path d="M${v.map(p => p.join(" ")).join("L")}Z ${interno(0, 1)}${interno(2, 3)}${interno(4, 5)}"/>
+          <path d="M30 0 56-15 82 0 82-24 M-30 0H-49"/>
+          <text x="82" y="-30" text-anchor="middle">NH₂</text>
+          <text x="-52" y="5" text-anchor="end">HO</text>
+          ${oh3 ? '<line class="aggiunto" x1="-15" y1="-26" x2="-26" y2="-45"/><text class="aggiunto" x="-28" y="-47" text-anchor="end">HO</text>' : ""}
+          ${cooh ? '<line class="rimosso" x1="82" y1="0" x2="103" y2="13"/><text class="rimosso" x="105" y="24">COOH</text>' : ""}
+        </svg>`;
+    }
+
+    function disegnaMolecola({ nome, c5, cooh, acetile, soloAnello, numeri, benzene, oh3 }) {
+      if (benzene) return disegnaFenile({ nome, oh3, cooh });
       const linea = (x1, y1, x2, y2, c = "") =>
         `<line class="${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
       return `
@@ -1444,7 +1662,7 @@
       if (completate.size === VIE.length || (!u && completate.size)) return 4;
       if (!u) return 4;                                   // primo accesso: mostra tutta la trasformazione
       const p = Math.min(u.passaggio, 2);
-      return VIE[u.via].codone ? 0 : u.via === 0 ? p : 2 + p;
+      return VIE[u.via].codone ? 0 : u.via === 0 ? p : VIE[u.via].menu === "Melatonina" ? 2 + p : 4;
     }
 
     function avviaMetamorfosi() {

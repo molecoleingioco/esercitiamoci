@@ -157,7 +157,7 @@ button:focus-visible { outline: 3px solid var(--accento); outline-offset: 3px; }
 .tappe { padding-block: 2.5rem 1rem; }
 .mappa {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
   gap: 1rem;
   margin: 0;
   padding: 0;
