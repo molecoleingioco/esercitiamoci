@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Esercitiamoci con la biochimica</title>
-  <meta name="description" content="Gioco gratuito per studenti di biochimica: ricostruisci le vie di sintesi scegliendo i cofattori giusti. Dal triptofano alla serotonina e alla melatonina, fino alla dopamina e alla noradrenalina.">
+  <meta name="description" content="Gioco gratuito per studenti di biochimica: ricostruisci le vie di sintesi scegliendo i cofattori giusti. Dal triptofano alla serotonina e alla melatonina, fino a dopamina, noradrenalina e adrenalina.">
   <!-- Il gioco è condiviso solo con una community: chiede ai motori di ricerca di non mostrarlo -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="file.css">
@@ -34,7 +34,7 @@
         <div class="contenuto apertura">
           <div>
             <h1 id="titolo-inizio" tabindex="-1">Esercitiamoci con la biochimica</h1>
-            <p>Segui le molecole mentre si trasformano: dal codice genetico alla serotonina e alla melatonina, fino a dopamina e noradrenalina.</p>
+            <p>Segui le molecole mentre si trasformano: dal codice genetico alla serotonina e alla melatonina, fino a dopamina, noradrenalina e adrenalina.</p>
             <button class="avanti" id="gioca" type="button">Inizia a giocare</button>
             <p class="dove" id="dove" hidden></p>
             <p class="regole">Dopo ogni risposta esatta scopri una curiosità. Il punto va a chi indovina al primo tentativo.</p>
@@ -740,14 +740,15 @@
       },
       {
         menu: "Noradrenalina",
-        breve: "Dentro le vescicole, la vitamina C aiuta a trasformare la dopamina in noradrenalina.",
-        titolo: "Dalla dopamina alla noradrenalina",
-        intro: "Nei neuroni del sistema nervoso simpatico e nel surrene la dopamina non è il punto d'arrivo: un altro enzima la trasforma in noradrenalina.",
+        breve: "Vitamina C, rame e SAM: dalla dopamina agli ormoni dell'allarme.",
+        titolo: "Dalla dopamina all'adrenalina",
+        intro: "Nei neuroni del sistema nervoso simpatico e nel surrene la dopamina non è il punto d'arrivo: diventa noradrenalina e, nel surrene, adrenalina.",
 
-        // ohBeta = –OH sul carbonio β della catena laterale
+        // ohBeta = –OH sul carbonio β della catena laterale; nMetile = metile sull'azoto
         molecole: [
           { nome: "Dopamina", sigla: "DA", benzene: true, oh3: true },
-          { nome: "Noradrenalina", sigla: "NA", benzene: true, oh3: true, ohBeta: true }
+          { nome: "Noradrenalina", sigla: "NA", benzene: true, oh3: true, ohBeta: true },
+          { nome: "Adrenalina", sigla: "A", benzene: true, oh3: true, ohBeta: true, nMetile: true }
         ],
 
         passaggi: [
@@ -783,6 +784,38 @@
               fonte: [
                 { testo: "Biaggioni, Dopamine Beta-Hydroxylase Deficiency, GeneReviews (aggiornato nel 2024)", url: "https://www.ncbi.nlm.nih.gov/books/NBK1474/" },
                 { testo: "Mathias, Clinical Autonomic Research, 2008", url: "https://pubmed.ncbi.nlm.nih.gov/18368304/" }
+              ]
+            }
+          },
+          {
+            nome: "N-metilazione",
+            nota: "",
+            enzima: "Feniletanolamina N-metiltransferasi",
+            siglaEnzima: "PNMT",
+            descrizione: "Nella parte interna del surrene, la midollare, la noradrenalina esce dalle vescicole e nel citoplasma incontra la feniletanolamina N-metiltransferasi (PNMT). L'enzima aggiunge un gruppo metile all'azoto: nasce l'adrenalina, che torna nelle vescicole, pronta a essere liberata nel sangue.",
+            quesito: "Da quale molecola arriva il metile?",
+            cofattore: "SAM",
+            opzioni: [
+              {
+                testo: "S-adenosilmetionina (SAM)",
+                corretta: true,
+                spiegazione: "La SAM cede il metile all'azoto della noradrenalina e diventa S-adenosilomocisteina (SAH). È lo stesso donatore della ASMT, nella sintesi della melatonina: lì però il metile finiva su un ossigeno, qui su un azoto."
+              },
+              {
+                testo: "Acetil-coenzima A (acetil-CoA)",
+                spiegazione: "L'acetil-CoA dona un acetile (–CO–CH₃), come nella sintesi della melatonina con la AANAT. L'adrenalina ha invece un semplice metile (–CH₃) sull'azoto."
+              },
+              {
+                testo: "Tetraidrofolato (THF), dalla vitamina B9",
+                spiegazione: "I folati trasportano unità con un solo atomo di carbonio e aiutano a rigenerare la metionina, da cui nasce la SAM. Ma alla PNMT il metile non lo cedono direttamente."
+              }
+            ],
+            bonus: {
+              titolo: "Il surrene lavora in squadra",
+              testo: "Il surrene ha due parti: la corticale, all'esterno, che produce cortisolo, e la midollare, all'interno, che produce adrenalina. Il sangue della corticale, ricchissimo di cortisolo, scorre poi nella midollare, e proprio quelle alte concentrazioni di cortisolo servono ad attivare la PNMT. Per questo l'adrenalina si forma quasi solo lì, e nei periodi di stress, quando il cortisolo aumenta, il surrene può produrne di più.",
+              fonte: [
+                { testo: "Wurtman e Axelrod, Science, 1965", url: "https://pubmed.ncbi.nlm.nih.gov/4285299/" },
+                { testo: "Wurtman, Metabolism, 2002", url: "https://pubmed.ncbi.nlm.nih.gov/12040535/" }
               ]
             }
           },
@@ -1090,7 +1123,20 @@
       },
       adrenalina: {
         titolo: "Adrenalina", forme: ["adrenalina"], formula: "C₉H₁₃NO₃",
+        molecola: { nome: "Adrenalina", benzene: true, oh3: true, ohBeta: true, nMetile: true },
         testo: "Si forma dalla noradrenalina, che riceve un gruppo metile. È prodotta soprattutto dalla parte interna del surrene e prepara il corpo all'azione: accelera il cuore e libera glucosio nel sangue."
+      },
+      pnmt: {
+        titolo: "Feniletanolamina N-metiltransferasi (PNMT)", forme: ["feniletanolamina N-metiltransferasi", "PNMT"],
+        testo: "È l'enzima che trasforma la noradrenalina in adrenalina, aggiungendo un gruppo metile all'azoto (da qui la «N» del nome). Si trova soprattutto nella midollare del surrene, e la sua quantità dipende dal cortisolo."
+      },
+      cortisolo: {
+        titolo: "Cortisolo", forme: ["cortisolo"], formula: "C₂₁H₃₀O₅",
+        testo: "È l'ormone glucocorticoide prodotto dalla corticale del surrene. Aumenta nello stress, alza la glicemia e frena l'infiammazione. Nella midollare del surrene stimola la produzione dell'enzima che forma l'adrenalina."
+      },
+      surrene: {
+        titolo: "Surrene", forme: ["surrene"],
+        testo: "È una piccola ghiandola appoggiata sopra ciascun rene. Ha due parti con origini e funzioni diverse: la corticale, all'esterno, produce ormoni steroidei come il cortisolo; la midollare, all'interno, produce adrenalina e noradrenalina."
       },
       dbh: {
         titolo: "Dopamina β-idrossilasi (DBH)", forme: ["dopamina β-idrossilasi", "DBH"],
@@ -1268,7 +1314,7 @@
     const NUMERI = [[1, 70, 34], [2, 82, 5], [3, 60, -32], [4, 0, -37], [5, -36, -13], [6, -36, 24], [7, 0, 47]];
 
     // Molecole con l'anello benzenico (tirosina, L-DOPA, dopamina), nello stesso stile dell'indolo
-    function disegnaFenile({ nome, oh3, ohBeta, cooh }) {
+    function disegnaFenile({ nome, oh3, ohBeta, cooh, nMetile }) {
       const v = [[30, 0], [15, 26], [-15, 26], [-30, 0], [-15, -26], [15, -26]];
       const interno = (a, b) => {   // doppi legami, disegnati dentro l'anello
         const p = v[a].map(x => x * .78), q = v[b].map(x => x * .78);
@@ -1279,7 +1325,7 @@
         <svg viewBox="-78 -91 236 152" role="img" aria-label="Formula di struttura: ${nome}">
           <path d="M${v.map(p => p.join(" ")).join("L")}Z ${interno(0, 1)}${interno(2, 3)}${interno(4, 5)}"/>
           <path d="M30 0 56-15 82 0 82-24 M-30 0H-49"/>
-          <text x="82" y="-30" text-anchor="middle">NH₂</text>
+          ${nMetile ? '<text x="76" y="-30">NH–<tspan class="aggiunto">CH₃</tspan></text>' : '<text x="82" y="-30" text-anchor="middle">NH₂</text>'}
           <text x="-52" y="5" text-anchor="end">HO</text>
           ${oh3 ? '<line class="aggiunto" x1="-15" y1="-26" x2="-26" y2="-45"/><text class="aggiunto" x="-28" y="-47" text-anchor="end">HO</text>' : ""}
           ${ohBeta ? '<line class="aggiunto" x1="56" y1="-15" x2="56" y2="7"/><text class="aggiunto" x="56" y="23" text-anchor="middle">OH</text>' : ""}
@@ -1287,8 +1333,8 @@
         </svg>`;
     }
 
-    function disegnaMolecola({ nome, c5, cooh, acetile, soloAnello, numeri, benzene, oh3, ohBeta }) {
-      if (benzene) return disegnaFenile({ nome, oh3, ohBeta, cooh });
+    function disegnaMolecola({ nome, c5, cooh, acetile, soloAnello, numeri, benzene, oh3, ohBeta, nMetile }) {
+      if (benzene) return disegnaFenile({ nome, oh3, ohBeta, cooh, nMetile });
       const linea = (x1, y1, x2, y2, c = "") =>
         `<line class="${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
       return `
