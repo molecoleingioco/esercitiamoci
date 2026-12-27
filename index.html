@@ -97,6 +97,14 @@
         <h2 id="titolo-passaggio" tabindex="-1"></h2>
         <p id="descrizione"></p>
         <p class="quesito" id="quesito"></p>
+        <!-- Scheda "Dove succede?", solo nelle tappe che hanno uno schema -->
+        <details class="luogo" id="luogo" hidden>
+          <summary>Dove succede?</summary>
+          <p class="titolo-luogo" id="luogo-titolo"></p>
+          <div class="luogo-disegno" id="luogo-disegno" tabindex="0"></div>
+          <p id="luogo-testo"></p>
+          <p class="nota-luogo" id="luogo-nota"></p>
+        </details>
         <p class="suggerimento">Clicca sui termini sottolineati per leggere che cosa sono.</p>
       </div>
       <div class="opzioni" id="opzioni"></div>
@@ -763,6 +771,19 @@
         breve: "Vitamina C, rame e SAM: dalla dopamina agli ormoni dell'allarme.",
         titolo: "Dalla dopamina all'adrenalina",
         intro: "Nei neuroni del sistema nervoso simpatico e nel surrene la dopamina non è il punto d'arrivo: diventa noradrenalina e, nel surrene, adrenalina.",
+
+        // Scheda "Dove succede?": uno schema per la tappa, con una didascalia per ogni domanda.
+        // Non deve anticipare le risposte: niente cofattori né strutture.
+        dove: {
+          disegno: "cromaffine",
+          titolo: "Una cellula della midollare del surrene",
+          didascalie: [
+            "La dopamina si forma nel citoplasma ed entra nelle vescicole grazie a un trasportatore, il VMAT. È lì dentro che la DBH la trasforma in noradrenalina.",
+            "La noradrenalina esce dalla vescicola e nel citoplasma incontra la PNMT. L'adrenalina appena formata rientra nelle vescicole, pronta a essere liberata nel sangue.",
+            "Il citocromo b561 attraversa la membrana della vescicola: da una parte prende gli elettroni della vitamina C del citoplasma, dall'altra li consegna dentro la vescicola."
+          ],
+          nota: "Schema semplificato, non in scala. Nei neuroni del sistema simpatico la PNMT manca: lì la via si ferma alla noradrenalina."
+        },
 
         // ohBeta = –OH sul carbonio β della catena laterale; nMetile = metile sull'azoto
         molecole: [
@@ -1895,6 +1916,60 @@
         </li>`;
     }
 
+    // Schema "Dove succede?" della cellula della midollare del surrene.
+    // attivo = numero della domanda: evidenzia l'enzima di quel passaggio
+    function disegnaCromaffine(attivo) {
+      const passo = n => `class="passo${n === attivo ? " attivo" : ""}"`;
+      return `
+        <svg viewBox="0 0 560 350" role="img" aria-label="Schema di una cellula della midollare del surrene: la dopamina entra nella vescicola, dove la DBH la trasforma in noradrenalina; la noradrenalina esce, la PNMT nel citoplasma la trasforma in adrenalina, che rientra nella vescicola; il citocromo b561 sulla membrana della vescicola porta dentro gli elettroni della vitamina C">
+          <defs>
+            <marker id="punta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0L10 5L0 10Z" class="punta"/>
+            </marker>
+          </defs>
+          <rect class="cellula" x="8" y="8" width="544" height="296" rx="44"/>
+          <text class="etichetta" x="34" y="42">Citoplasma</text>
+
+          <text class="molecola-luogo" x="34" y="78">tirosina → L-DOPA → dopamina</text>
+          <path class="flusso" d="M120 88C140 120 175 150 205 162" marker-end="url(#punta)"/>
+
+          <circle class="vescicola" cx="300" cy="172" r="88"/>
+          <text class="etichetta" x="300" y="112" text-anchor="middle">Vescicola</text>
+          <rect class="trasportatore" x="203" y="160" width="22" height="26" rx="6"/>
+          <text class="piccolo" x="196" y="179" text-anchor="end">VMAT</text>
+
+          <g ${passo(0)}>
+            <text class="molecola-luogo" x="300" y="150" text-anchor="middle">dopamina</text>
+            <path class="flusso" d="M300 158V188" marker-end="url(#punta)"/>
+            <rect class="enzima-luogo" x="310" y="162" width="46" height="22" rx="6"/>
+            <text class="nome-enzima" x="333" y="178" text-anchor="middle">DBH</text>
+            <text class="molecola-luogo" x="300" y="206" text-anchor="middle">noradrenalina</text>
+          </g>
+
+          <g ${passo(1)}>
+            <path class="flusso" d="M372 140C400 120 425 118 452 128" marker-end="url(#punta)"/>
+            <text class="piccolo" x="412" y="110" text-anchor="middle">noradrenalina</text>
+            <rect class="enzima-luogo" x="452" y="136" width="58" height="26" rx="7"/>
+            <text class="nome-enzima" x="481" y="154" text-anchor="middle">PNMT</text>
+            <path class="flusso" d="M466 170C440 200 410 210 382 204" marker-end="url(#punta)"/>
+            <text class="piccolo" x="474" y="206">adrenalina</text>
+          </g>
+
+          <g ${passo(2)}>
+            <rect class="enzima-luogo" x="276" y="249" width="48" height="22" rx="6"/>
+            <text class="nome-enzima" x="300" y="265" text-anchor="middle">b561</text>
+            <text class="piccolo" x="194" y="286" text-anchor="end">vitamina C</text>
+            <path class="flusso" d="M200 280C232 280 262 272 276 264" marker-end="url(#punta)"/>
+            <text class="piccolo" x="222" y="268" text-anchor="middle">e⁻</text>
+            <text class="piccolo" x="300" y="240" text-anchor="middle">vitamina C</text>
+          </g>
+
+          <path class="flusso" d="M500 286V334" marker-end="url(#punta)"/>
+          <text class="piccolo" x="490" y="332" text-anchor="end">verso il sangue</text>
+        </svg>`;
+    }
+    const SCHEMI_LUOGO = { cromaffine: disegnaCromaffine };
+
     // Frammento di DNA, mRNA e peptide durante la traduzione, a partire dal filamento
     // codificante (12 basi). Nel ribosoma ci sono il secondo e il terzo codone.
     function disegnaFrammento(codificante) {
@@ -2075,8 +2150,20 @@
         return b;
       }));
       disegnaPassi();
+      disegnaLuogo();
       disegnaVia();
       togliDoppioni();
+    }
+
+    // Scheda "Dove succede?": resta aperta o chiusa come l'ha lasciata il giocatore
+    function disegnaLuogo() {
+      const dove = via.dove;
+      el("luogo").hidden = !dove || !dove.didascalie[passaggio];
+      if (el("luogo").hidden) { el("luogo").open = false; return; }
+      el("luogo-titolo").textContent = dove.titolo;
+      el("luogo-disegno").innerHTML = SCHEMI_LUOGO[dove.disegno](passaggio);
+      el("luogo-testo").innerHTML = collega(dove.didascalie[passaggio]);
+      el("luogo-nota").textContent = dove.nota;
     }
 
     // Barra di avanzamento della tappa

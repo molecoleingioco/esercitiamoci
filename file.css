@@ -343,6 +343,31 @@ button:focus-visible { outline: 3px solid var(--accento); outline-offset: 3px; }
 .passi i.attuale { background: color-mix(in srgb, var(--accento) 45%, var(--sfondo)); }
 .passi i.fatto { background: var(--ok); }
 
+.luogo { margin: 0 0 1rem; border: 2px solid var(--bordo); border-radius: 14px; }
+.luogo summary { padding: .625rem 1rem; font-weight: 700; color: var(--accento); cursor: pointer; }
+.luogo summary::marker { content: "📍 "; }
+.luogo[open] summary { border-bottom: 1px solid var(--bordo); }
+.luogo > p, .luogo-disegno { margin: .75rem 1rem; }
+.titolo-luogo { font-weight: 700; }
+.nota-luogo { font-size: .875rem; color: var(--testo-tenue); }
+.luogo-disegno { overflow-x: auto; }
+.luogo-disegno svg { display: block; width: 100%; min-width: 26rem; }
+.luogo-disegno text { fill: var(--testo); font-size: 15px; }
+.luogo-disegno .etichetta { font-weight: 700; fill: var(--testo-tenue); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+.luogo-disegno .piccolo { font-size: 14px; fill: var(--testo-tenue); }
+.luogo-disegno .molecola-luogo { font-weight: 600; }
+.luogo-disegno .cellula { fill: var(--sfondo); stroke: var(--bordo); stroke-width: 3; }
+.luogo-disegno .vescicola { fill: var(--superficie); stroke: var(--accento); stroke-width: 3; }
+.luogo-disegno .trasportatore { fill: var(--accento); }
+.luogo-disegno .flusso { fill: none; stroke: var(--testo-tenue); stroke-width: 2; }
+.luogo-disegno .punta { fill: var(--testo-tenue); }
+.luogo-disegno .enzima-luogo { fill: var(--superficie); stroke: var(--bordo); stroke-width: 2; }
+.luogo-disegno .nome-enzima { font-weight: 700; font-size: 14px; }
+/* L'enzima della domanda in corso */
+.luogo-disegno .attivo .enzima-luogo { fill: var(--bonus-sfondo); stroke: var(--bonus); }
+.luogo-disegno .attivo .nome-enzima, .luogo-disegno .attivo text { fill: var(--bonus); font-weight: 700; }
+.luogo-disegno .attivo .flusso { stroke: var(--bonus); }
+
 .quesito { font-size: 1.1875rem; line-height: 1.4; font-weight: 700; }
 .suggerimento { margin: 0; color: var(--testo-tenue); font-size: .9375rem; }
 
