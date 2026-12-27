@@ -363,6 +363,16 @@ button:focus-visible { outline: 3px solid var(--accento); outline-offset: 3px; }
 .luogo-disegno .punta { fill: var(--testo-tenue); }
 .luogo-disegno .enzima-luogo { fill: var(--superficie); stroke: var(--bordo); stroke-width: 2; }
 .luogo-disegno .nome-enzima { font-weight: 700; font-size: 14px; }
+.luogo-disegno .melanocita { fill: var(--superficie); stroke: var(--accento); stroke-width: 3; }
+.luogo-disegno .dendrite { fill: none; stroke: var(--accento); stroke-width: 12; stroke-linecap: round; opacity: .35; }
+.luogo-disegno .nucleo { fill: var(--superficie); stroke: var(--bordo); stroke-width: 2; }
+.luogo-disegno .melanosoma-grande { fill: var(--superficie); stroke: #6b4a2b; stroke-width: 3; }
+.luogo-disegno .melanosoma-1 { fill: #d8c3a5; }
+.luogo-disegno .melanosoma-2 { fill: #9a6a42; }
+.luogo-disegno .melanosoma-3 { fill: #4a2f1a; }
+.luogo-disegno .ombrello { fill: #4a2f1a; }
+.luogo-disegno .collegamento { fill: none; stroke: var(--testo-tenue); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.luogo-disegno .membrana-basale { fill: none; stroke: var(--bordo); stroke-width: 3; stroke-dasharray: 10 6; }
 /* L'enzima della domanda in corso */
 .luogo-disegno .attivo .enzima-luogo { fill: var(--bonus-sfondo); stroke: var(--bonus); }
 .luogo-disegno .attivo .nome-enzima, .luogo-disegno .attivo text { fill: var(--bonus); font-weight: 700; }

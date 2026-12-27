@@ -943,6 +943,18 @@
         titolo: "Dalla tirosina alla melanina",
         intro: "Nei melanociti di pelle, capelli e occhi la tirosina prende un'altra strada e diventa melanina, il pigmento che ci dà colore. Il primo passaggio lo conosci già… o quasi.",
 
+        // Scheda "Dove succede?": non disegna il neurone, perché è la risposta della terza domanda
+        dove: {
+          disegno: "melanociti",
+          titolo: "Un tratto di pelle: melanociti e cheratinociti",
+          didascalie: [
+            "Nella pelle la melanina si forma nei melanociti, cellule dello strato più profondo dell'epidermide. Dentro di loro, in piccoli organelli chiamati melanosomi, la tirosinasi trasforma la tirosina in L-DOPA.",
+            "Sempre nel melanosoma, la tirosinasi trasforma la L-DOPA in dopachinone, da cui si forma la melanina. Man mano che si riempiono di pigmento, i melanosomi diventano sempre più scuri.",
+            "Con i loro prolungamenti i melanociti passano i melanosomi ai cheratinociti, le cellule più numerose della pelle. Lì la melanina si raccoglie sopra il nucleo, come un piccolo ombrello contro i raggi ultravioletti. Nell'albinismo i melanosomi restano chiari."
+          ],
+          nota: "Schema semplificato, non in scala. Un solo melanocita rifornisce di melanosomi decine di cheratinociti."
+        },
+
         // chinone: i due –OH dell'anello diventano due C=O
         molecole: [
           { nome: "Tirosina", sigla: "Tyr", benzene: true, cooh: true },
@@ -1968,7 +1980,61 @@
           <text class="piccolo" x="490" y="332" text-anchor="end">verso il sangue</text>
         </svg>`;
     }
-    const SCHEMI_LUOGO = { cromaffine: disegnaCromaffine };
+    // Schema "Dove succede?" della pelle: melanocita, melanosoma ingrandito e cheratinociti
+    function disegnaMelanociti(attivo) {
+      const passo = (...n) => `class="passo${n.includes(attivo) ? " attivo" : ""}"`;
+      const cheratinocita = x => `
+        <rect class="cellula" x="${x}" y="36" width="150" height="104" rx="18"/>
+        <ellipse class="nucleo" cx="${x + 75}" cy="102" rx="28" ry="17"/>`;
+      const ombrello = x => `<path class="ombrello" d="M${x + 49} 92Q${x + 75} 66 ${x + 101} 92Q${x + 75} 80 ${x + 49} 92Z"/>`;
+      return `
+        <svg viewBox="0 0 560 350" role="img" aria-label="Schema di un tratto di pelle: in basso un melanocita, nei cui melanosomi la tirosinasi trasforma la tirosina in L-DOPA e poi in dopachinone e melanina; con i suoi prolungamenti il melanocita passa i melanosomi ai cheratinociti, dove la melanina si raccoglie sopra il nucleo">
+          <defs>
+            <marker id="punta-pelle" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0L10 5L0 10Z" class="punta"/>
+            </marker>
+          </defs>
+          <text class="etichetta" x="30" y="26">Cheratinociti</text>
+          ${cheratinocita(30)}${cheratinocita(200)}${cheratinocita(370)}
+
+          <path class="dendrite" d="M150 220C136 195 112 170 105 146M232 218C248 195 268 170 275 146"/>
+          <ellipse class="melanocita" cx="190" cy="254" rx="112" ry="42"/>
+          <ellipse class="nucleo" cx="176" cy="258" rx="24" ry="15"/>
+          <text class="etichetta" x="190" y="314" text-anchor="middle">Melanocita</text>
+          <circle class="melanosoma-1" cx="232" cy="250" r="7"/>
+          <circle class="melanosoma-2" cx="248" cy="198" r="6"/>
+          <circle class="melanosoma-3" cx="266" cy="168" r="6"/>
+          <circle class="melanosoma-2" cx="128" cy="196" r="6"/>
+          <circle class="melanosoma-3" cx="112" cy="168" r="6"/>
+
+          <g ${passo(2)}>
+            <path class="flusso" d="M105 152V122" marker-end="url(#punta-pelle)"/>
+            <path class="flusso" d="M275 152V122" marker-end="url(#punta-pelle)"/>
+            ${ombrello(30)}${ombrello(200)}${ombrello(370)}
+          </g>
+
+          <path class="collegamento" d="M240 250L384 244"/>
+          <circle class="melanosoma-grande" cx="455" cy="242" r="70"/>
+          <text class="piccolo" x="455" y="164" text-anchor="middle">melanosoma (ingrandito)</text>
+          <g ${passo(0, 1)}>
+            <rect class="enzima-luogo" x="411" y="182" width="88" height="24" rx="7"/>
+            <text class="nome-enzima" x="455" y="199" text-anchor="middle">tirosinasi</text>
+          </g>
+          <g ${passo(0)}>
+            <text class="molecola-luogo" x="455" y="226" text-anchor="middle">tirosina</text>
+            <path class="flusso" d="M455 232V242" marker-end="url(#punta-pelle)"/>
+            <text class="molecola-luogo" x="455" y="257" text-anchor="middle">L-DOPA</text>
+          </g>
+          <g ${passo(1)}>
+            <path class="flusso" d="M455 262V272" marker-end="url(#punta-pelle)"/>
+            <text class="molecola-luogo" x="455" y="287" text-anchor="middle">dopachinone</text>
+          </g>
+
+          <path class="membrana-basale" d="M10 328H550"/>
+          <text class="piccolo" x="14" y="345">membrana basale (sotto c'è il derma)</text>
+        </svg>`;
+    }
+    const SCHEMI_LUOGO = { cromaffine: disegnaCromaffine, melanociti: disegnaMelanociti };
 
     // Frammento di DNA, mRNA e peptide durante la traduzione, a partire dal filamento
     // codificante (12 basi). Nel ribosoma ci sono il secondo e il terzo codone.
