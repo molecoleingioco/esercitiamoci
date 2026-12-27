@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Esercitiamoci con la biochimica</title>
-  <meta name="description" content="Gioco gratuito per studenti di biochimica: ricostruisci le vie di sintesi scegliendo i cofattori giusti. Dal triptofano alla serotonina e alla melatonina, fino a dopamina, noradrenalina, adrenalina e melanina.">
+  <meta name="description" content="Gioco gratuito per studenti di biochimica: ricostruisci le vie di sintesi scegliendo i cofattori giusti. Dal triptofano alla serotonina e alla melatonina, fino a dopamina, noradrenalina, adrenalina e melanina, e dal glutammato al GABA.">
   <!-- Il gioco è condiviso solo con una community: chiede ai motori di ricerca di non mostrarlo -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="file.css">
@@ -36,7 +36,7 @@
         <div class="contenuto apertura">
           <div>
             <h1 id="titolo-inizio" tabindex="-1">Esercitiamoci con la biochimica</h1>
-            <p>Segui le molecole mentre si trasformano: dal triptofano a serotonina e melatonina, dalla tirosina a dopamina, adrenalina e melanina.</p>
+            <p>Segui le molecole mentre si trasformano: dal triptofano a serotonina e melatonina, dalla tirosina a dopamina, adrenalina e melanina, dal glutammato al GABA.</p>
             <button class="avanti" id="gioca" type="button">Inizia a giocare</button>
             <p class="dove" id="dove" hidden></p>
             <p class="regole">Dopo ogni risposta esatta scopri una curiosità. Il punto va a chi indovina al primo tentativo.</p>
@@ -160,8 +160,9 @@
     // Le tappe sono divise in due percorsi. L'ordine di VIE non va cambiato:
     // i progressi salvati usano la posizione delle tappe.
     const PERCORSI = [
-      { chiave: "triptofano", nome: "Percorso del triptofano", breve: "Dal codice genetico alla serotonina e alla melatonina." },
-      { chiave: "tirosina", nome: "Percorso della tirosina", breve: "Dalla tirosina a dopamina, adrenalina e melanina." }
+      { chiave: "triptofano", etichetta: "Triptofano", nome: "Percorso del triptofano", breve: "Dal codice genetico alla serotonina e alla melatonina." },
+      { chiave: "tirosina", etichetta: "Tirosina", nome: "Percorso della tirosina", breve: "Dalla tirosina a dopamina, adrenalina e melanina." },
+      { chiave: "glutammato", etichetta: "Glutammato", nome: "Percorso del glutammato", breve: "L'acceleratore e il freno del cervello: dal glutammato al GABA." }
     ];
 
     const VIE = [
@@ -1067,6 +1068,161 @@
             { testo: "Grønskov et al., Oculocutaneous albinism (2007)", url: "https://pubmed.ncbi.nlm.nih.gov/17980020/" }
           ]
         }
+      },
+      {
+        menu: "GABA",
+        percorso: "glutammato",
+        invito: "Inizia il percorso del glutammato",
+        breve: "Dalla glutammina al GABA: come il cervello costruisce il suo freno.",
+        titolo: "Dal glutammato al GABA",
+        intro: "Il glutammato accende i neuroni, il GABA li calma. Il cervello li produce uno dall'altro, partendo dalla glutammina.",
+
+        // catena: disegno senza anelli. sinistra = gruppo in fondo alla catena ("ammide" o "acido")
+        molecole: [
+          { nome: "Glutammina", sigla: "Gln", catena: true, sinistra: "ammide", cooh: true },
+          { nome: "Glutammato", sigla: "Glu", catena: true, sinistra: "acido", sinistraVerde: true, cooh: true },
+          { nome: "GABA", sigla: "acido γ-amminobutirrico", catena: true, sinistra: "acido" }
+        ],
+
+        passaggi: [
+          {
+            nome: "Idrolisi",
+            nota: "",
+            enzima: "Glutaminasi",
+            siglaEnzima: "Glutaminasi",
+            descrizione: "Nei neuroni la glutaminasi trasforma la glutammina in glutammato, il principale neurotrasmettitore eccitatorio del cervello. Per farlo usa una molecola d'acqua.",
+            quesito: "Che cosa perde la glutammina?",
+            cofattore: "H₂O",
+            opzioni: [
+              {
+                testo: "L'azoto del gruppo ammidico, come ione ammonio (NH₄⁺)",
+                corretta: true,
+                spiegazione: "La glutammina ha due azoti: uno legato al carbonio α, come in tutti gli amminoacidi, e uno nel gruppo ammidico (–CO–NH₂) in fondo alla catena laterale. L'acqua rompe il legame dell'ammide: si libera ammonio e la catena termina con un –COOH. Per questo il glutammato si chiama anche acido glutammico."
+              },
+              {
+                testo: "Il gruppo carbossilico, come CO₂",
+                spiegazione: "Succederà nel passaggio successivo, con un altro enzima. Qui la catena di carboni resta intera: guarda il gruppo in fondo alla catena laterale."
+              },
+              {
+                testo: "Il gruppo amminico legato al carbonio α",
+                spiegazione: "Quell'azoto resta al suo posto: senza, il glutammato non sarebbe più un amminoacido. Ad andarsene è l'altro azoto della glutammina."
+              }
+            ],
+            bonus: {
+              titolo: "Il quinto gusto",
+              testo: "Nel 1908 il chimico giapponese Kikunae Ikeda si chiese da dove venisse il sapore del brodo di alga kombu. Ne estrasse il glutammato e chiamò quel gusto umami, cioè «saporito». Oltre a dolce, salato, acido e amaro, la lingua riconosce anche il glutammato: per questo parmigiano, pomodori maturi e funghi, che ne contengono molto in forma libera, sono così saporiti.",
+              fonte: [
+                { testo: "Ikeda, New seasonings (traduzione del 2002 dell'articolo originale)", url: "https://pubmed.ncbi.nlm.nih.gov/12438213/" },
+                { testo: "San Gabriel et al., American Journal of Clinical Nutrition, 2009", url: "https://pubmed.ncbi.nlm.nih.gov/19571209/" }
+              ]
+            }
+          },
+          {
+            nome: "Decarbossilazione",
+            nota: "",
+            enzima: "Decarbossilasi dell'acido glutammico",
+            siglaEnzima: "GAD",
+            descrizione: "La decarbossilasi dell'acido glutammico (GAD) toglie al glutammato il gruppo carbossilico vicino all'azoto, che si libera come CO₂. Si ottiene il GABA, l'acido γ-amminobutirrico: da un acceleratore nasce un freno.",
+            quesito: "Quale cofattore serve alla GAD?",
+            cofattore: "PLP (vit. B6)",
+            opzioni: [
+              {
+                testo: "Piridossalfosfato (PLP), dalla vitamina B6",
+                corretta: true,
+                spiegazione: "Come la AADC di serotonina e dopamina. Le decarbossilasi degli amminoacidi usano quasi tutte il PLP, che si lega al gruppo amminico e aiuta a staccare la CO₂."
+              },
+              {
+                testo: "Tiamina pirofosfato (TPP), dalla vitamina B1",
+                spiegazione: "La TPP decarbossila gli α-chetoacidi, come il piruvato. Il glutammato invece è un amminoacido."
+              },
+              {
+                testo: "Biotina (vitamina B7)",
+                spiegazione: "La biotina serve ad aggiungere CO₂ nelle carbossilazioni. Qui la CO₂ si stacca."
+              }
+            ],
+            bonus: {
+              titolo: "Un enzima del cervello nel pancreas",
+              testo: [
+                "La GAD non si trova solo nei neuroni: è abbondante anche nelle cellule β del pancreas, quelle che producono insulina. Nel 1990 si scoprì che è uno dei bersagli principali degli autoanticorpi del diabete di tipo 1, la forma in cui il sistema immunitario attacca le cellule β. Per questo gli anticorpi anti-GAD si cercano nel sangue per riconoscerlo.",
+                "Gli stessi anticorpi, in quantità molto maggiori, compaiono in una rara malattia neurologica, la sindrome della persona rigida: con il freno del GABA indebolito, i muscoli diventano rigidi e soggetti a spasmi."
+              ],
+              fonte: { testo: "Baekkeskov et al., Nature, 1990", url: "https://pubmed.ncbi.nlm.nih.gov/1697648/" }
+            }
+          },
+          {
+            // Domanda di ragionamento: non aggiunge una reazione allo schema
+            nome: "Ora ragiona",
+            descrizione: "All'inizio degli anni Cinquanta, negli Stati Uniti, alcuni neonati nutriti con un latte artificiale in cui la lavorazione aveva distrutto gran parte della vitamina B6 ebbero convulsioni. Con un latte che conteneva la vitamina, le convulsioni sparirono.",
+            quesito: "Perché la carenza di vitamina B6 può causare convulsioni?",
+            opzioni: [
+              {
+                testo: "Senza PLP la GAD rallenta: meno GABA, il cervello frena meno",
+                corretta: true,
+                spiegazione: "Il glutammato eccita i neuroni, il GABA li calma. Senza abbastanza PLP la GAD produce meno GABA, e l'equilibrio si sposta verso l'eccitazione: gruppi di neuroni si attivano tutti insieme e compaiono le convulsioni."
+              },
+              {
+                testo: "Senza vitamina B6 si forma troppo GABA, che eccita i neuroni",
+                spiegazione: "Il GABA è il principale freno del cervello, non un acceleratore. E senza PLP la GAD ne produce di meno, non di più."
+              },
+              {
+                testo: "Manca il glutammato, quindi i neuroni non comunicano più",
+                spiegazione: "Il glutammato non manca: la glutaminasi, che lo produce, non usa il PLP. Anzi, se la GAD rallenta, il glutammato tende ad accumularsi."
+              }
+            ],
+            riepilogo: "senza vitamina B6 la GAD produce meno GABA: il cervello frena meno e possono comparire convulsioni",
+            bonus: {
+              titolo: "Il GABA in capsule funziona?",
+              testo: "Online si trovano molti integratori di GABA presentati come rilassanti. Da tempo però si pensa che il GABA attraversi poco la barriera ematoencefalica, come la dopamina, e gli studi in proposito sono pochi e contraddittori. Una rassegna del 2015 ha concluso che i loro effetti non sono dimostrati, e che molti studi favorevoli venivano da ricercatori con possibili conflitti di interesse. Prima di prendere un integratore, conviene sempre sentire il medico o il farmacista.",
+              fonte: [
+                { testo: "Coursin, JAMA, 1954 (le convulsioni dei neonati della domanda)", url: "https://pubmed.ncbi.nlm.nih.gov/13117629/" },
+                { testo: "Boonstra et al., Frontiers in Psychology, 2015", url: "https://pubmed.ncbi.nlm.nih.gov/26500584/" }
+              ]
+            }
+          }
+        ],
+
+        recap: {
+          pulsante: "A cosa servono glutammato e GABA?",
+          titolo: "Glutammato e GABA: l'acceleratore e il freno",
+          intro: "Hai visto come il cervello trasforma l'uno nell'altro. Ora scopriamo perché il loro equilibrio conta così tanto.",
+          sezioni: [
+            {
+              titolo: "Un equilibrio delicato",
+              paragrafi: [
+                "Il glutammato è il principale neurotrasmettitore eccitatorio del cervello: quando lo riceve, un neurone diventa più propenso ad attivarsi. Il GABA è il principale neurotrasmettitore inibitorio: lo rende meno propenso.",
+                "Ogni attività del cervello, dal movimento al pensiero, dipende dall'equilibrio tra questi due segnali. Troppa eccitazione o troppa poca inibizione, e i neuroni smettono di lavorare in modo ordinato."
+              ]
+            },
+            {
+              titolo: "Neuroni e astrociti si passano il testimone",
+              paragrafi: [
+                "I neuroni non sanno produrre da soli, a partire dal glucosio, tutto il glutammato e il GABA che usano. Dopo il rilascio, gli astrociti, cellule di sostegno vicine alle sinapsi, raccolgono il glutammato, lo trasformano in glutammina e la restituiscono ai neuroni, che la riconvertono con la glutaminasi.",
+                "Questo ciclo glutammato-glutammina ha anche un altro vantaggio: toglie subito il glutammato dalle sinapsi, dove in eccesso sarebbe dannoso."
+              ]
+            },
+            {
+              titolo: "Il glutammato e la memoria",
+              paragrafi: [
+                "Quando due neuroni si attivano insieme molte volte, la loro sinapsi può diventare più forte per ore, giorni o anche di più. Si chiama potenziamento a lungo termine, ed è il modello più studiato di come il cervello impara e ricorda.",
+                "Nella forma meglio conosciuta tutto parte da un recettore del glutammato, il recettore NMDA, che si apre solo quando i due neuroni sono attivi insieme e fa entrare il calcio, il segnale che avvia il rafforzamento."
+              ]
+            },
+            {
+              titolo: "Quando l'equilibrio salta",
+              paragrafi: [
+                "Se il glutammato è troppo, diventa tossico. Durante un ictus i neuroni senza ossigeno ne liberano grandi quantità: i recettori NMDA restano aperti, entra troppo calcio e le cellule muoiono. Si chiama eccitotossicità.",
+                "Se invece il freno del GABA è debole, l'eccitazione si diffonde: è ciò che succede durante le crisi epilettiche. Molti farmaci potenziano il GABA: le benzodiazepine, per esempio, aiutano i recettori GABA-A a funzionare meglio, e hanno effetti calmanti, ipnotici e anticonvulsivanti. Vanno usate solo su prescrizione, perché a lungo andare possono dare dipendenza."
+              ]
+            }
+          ],
+          nota: "Queste descrizioni sono semplificate. Le informazioni hanno scopo didattico e non sostituiscono il parere del medico.",
+          fonti: [
+            { testo: "Bak, Schousboe e Waagepetersen, The glutamate/GABA-glutamine cycle (2006)", url: "https://pubmed.ncbi.nlm.nih.gov/16787421/" },
+            { testo: "Bliss e Collingridge, A synaptic model of memory: long-term potentiation in the hippocampus (1993)", url: "https://pubmed.ncbi.nlm.nih.gov/8421494/" },
+            { testo: "Lai, Zhang e Wang, Excitotoxicity and stroke (2014)", url: "https://pubmed.ncbi.nlm.nih.gov/24361499/" },
+            { testo: "Sigel e Ernst, The benzodiazepine binding sites of GABA-A receptors (2018)", url: "https://pubmed.ncbi.nlm.nih.gov/29716746/" }
+          ]
+        }
       }
     ];
 
@@ -1411,6 +1567,53 @@
         titolo: "Ipotensione ortostatica", forme: ["ipotensione ortostatica"],
         testo: "È un calo della pressione quando ci si alza in piedi. Di solito, al cambio di posizione, la noradrenalina fa restringere i vasi e la pressione resta stabile; se questo meccanismo non funziona il sangue si accumula nelle gambe e arriva meno al cervello: capogiri, vista annebbiata, a volte svenimento."
       },
+      glutammato: {
+        titolo: "Glutammato (Glu)", forme: ["glutammato", "acido glutammico", "Glu"], formula: "C₅H₉NO₄",
+        molecola: { nome: "Glutammato", catena: true, sinistra: "acido", cooh: true },
+        testo: "È un amminoacido con due gruppi carbossilici, uno vicino all'azoto e uno in fondo alla catena laterale. Fa parte delle proteine ed è il principale neurotrasmettitore eccitatorio del cervello. È anche la molecola del gusto umami."
+      },
+      glutammina: {
+        titolo: "Glutammina (Gln)", forme: ["glutammina", "Gln"], formula: "C₅H₁₀N₂O₃",
+        molecola: { nome: "Glutammina", catena: true, sinistra: "ammide", cooh: true },
+        testo: "È l'amminoacido più abbondante nel sangue e trasporta azoto tra i tessuti. Nel cervello gli astrociti la preparano e la passano ai neuroni, che la usano per produrre glutammato."
+      },
+      gaba: {
+        titolo: "GABA (acido γ-amminobutirrico)", forme: ["GABA", "acido γ-amminobutirrico"], formula: "C₄H₉NO₂",
+        molecola: { nome: "GABA", catena: true, sinistra: "acido" },
+        testo: "È il principale neurotrasmettitore inibitorio del cervello. Il nome descrive la struttura: una catena di quattro carboni (acido butirrico) con un gruppo amminico sul carbonio γ, il terzo dopo quello del gruppo carbossilico. Non fa parte delle proteine."
+      },
+      glutaminasi: {
+        titolo: "Glutaminasi", forme: ["glutaminasi"],
+        testo: "È l'enzima che trasforma la glutammina in glutammato, soprattutto nei mitocondri dei neuroni. È il passaggio con cui i neuroni ricostruiscono le loro riserve di glutammato."
+      },
+      gad: {
+        titolo: "Decarbossilasi dell'acido glutammico (GAD)", forme: ["decarbossilasi dell'acido glutammico", "GAD"],
+        testo: "È l'enzima che trasforma il glutammato in GABA. Ne esistono due forme, GAD65 e GAD67, chiamate così per il loro peso molecolare. Si trova nei neuroni che usano il GABA e nelle cellule β del pancreas."
+      },
+      astrociti: {
+        titolo: "Astrociti", forme: ["astrociti", "astrocita"],
+        testo: "Sono cellule a forma di stella del sistema nervoso, più numerose dei neuroni in molte zone del cervello. Sostengono i neuroni, regolano l'ambiente intorno alle sinapsi e ricevono glutammato per trasformarlo in glutammina."
+      },
+      nmda: {
+        titolo: "Recettore NMDA", forme: ["recettore NMDA", "recettori NMDA"],
+        testo: "È un recettore del glutammato che fa anche da canale per il calcio. Si apre solo se il glutammato è presente e, nello stesso momento, il neurone è già attivo: per questo riconosce quando due neuroni lavorano insieme. Prende il nome da una molecola che lo attiva in laboratorio, l'N-metil-D-aspartato."
+      },
+      gabaA: {
+        titolo: "Recettori GABA-A", forme: ["recettori GABA-A", "recettore GABA-A"],
+        testo: "Sono i principali recettori del GABA. Quando il GABA li attiva lasciano entrare ioni cloruro nel neurone, che diventa meno eccitabile. Hanno diversi punti di legame per farmaci, come le benzodiazepine."
+      },
+      benzodiazepine: {
+        titolo: "Benzodiazepine", forme: ["benzodiazepine"],
+        testo: "Sono farmaci che si legano ai recettori GABA-A e ne potenziano l'effetto. Hanno azione calmante, favoriscono il sonno, rilassano i muscoli e fermano le convulsioni. Si usano solo su prescrizione, per periodi brevi, perché possono dare tolleranza e dipendenza."
+      },
+      eccitotossicita: {
+        titolo: "Eccitotossicità", forme: ["eccitotossicità"],
+        testo: "È la morte dei neuroni causata da un eccesso di glutammato. I recettori restano attivi troppo a lungo, entra troppo calcio e si attivano processi che danneggiano la cellula. Succede, per esempio, nell'ictus."
+      },
+      umami: {
+        titolo: "Umami", forme: ["umami"],
+        testo: "È il quinto gusto di base, accanto a dolce, salato, acido e amaro. In giapponese significa «saporito». Lo riconoscono recettori della lingua sensibili al glutammato."
+      },
       tirosinasi: {
         titolo: "Tirosinasi", forme: ["tirosinasi"],
         testo: "È l'enzima chiave della produzione di melanina. Lavora nei melanosomi dei melanociti e trasforma la tirosina in dopachinone con due reazioni di fila. Non va confusa con la tirosina idrossilasi: il nome è simile, ma enzima, gene e cellule sono diversi."
@@ -1628,7 +1831,23 @@
         </svg>`;
     }
 
-    function disegnaMolecola({ nome, c5, cooh, acetile, soloAnello, numeri, benzene, oh3, ohBeta, nMetile, chinone }) {
+    // Catene senza anelli (glutammina, glutammato, GABA): il primo carbonio a sinistra
+    // porta un C=O e un –OH (acido) o un –NH₂ (ammide); a destra il carbonio con l'NH₂
+    function disegnaCatena({ nome, sinistra, sinistraVerde, cooh }) {
+      const classe = sinistraVerde ? ' class="aggiunto"' : "";
+      return `
+        <svg viewBox="-104 -92 236 152" role="img" aria-label="Formula di struttura: ${nome}">
+          <path d="M-40 0-14-15 12 0 38-15 38-39"/>
+          <path d="M-42.4 0V-22M-37.6 0V-22 M-40 0-58 10.5"/>
+          <text x="-40" y="-28" text-anchor="middle">O</text>
+          <text${classe} x="-60" y="19" text-anchor="end">${sinistra === "ammide" ? "H₂N" : "HO"}</text>
+          <text x="38" y="-45" text-anchor="middle">NH₂</text>
+          ${cooh ? '<line class="rimosso" x1="38" y1="-15" x2="60" y2="-2"/><text class="rimosso" x="62" y="9">COOH</text>' : ""}
+        </svg>`;
+    }
+
+    function disegnaMolecola({ nome, c5, cooh, acetile, soloAnello, numeri, benzene, oh3, ohBeta, nMetile, chinone, catena, sinistra, sinistraVerde }) {
+      if (catena) return disegnaCatena({ nome, sinistra, sinistraVerde, cooh });
       if (benzene) return disegnaFenile({ nome, oh3, ohBeta, cooh, nMetile, chinone });
       const linea = (x1, y1, x2, y2, c = "") =>
         `<line class="${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
@@ -2305,7 +2524,7 @@
     function disegnaMenu() {
       if (!percorsoMenu) percorsoMenu = via.percorso;
       el("scelta-percorso").replaceChildren(...PERCORSI.map(p => {
-        const b = creaBottone("", p.chiave === "triptofano" ? "Triptofano" : "Tirosina", () => { percorsoMenu = p.chiave; disegnaMenu(); });
+        const b = creaBottone("", p.etichetta, () => { percorsoMenu = p.chiave; disegnaMenu(); });
         b.setAttribute("aria-pressed", String(p.chiave === percorsoMenu));
         b.setAttribute("aria-label", p.nome);
         return b;
