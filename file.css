@@ -435,6 +435,11 @@ button:focus-visible { outline: 3px solid var(--accento); outline-offset: 3px; }
 .sezione summary:hover h2 { color: var(--accento); }
 .sezione:first-child summary { padding-top: 0; }
 .recap summary:focus-visible { outline: 3px solid var(--accento); outline-offset: 2px; border-radius: 4px; }
+.tabella { overflow-x: auto; margin: .25rem 0 1rem; }
+.tabella table { width: 100%; min-width: 30rem; border-collapse: collapse; font-size: .9375rem; line-height: 1.4; }
+.tabella th, .tabella td { padding: .5rem .75rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--bordo); }
+.tabella thead th { color: var(--accento); border-bottom-width: 2px; }
+.tabella tbody th { font-weight: 700; color: var(--testo-tenue); }
 .recap .nota { margin-top: 1.25rem; color: var(--testo-tenue); }
 .recap summary { cursor: pointer; }
 .recap a { color: var(--accento); }

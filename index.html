@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Esercitiamoci con la biochimica</title>
-  <meta name="description" content="Gioco gratuito per studenti di biochimica: ricostruisci le vie di sintesi scegliendo i cofattori giusti. Dal triptofano alla serotonina e alla melatonina, fino a dopamina, noradrenalina e adrenalina.">
+  <meta name="description" content="Gioco gratuito per studenti di biochimica: ricostruisci le vie di sintesi scegliendo i cofattori giusti. Dal triptofano alla serotonina e alla melatonina, fino a dopamina, noradrenalina, adrenalina e melanina.">
   <!-- Il gioco è condiviso solo con una community: chiede ai motori di ricerca di non mostrarlo -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="file.css">
@@ -34,7 +34,7 @@
         <div class="contenuto apertura">
           <div>
             <h1 id="titolo-inizio" tabindex="-1">Esercitiamoci con la biochimica</h1>
-            <p>Segui le molecole mentre si trasformano: dal codice genetico alla serotonina e alla melatonina, fino a dopamina, noradrenalina e adrenalina.</p>
+            <p>Segui le molecole mentre si trasformano: dal triptofano a serotonina e melatonina, dalla tirosina a dopamina, adrenalina e melanina.</p>
             <button class="avanti" id="gioca" type="button">Inizia a giocare</button>
             <p class="dove" id="dove" hidden></p>
             <p class="regole">Dopo ogni risposta esatta scopri una curiosità. Il punto va a chi indovina al primo tentativo.</p>
@@ -894,6 +894,159 @@
             { testo: "Surviving Sepsis Campaign: international guidelines (2021)", url: "https://pubmed.ncbi.nlm.nih.gov/34599691/" }
           ]
         }
+      },
+      {
+        menu: "Melanina",
+        breve: "La stessa tirosina, un altro enzima: così nasce il colore di pelle, capelli e occhi.",
+        titolo: "Dalla tirosina alla melanina",
+        intro: "Nei melanociti di pelle, capelli e occhi la tirosina prende un'altra strada e diventa melanina, il pigmento che ci dà colore. Il primo passaggio lo conosci già… o quasi.",
+
+        // chinone: i due –OH dell'anello diventano due C=O
+        molecole: [
+          { nome: "Tirosina", sigla: "Tyr", benzene: true, cooh: true },
+          { nome: "L-DOPA", sigla: "levodopa", benzene: true, oh3: true, cooh: true },
+          { nome: "Dopachinone", sigla: "verso la melanina", benzene: true, chinone: true, cooh: true }
+        ],
+
+        passaggi: [
+          {
+            nome: "Idrossilazione",
+            nota: "nei melanociti",
+            enzima: "Tirosinasi",
+            siglaEnzima: "Tirosinasi",
+            descrizione: "Nei melanociti è la tirosinasi ad aggiungere un –OH all'anello della tirosina e a formare la L-DOPA. È la stessa reazione che nei neuroni fa la tirosina idrossilasi, ma l'enzima è un altro.",
+            quesito: "Quale metallo usa la tirosinasi nel sito attivo?",
+            cofattore: "Cu (rame)",
+            opzioni: [
+              {
+                testo: "Due ioni rame",
+                corretta: true,
+                spiegazione: "Nel sito attivo della tirosinasi ci sono due atomi di rame, che legano insieme una molecola di ossigeno e la usano per aggiungere l'–OH. Non serve la BH4: è questa la grande differenza con la TH, che fa la stessa reazione con il ferro."
+              },
+              {
+                testo: "Ferro (Fe²⁺), con la tetraidrobiopterina (BH4)",
+                spiegazione: "Sono i cofattori della tirosina idrossilasi, che fa la stessa reazione nei neuroni. La tirosinasi è un enzima diverso, con un altro metallo nel sito attivo."
+              },
+              {
+                testo: "Magnesio (Mg²⁺)",
+                spiegazione: "Il magnesio aiuta soprattutto gli enzimi che lavorano con i gruppi fosfato, come quelli dell'ATP. Qui serve un metallo capace di legare e attivare l'ossigeno."
+              }
+            ],
+            bonus: {
+              titolo: "Perché la mela tagliata diventa scura",
+              testo: "Quando tagli una mela o una patata, la superficie scurisce in pochi minuti. Il merito è di enzimi parenti della tirosinasi, le polifenolossidasi: anche loro contengono rame e, a contatto con l'ossigeno dell'aria, trasformano i fenoli del frutto in chinoni, che si uniscono in pigmenti scuri. Il succo di limone rallenta il processo: l'acidità frena l'enzima e la vitamina C riporta indietro i chinoni.",
+              fonte: { testo: "Arnold e Gramza-Michałowska, Comprehensive Reviews in Food Science and Food Safety, 2022", url: "https://pubmed.ncbi.nlm.nih.gov/36301625/" }
+            }
+          },
+          {
+            nome: "Ossidazione",
+            nota: "",
+            enzima: "Tirosinasi",
+            siglaEnzima: "Tirosinasi",
+            descrizione: "La tirosinasi non si ferma alla L-DOPA: la trasforma subito in dopachinone, una molecola molto reattiva da cui nascono tutte le melanine. Lo stesso enzima fa quindi due reazioni di fila.",
+            quesito: "Che cosa fa la tirosinasi alla L-DOPA?",
+            cofattore: "Cu + O₂",
+            opzioni: [
+              {
+                testo: "Ossida i due –OH dell'anello in due gruppi C=O",
+                corretta: true,
+                spiegazione: "I due –OH perdono i loro idrogeni e diventano due C=O: si forma un chinone, e l'ossigeno che riceve gli elettroni diventa acqua. Il dopachinone è così reattivo che poi continua a trasformarsi, in parte da solo e in parte con l'aiuto di altri enzimi, fino a formare la melanina."
+              },
+              {
+                testo: "Le toglie il gruppo carbossilico, come la AADC",
+                spiegazione: "Questo lo fa la AADC nei neuroni, e il risultato è la dopamina. Nei melanociti la L-DOPA prende un'altra strada: a cambiare sono i gruppi sull'anello."
+              },
+              {
+                testo: "Le aggiunge un gruppo metile, come la ASMT",
+                spiegazione: "Per aggiungere un metile servirebbe la SAM, che qui non c'è. La tirosinasi lavora soltanto con il rame e l'ossigeno."
+              }
+            ],
+            bonus: {
+              titolo: "Due melanine, mille sfumature",
+              testo: [
+                "Dal dopachinone nascono due tipi di melanina. L'eumelanina, bruno-nera, si forma quando il dopachinone si richiude su se stesso. La feomelanina, giallo-rossastra, si forma quando incontra la cisteina, un amminoacido che contiene zolfo. Il colore di pelle e capelli dipende dalla miscela delle due.",
+                "Chi ha i capelli rossi ha spesso un recettore dei melanociti, MC1R, poco attivo: produce poca eumelanina e più feomelanina. Siccome l'eumelanina è quella che assorbe meglio i raggi ultravioletti, la pelle dei rossi è più vulnerabile al sole."
+              ],
+              fonte: [
+                { testo: "Ito e Wakamatsu, Photochemistry and Photobiology, 2008", url: "https://pubmed.ncbi.nlm.nih.gov/18435614/" },
+                { testo: "Nasti e Timares, Photochemistry and Photobiology, 2015", url: "https://pubmed.ncbi.nlm.nih.gov/25155575/" }
+              ]
+            }
+          },
+          {
+            // Domanda di ragionamento: non aggiunge una reazione allo schema
+            nome: "Ora ragiona",
+            descrizione: "Nell'albinismo oculocutaneo di tipo 1 una mutazione rende inattiva la tirosinasi: pelle, capelli e occhi restano quasi senza melanina.",
+            quesito: "Questa persona riesce a produrre dopamina?",
+            opzioni: [
+              {
+                testo: "Sì: nei neuroni la L-DOPA la produce un altro enzima, la TH",
+                corretta: true,
+                spiegazione: "Tirosinasi e tirosina idrossilasi fanno la stessa reazione, ma sono enzimi diversi, codificati da geni diversi e attivi in cellule diverse. Se manca la tirosinasi, i neuroni continuano a produrre L-DOPA con la TH, e quindi dopamina, noradrenalina e adrenalina."
+              },
+              {
+                testo: "No: senza tirosinasi la L-DOPA non si forma in nessuna cellula",
+                spiegazione: "La tirosinasi non è l'unico enzima che sa trasformare la tirosina in L-DOPA. Ripensa a come nasce la dopamina nella quarta tappa."
+              },
+              {
+                testo: "Sì, ma solo se mangia più tirosina",
+                spiegazione: "La tirosina non manca: il corpo la ricava dalla dieta e dalla fenilalanina. Il punto è un altro: quale enzima la trasforma nei neuroni?"
+              }
+            ],
+            riepilogo: "senza tirosinasi manca la melanina, ma la dopamina si forma lo stesso, perché nei neuroni c'è la TH",
+            bonus: {
+              titolo: "La sostanza nera del cervello",
+              testo: "Anche il cervello ha un pigmento scuro: la neuromelanina, che dà il nome alla substantia nigra, la «sostanza nera» dei neuroni che producono dopamina. Non è opera della tirosinasi: si accumula nel corso della vita a partire dalla dopamina rimasta libera nel citoplasma. Nel Parkinson, quando quei neuroni muoiono, la substantia nigra perde il suo colore scuro.",
+              fonte: { testo: "Zucca et al., Neurotoxicity Research, 2014", url: "https://pubmed.ncbi.nlm.nih.gov/24155156/" }
+            }
+          }
+        ],
+
+        recap: {
+          pulsante: "Tirosinasi o tirosina idrossilasi?",
+          titolo: "Stessa tirosina, due destini",
+          intro: "La tirosina può diventare un neurotrasmettitore o un pigmento: tutto dipende dall'enzima che la trasforma e dalla cellula in cui si trova.",
+          sezioni: [
+            {
+              titolo: "Due enzimi a confronto",
+              tabella: {
+                colonne: ["", "Tirosina idrossilasi (TH)", "Tirosinasi"],
+                righe: [
+                  ["Dove lavora", "Neuroni e surrene", "Melanociti di pelle, capelli e occhi"],
+                  ["Metallo", "Ferro", "Due ioni rame"],
+                  ["Altri cofattori", "BH4 e ossigeno", "Solo ossigeno"],
+                  ["Che cosa fa", "Tirosina → L-DOPA", "Tirosina → L-DOPA → dopachinone"],
+                  ["Dove porta", "Dopamina, noradrenalina, adrenalina", "Eumelanina e feomelanina"],
+                  ["Se manca", "Mancano le catecolamine: disturbi del movimento fin dall'infanzia", "Albinismo: poca o nessuna melanina"]
+                ]
+              },
+              paragrafi: [
+                "La TH appartiene alla stessa famiglia di enzimi della TPH della serotonina, che usano tutti ferro e BH4. La tirosinasi invece è parente delle polifenolossidasi delle piante, che usano il rame."
+              ]
+            },
+            {
+              titolo: "A che cosa serve la melanina",
+              paragrafi: [
+                "La melanina si forma in piccoli organelli dei melanociti, i melanosomi, che poi passano alle cellule vicine della pelle. Lì l'eumelanina assorbe gran parte dei raggi ultravioletti e neutralizza i radicali liberi, proteggendo il DNA.",
+                "Non a caso, le persone con la pelle più scura si ammalano meno spesso di tumori della pelle. La melanina però non basta: anche la pelle scura va protetta da un'esposizione al sole intensa e prolungata."
+              ]
+            },
+            {
+              titolo: "Quando manca: l'albinismo",
+              paragrafi: [
+                "L'albinismo oculocutaneo riguarda circa una persona su 17.000 e dipende da mutazioni in diversi geni. Nella forma più grave, dovuta alla tirosinasi, la melanina manca del tutto: capelli bianchi, pelle chiarissima che non si abbronza, iride molto chiara.",
+                "La melanina serve anche allo sviluppo dell'occhio, quindi chi ha l'albinismo vede meno bene, è molto sensibile alla luce e deve proteggersi con cura dal sole."
+              ]
+            }
+          ],
+          nota: "Queste descrizioni sono semplificate. Le informazioni hanno scopo didattico e non sostituiscono il parere del medico.",
+          fonti: [
+            { testo: "Kipouros e Solomon, il sito attivo a due atomi di rame della tirosinasi (2023)", url: "https://pubmed.ncbi.nlm.nih.gov/36178078/" },
+            { testo: "Ito e Wakamatsu, Chemistry of mixed melanogenesis (2008)", url: "https://pubmed.ncbi.nlm.nih.gov/18435614/" },
+            { testo: "Brenner e Hearing, The protective role of melanin against UV damage in human skin (2008)", url: "https://pubmed.ncbi.nlm.nih.gov/18435612/" },
+            { testo: "Grønskov et al., Oculocutaneous albinism (2007)", url: "https://pubmed.ncbi.nlm.nih.gov/17980020/" }
+          ]
+        }
       }
     ];
 
@@ -1238,6 +1391,51 @@
         titolo: "Ipotensione ortostatica", forme: ["ipotensione ortostatica"],
         testo: "È un calo della pressione quando ci si alza in piedi. Di solito, al cambio di posizione, la noradrenalina fa restringere i vasi e la pressione resta stabile; se questo meccanismo non funziona il sangue si accumula nelle gambe e arriva meno al cervello: capogiri, vista annebbiata, a volte svenimento."
       },
+      tirosinasi: {
+        titolo: "Tirosinasi", forme: ["tirosinasi"],
+        testo: "È l'enzima chiave della produzione di melanina. Lavora nei melanosomi dei melanociti e trasforma la tirosina in dopachinone con due reazioni di fila. Non va confusa con la tirosina idrossilasi: il nome è simile, ma enzima, gene e cellule sono diversi."
+      },
+      melanina: {
+        titolo: "Melanina", forme: ["melanina", "melanine"],
+        testo: "È il pigmento che colora pelle, capelli e occhi. Non è una singola molecola, ma un grande insieme di unità legate tra loro, che nasce dal dopachinone. Ne esistono due tipi: l'eumelanina, bruno-nera, e la feomelanina, giallo-rossastra."
+      },
+      eumelanina: {
+        titolo: "Eumelanina", forme: ["eumelanina"],
+        testo: "È la melanina bruno-nera. Si forma quando il dopachinone si richiude in un anello e le unità che ne derivano si uniscono in lunghe catene. È la più efficace nell'assorbire i raggi ultravioletti."
+      },
+      feomelanina: {
+        titolo: "Feomelanina", forme: ["feomelanina"],
+        testo: "È la melanina giallo-rossastra. Si forma quando il dopachinone si lega alla cisteina, quindi contiene zolfo. Prevale nei capelli rossi e protegge dal sole molto meno dell'eumelanina."
+      },
+      dopachinone: {
+        titolo: "Dopachinone", forme: ["dopachinone"], formula: "C₉H₉NO₄",
+        molecola: { nome: "Dopachinone", benzene: true, chinone: true, cooh: true },
+        testo: "È un orto-chinone: al posto dei due –OH vicini della L-DOPA ha due C=O. È molto reattivo, ed è il punto di partenza comune di tutte le melanine."
+      },
+      melanociti: {
+        titolo: "Melanociti", forme: ["melanociti", "melanocita"],
+        testo: "Sono le cellule che producono la melanina. Si trovano nello strato più profondo dell'epidermide, nei follicoli dei capelli e nell'occhio. Con i loro prolungamenti passano la melanina alle cellule vicine della pelle."
+      },
+      melanosomi: {
+        titolo: "Melanosomi", forme: ["melanosomi"],
+        testo: "Sono i piccoli organelli dei melanociti in cui si forma la melanina. Una volta pieni di pigmento, passano alle cellule vicine della pelle."
+      },
+      cisteina: {
+        titolo: "Cisteina", forme: ["cisteina"], formula: "C₃H₇NO₂S",
+        testo: "È un amminoacido che contiene un gruppo tiolico (–SH). Il suo zolfo reagisce facilmente con altre molecole: nelle proteine forma ponti disolfuro, nei melanociti si lega al dopachinone e porta alla feomelanina."
+      },
+      polifenolossidasi: {
+        titolo: "Polifenolossidasi", forme: ["polifenolossidasi"],
+        testo: "Sono enzimi delle piante e dei funghi, parenti della tirosinasi, che contengono rame. Ossidano i fenoli a chinoni: sono loro a far scurire frutta e verdura tagliate."
+      },
+      neuromelanina: {
+        titolo: "Neuromelanina", forme: ["neuromelanina"],
+        testo: "È il pigmento scuro dei neuroni della substantia nigra e del locus coeruleus. Si accumula lentamente nel corso della vita a partire dalle catecolamine rimaste libere nel citoplasma, senza l'intervento della tirosinasi."
+      },
+      albinismo: {
+        titolo: "Albinismo oculocutaneo", forme: ["albinismo oculocutaneo", "albinismo"],
+        testo: "È un gruppo di malattie genetiche in cui la produzione di melanina è ridotta o assente in pelle, capelli e occhi. Si eredita quando entrambi i genitori trasmettono una copia mutata del gene. Oltre alla pelle colpisce la vista."
+      },
       striato: {
         titolo: "Striato", forme: ["striato"],
         testo: "È un insieme di nuclei in profondità nel cervello, che fa parte dei gangli della base. Riceve molta dopamina e partecipa al controllo del movimento e alla ricompensa. Comprende il nucleo caudato, il putamen e, nella parte ventrale, il nucleo accumbens."
@@ -1389,7 +1587,7 @@
     const NUMERI = [[1, 70, 34], [2, 82, 5], [3, 60, -32], [4, 0, -37], [5, -36, -13], [6, -36, 24], [7, 0, 47]];
 
     // Molecole con l'anello benzenico (tirosina, L-DOPA, dopamina), nello stesso stile dell'indolo
-    function disegnaFenile({ nome, oh3, ohBeta, cooh, nMetile }) {
+    function disegnaFenile({ nome, oh3, ohBeta, cooh, nMetile, chinone }) {
       const v = [[30, 0], [15, 26], [-15, 26], [-30, 0], [-15, -26], [15, -26]];
       const interno = (a, b) => {   // doppi legami, disegnati dentro l'anello
         const p = v[a].map(x => x * .78), q = v[b].map(x => x * .78);
@@ -1398,18 +1596,20 @@
       };
       return `
         <svg viewBox="-78 -91 236 152" role="img" aria-label="Formula di struttura: ${nome}">
-          <path d="M${v.map(p => p.join(" ")).join("L")}Z ${interno(0, 1)}${interno(2, 3)}${interno(4, 5)}"/>
-          <path d="M30 0 56-15 82 0 82-24 M-30 0H-49"/>
+          <path d="M${v.map(p => p.join(" ")).join("L")}Z ${chinone ? interno(5, 0) + interno(1, 2) : interno(0, 1) + interno(2, 3) + interno(4, 5)}"/>
+          <path d="M30 0 56-15 82 0 82-24${chinone ? "" : " M-30 0H-49"}"/>
           ${nMetile ? '<text x="76" y="-30">NH–<tspan class="aggiunto">CH₃</tspan></text>' : '<text x="82" y="-30" text-anchor="middle">NH₂</text>'}
-          <text x="-52" y="5" text-anchor="end">HO</text>
+          ${chinone
+            ? '<path class="aggiunto" d="M-30-2.4H-47M-30 2.4H-47M-17.1-27.2-25.6-41.9M-12.9-24.8-21.4-39.5"/><text class="aggiunto" x="-54" y="5" text-anchor="middle">O</text><text class="aggiunto" x="-27" y="-46" text-anchor="middle">O</text>'
+            : '<text x="-52" y="5" text-anchor="end">HO</text>'}
           ${oh3 ? '<line class="aggiunto" x1="-15" y1="-26" x2="-26" y2="-45"/><text class="aggiunto" x="-28" y="-47" text-anchor="end">HO</text>' : ""}
           ${ohBeta ? '<line class="aggiunto" x1="56" y1="-15" x2="56" y2="7"/><text class="aggiunto" x="56" y="23" text-anchor="middle">OH</text>' : ""}
           ${cooh ? '<line class="rimosso" x1="82" y1="0" x2="103" y2="13"/><text class="rimosso" x="105" y="24">COOH</text>' : ""}
         </svg>`;
     }
 
-    function disegnaMolecola({ nome, c5, cooh, acetile, soloAnello, numeri, benzene, oh3, ohBeta, nMetile }) {
-      if (benzene) return disegnaFenile({ nome, oh3, ohBeta, cooh, nMetile });
+    function disegnaMolecola({ nome, c5, cooh, acetile, soloAnello, numeri, benzene, oh3, ohBeta, nMetile, chinone }) {
+      if (benzene) return disegnaFenile({ nome, oh3, ohBeta, cooh, nMetile, chinone });
       const linea = (x1, y1, x2, y2, c = "") =>
         `<line class="${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
       return `
@@ -2017,13 +2217,21 @@
       avviaMetamorfosi();
     }
 
+    // Tabella di confronto: la prima colonna fa da intestazione di riga
+    function disegnaTabella({ colonne, righe }) {
+      return `<div class="tabella" tabindex="0"><table>
+        <thead><tr>${colonne.map(t => `<th scope="col">${t}</th>`).join("")}</tr></thead>
+        <tbody>${righe.map(([titolo, ...celle]) => `<tr><th scope="row">${titolo}</th>${celle.map(t => `<td>${collega(t)}</td>`).join("")}</tr>`).join("")}</tbody>
+      </table></div>`;
+    }
+
     // daEsercizio: la pagina è stata aperta a metà via, quindi si torna all'esercizio
     function mostraRecap(daEsercizio = false) {
       const { sezioni, nota, fonti } = via.recap;
       const prossima = daEsercizio ? null : VIE[numeroVia + 1];
       mostraSchermata("recap");
       el("testo-recap").innerHTML =
-        sezioni.map((s, i) => `<details class="sezione" name="sezione"${i === 0 ? " open" : ""}><summary><h2>${s.titolo}</h2></summary>${s.frammento ? disegnaFrammento(s.frammento) : ""}${s.paragrafi.map(p => `<p>${collega(p)}</p>`).join("")}</details>`).join("") +
+        sezioni.map((s, i) => `<details class="sezione" name="sezione"${i === 0 ? " open" : ""}><summary><h2>${s.titolo}</h2></summary>${s.frammento ? disegnaFrammento(s.frammento) : ""}${s.tabella ? disegnaTabella(s.tabella) : ""}${s.paragrafi.map(p => `<p>${collega(p)}</p>`).join("")}</details>`).join("") +
         `<p class="nota">${nota}</p>
          <details><summary>Per approfondire (in inglese)</summary><ul>${
            fonti.map(f => `<li><a href="${f.url}" target="_blank" rel="noopener">${f.testo}</a></li>`).join("")
