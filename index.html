@@ -1110,6 +1110,18 @@
         titolo: "Dal glutammato al GABA",
         intro: "Il glutammato accende i neuroni, il GABA li calma. Il cervello li produce uno dall'altro, partendo dalla glutammina.",
 
+        // Scheda "Dove succede?": niente ammonio, PLP o spiegazione delle convulsioni (sono le risposte)
+        dove: {
+          disegno: "sinapsi",
+          titolo: "Una sinapsi che usa il GABA",
+          didascalie: [
+            "La glutammina arriva al terminale del neurone dagli astrociti vicini ed entra nei mitocondri: è lì che la glutaminasi la trasforma in glutammato.",
+            "Il glutammato esce nel citoplasma, dove la GAD lo trasforma in GABA. Poi un trasportatore, il VGAT, carica il GABA nelle vescicole.",
+            "Quando il neurone si attiva, le vescicole liberano il GABA nella sinapsi e il GABA si lega ai recettori GABA-A del neurone successivo. Poi gli astrociti lo raccolgono e, attraverso il loro metabolismo, rimandano glutammina al neurone: il ciclo ricomincia."
+          ],
+          nota: "Schema semplificato, non in scala. Nei neuroni che usano il glutammato come neurotrasmettitore la GAD manca, e nelle vescicole finisce il glutammato stesso."
+        },
+
         // catena: disegno senza anelli. sinistra = gruppo in fondo alla catena ("ammide" o "acido")
         molecole: [
           { nome: "Glutammina", sigla: "Gln", catena: true, sinistra: "ammide", cooh: true },
@@ -2034,7 +2046,61 @@
           <text class="piccolo" x="14" y="345">membrana basale (sotto c'è il derma)</text>
         </svg>`;
     }
-    const SCHEMI_LUOGO = { cromaffine: disegnaCromaffine, melanociti: disegnaMelanociti };
+    // Schema "Dove succede?" di una sinapsi GABAergica con l'astrocita vicino
+    function disegnaSinapsi(attivo) {
+      const passo = (...n) => `class="passo${n.includes(attivo) ? " attivo" : ""}"`;
+      return `
+        <svg viewBox="0 0 560 350" role="img" aria-label="Schema di una sinapsi: la glutammina arriva dall'astrocita al terminale del neurone ed entra nel mitocondrio, dove la glutaminasi la trasforma in glutammato; nel citoplasma la GAD forma il GABA, che il trasportatore VGAT carica nelle vescicole; il GABA liberato nella sinapsi si lega ai recettori GABA-A del neurone successivo e viene raccolto dall'astrocita">
+          <defs>
+            <marker id="punta-sinapsi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0L10 5L0 10Z" class="punta"/>
+            </marker>
+          </defs>
+          <rect class="cellula" x="14" y="14" width="338" height="216" rx="56"/>
+          <text class="etichetta" x="40" y="44">Terminale del neurone</text>
+
+          <rect class="astrocita" x="384" y="36" width="162" height="262" rx="54"/>
+          <text class="etichetta" x="465" y="68" text-anchor="middle">Astrocita</text>
+
+          <rect class="neurone" x="30" y="274" width="322" height="64" rx="22"/>
+          <text class="etichetta" x="48" y="312">Neurone successivo</text>
+
+          <ellipse class="mitocondrio" cx="112" cy="116" rx="64" ry="34"/>
+          <path class="creste" d="M66 116c8-18 14 18 22 0s14 18 22 0 14 18 22 0 14 18 22 0"/>
+          <text class="piccolo" x="112" y="72" text-anchor="middle">mitocondrio</text>
+
+          <g ${passo(0)}>
+            <path class="flusso" d="M384 112C320 104 250 92 178 104" marker-end="url(#punta-sinapsi)"/>
+            <text class="piccolo" x="300" y="92" text-anchor="middle">glutammina</text>
+            <rect class="enzima-luogo" x="70" y="104" width="84" height="24" rx="7"/>
+            <text class="nome-enzima" x="112" y="121" text-anchor="middle">glutaminasi</text>
+          </g>
+
+          <g ${passo(1)}>
+            <path class="flusso" d="M160 136C176 146 186 152 198 154" marker-end="url(#punta-sinapsi)"/>
+            <text class="piccolo" x="150" y="174" text-anchor="middle">glutammato</text>
+            <rect class="enzima-luogo" x="200" y="142" width="50" height="24" rx="7"/>
+            <text class="nome-enzima" x="225" y="159" text-anchor="middle">GAD</text>
+            <path class="flusso" d="M252 162C260 170 266 174 272 178" marker-end="url(#punta-sinapsi)"/>
+            <text class="piccolo" x="326" y="174">VGAT</text>
+          </g>
+          <circle class="vescicola-piccola" cx="288" cy="186" r="13"/>
+          <circle class="vescicola-piccola" cx="314" cy="200" r="13"/>
+          <circle class="vescicola-piccola" cx="282" cy="212" r="13"/>
+
+          <g ${passo(2)}>
+            <path class="flusso" d="M300 232V262" marker-end="url(#punta-sinapsi)"/>
+            <circle class="gaba" cx="284" cy="248" r="4"/><circle class="gaba" cx="316" cy="244" r="4"/><circle class="gaba" cx="322" cy="258" r="4"/>
+            <rect class="recettore" x="262" y="266" width="10" height="14" rx="3"/>
+            <rect class="recettore" x="295" y="266" width="10" height="14" rx="3"/>
+            <rect class="recettore" x="328" y="266" width="10" height="14" rx="3"/>
+            <text class="piccolo" x="300" y="312" text-anchor="middle">recettori GABA-A</text>
+            <path class="flusso" d="M336 250C352 250 366 248 382 244" marker-end="url(#punta-sinapsi)"/>
+            <text class="piccolo" x="465" y="250" text-anchor="middle">raccoglie il GABA</text>
+          </g>
+        </svg>`;
+    }
+    const SCHEMI_LUOGO = { cromaffine: disegnaCromaffine, melanociti: disegnaMelanociti, sinapsi: disegnaSinapsi };
 
     // Frammento di DNA, mRNA e peptide durante la traduzione, a partire dal filamento
     // codificante (12 basi). Nel ribosoma ci sono il secondo e il terzo codone.
