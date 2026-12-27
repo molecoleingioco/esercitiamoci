@@ -21,9 +21,11 @@
   <header class="testata scena" id="testata" hidden>
     <div class="contenuto">
       <button class="logo" id="vai-inizio" type="button" title="Torna alla schermata iniziale">Esercitiamoci con la biochimica</button>
-      <!-- Tappe, riempite dallo script -->
-      <nav class="menu" id="menu" aria-label="Tappe del gioco"></nav>
-      <p class="punteggio">Al primo tentativo: <strong id="punti">0</strong> su <span id="totale">0</span></p>
+      <!-- Percorsi e tappe, riempiti dallo script -->
+      <nav class="navigazione" aria-label="Percorsi e tappe del gioco">
+        <div class="percorsi" id="scelta-percorso" role="group" aria-label="Percorso"></div>
+        <div class="menu" id="menu"></div>
+      </nav>
     </div>
   </header>
 
@@ -64,7 +66,7 @@
 
       <div class="contenuto tappe">
         <h2>Scegli una tappa</h2>
-        <ol class="mappa" id="mappa"></ol>
+        <div id="mappa"></div>
         <p class="azzera"><button type="button" id="azzera">Usi un dispositivo condiviso? Ricomincia da zero</button></p>
       </div>
       <noscript><p class="contenuto">Per giocare devi attivare JavaScript nel browser.</p></noscript>
@@ -73,6 +75,10 @@
     <!-- Scena: titolo e schema della via -->
     <div class="scena" id="scena" hidden>
       <div class="contenuto">
+        <p class="occhiello">
+          <span id="occhiello"></span>
+          <span class="punteggio">Al primo tentativo: <strong id="punti">0</strong> su <span id="totale">0</span></span>
+        </p>
         <h1 id="titolo-via" tabindex="-1"></h1>
         <p class="intro" id="intro-via"></p>
         <!-- Molecole e reazioni, riempito dallo script -->
@@ -151,9 +157,17 @@
        "recap" è facoltativo: è la pagina di approfondimento che
        si apre alla fine della via.
        ===================================================== */
+    // Le tappe sono divise in due percorsi. L'ordine di VIE non va cambiato:
+    // i progressi salvati usano la posizione delle tappe.
+    const PERCORSI = [
+      { chiave: "triptofano", nome: "Percorso del triptofano", breve: "Dal codice genetico alla serotonina e alla melatonina." },
+      { chiave: "tirosina", nome: "Percorso della tirosina", breve: "Dalla tirosina a dopamina, adrenalina e melanina." }
+    ];
+
     const VIE = [
       {
         menu: "Serotonina",
+        percorso: "triptofano",
         breve: "Scegli i cofattori giusti e trasforma il triptofano in un neurotrasmettitore.",
         titolo: "Sintesi della serotonina",
         intro: "Dal triptofano alla serotonina: a ogni reazione scegli i cofattori di cui l'enzima ha bisogno.",
@@ -308,6 +322,7 @@
       {
         // Attività sul codice genetico: "codone" cambia lo schema in alto
         menu: "Codone del Trp",
+        percorso: "triptofano",
         breve: "Componi la tripletta con le quattro basi e scopri come la cellula la legge.",
         invito: "Un passo indietro: il codone del triptofano",
         titolo: "Dal codice genetico al triptofano",
@@ -434,6 +449,7 @@
       },
       {
         menu: "Melatonina",
+        percorso: "triptofano",
         breve: "Due reazioni e la serotonina diventa l'ormone della notte.",
         titolo: "Sintesi della melatonina",
         intro: "Nella ghiandola pineale la serotonina diventa melatonina in due reazioni.",
@@ -581,6 +597,8 @@
       },
       {
         menu: "Dopamina",
+        invito: "Inizia il percorso della tirosina",
+        percorso: "tirosina",
         breve: "Dalla tirosina alla molecola della motivazione, con un enzima che conosci già.",
         titolo: "Sintesi della dopamina",
         intro: "Nei neuroni dopaminergici la tirosina diventa dopamina in due reazioni. Una delle due ti sembrerà familiare.",
@@ -740,6 +758,7 @@
       },
       {
         menu: "Noradrenalina",
+        percorso: "tirosina",
         breve: "Vitamina C, rame e SAM: dalla dopamina agli ormoni dell'allarme.",
         titolo: "Dalla dopamina all'adrenalina",
         intro: "Nei neuroni del sistema nervoso simpatico e nel surrene la dopamina non è il punto d'arrivo: diventa noradrenalina e, nel surrene, adrenalina.",
@@ -897,6 +916,7 @@
       },
       {
         menu: "Melanina",
+        percorso: "tirosina",
         breve: "La stessa tirosina, un altro enzima: così nasce il colore di pelle, capelli e occhi.",
         titolo: "Dalla tirosina alla melanina",
         intro: "Nei melanociti di pelle, capelli e occhi la tirosina prende un'altra strada e diventa melanina, il pigmento che ci dà colore. Il primo passaggio lo conosci già… o quasi.",
@@ -2073,6 +2093,8 @@
       el("scena").classList.toggle("senza-schema", nome === "recap");
       el("titolo-via").textContent = testi.titolo;
       el("intro-via").textContent = testi.intro;
+      const { percorso, numero, totale } = posizione(numeroVia);
+      el("occhiello").textContent = `${percorso.nome} · tappa ${numero} di ${totale}`;
       el("intro-via").hidden = nome === "finale" || (nome === "domanda" && passaggio > 0);
     }
 
@@ -2202,17 +2224,31 @@
       el("gioca").textContent = !iniziato ? "Inizia a giocare" : !u && prossima < 0 ? "Rigioca dall'inizio" : "Continua a giocare";
       el("gioca").onclick = () => u ? riprendi(u) : scegliVia(Math.max(prossima, 0));
       el("dove").hidden = !u || !iniziato;
-      if (u) el("dove").textContent = `Tappa ${u.via + 1} · ${VIE[u.via].menu} · domanda ${u.passaggio + 1} di ${VIE[u.via].passaggi.length}`;
+      if (u) {
+        const { percorso, numero } = posizione(u.via);
+        el("dove").textContent = `${percorso.nome} · tappa ${numero} · ${VIE[u.via].menu} · domanda ${u.passaggio + 1} di ${VIE[u.via].passaggi.length}`;
+      }
       disegnaOggi();
-      el("mappa").replaceChildren(...VIE.map((v, i) => {
-        const fatta = completate.has(v.menu);
-        const voce = document.createElement("li");
-        voce.append(creaBottone(`tappa${fatta ? " fatta" : ""}`, `
-          <span class="numero-tappa">${fatta ? "✓" : i + 1}</span>
-          <strong>${v.titolo}</strong>
-          <span class="breve">${v.breve}</span>
-          <span class="stato">${fatta ? "Completata" : `${v.passaggi.length} domande`}</span>`, () => scegliVia(i)));
-        return voce;
+      // Un blocco per percorso, con le sue tappe numerate da 1
+      el("mappa").replaceChildren(...PERCORSI.map(p => {
+        const blocco = document.createElement("section");
+        blocco.className = "percorso";
+        const fatte = tappeDi(p.chiave).filter(i => completate.has(VIE[i].menu)).length;
+        blocco.innerHTML = `<div class="intestazione-percorso"><h3>${p.nome}</h3><p>${p.breve} <span class="conta">${fatte} di ${tappeDi(p.chiave).length} tappe completate</span></p></div>`;
+        const elenco = document.createElement("ol");
+        elenco.className = "mappa";
+        elenco.append(...tappeDi(p.chiave).map(i => {
+          const v = VIE[i], fatta = completate.has(v.menu);
+          const voce = document.createElement("li");
+          voce.append(creaBottone(`tappa${fatta ? " fatta" : ""}`, `
+            <span class="numero-tappa">${fatta ? "✓" : posizione(i).numero}</span>
+            <strong>${v.titolo}</strong>
+            <span class="breve">${v.breve}</span>
+            <span class="stato">${fatta ? "Completata" : `${v.passaggi.length} domande`}</span>`, () => scegliVia(i)));
+          return voce;
+        }));
+        blocco.append(elenco);
+        return blocco;
       }));
       avviaMetamorfosi();
     }
@@ -2254,25 +2290,42 @@
       el("avanti").focus();
     }
 
+    /* ----- Percorsi ----- */
+    // Le tappe di un percorso, come posizioni in VIE
+    const tappeDi = chiave => VIE.flatMap((v, i) => v.percorso === chiave ? [i] : []);
+    // Dove si trova una tappa: percorso, numero dentro il percorso e totale
+    function posizione(i) {
+      const percorso = PERCORSI.find(p => p.chiave === VIE[i].percorso);
+      const tappe = tappeDi(percorso.chiave);
+      return { percorso, numero: tappe.indexOf(i) + 1, totale: tappe.length };
+    }
+
+    let percorsoMenu = null;   // percorso mostrato nel menu (si può guardare l'altro senza cambiare tappa)
+
     function disegnaMenu() {
-      el("menu").replaceChildren(...VIE.map((v, i) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        const fatta = completate.has(v.menu);
-        b.textContent = `${i + 1}. ${v.menu}${fatta ? " ✓" : ""}`;
-        if (fatta) b.setAttribute("aria-label", `${i + 1}. ${v.menu}, completata`);
+      if (!percorsoMenu) percorsoMenu = via.percorso;
+      el("scelta-percorso").replaceChildren(...PERCORSI.map(p => {
+        const b = creaBottone("", p.chiave === "triptofano" ? "Triptofano" : "Tirosina", () => { percorsoMenu = p.chiave; disegnaMenu(); });
+        b.setAttribute("aria-pressed", String(p.chiave === percorsoMenu));
+        b.setAttribute("aria-label", p.nome);
+        return b;
+      }));
+      el("menu").replaceChildren(...tappeDi(percorsoMenu).map(i => {
+        const v = VIE[i], { numero } = posizione(i), fatta = completate.has(v.menu);
+        const b = creaBottone("", `${numero}. ${v.menu}${fatta ? " ✓" : ""}`, () => scegliVia(i));
+        if (fatta) b.setAttribute("aria-label", `${numero}. ${v.menu}, completata`);
         if (i === numeroVia) b.setAttribute("aria-current", "true");
-        b.addEventListener("click", () => scegliVia(i));
         return b;
       }));
       // Sui telefoni il menu scorre di lato: la tappa in corso deve vedersi
-      const attuale = el("menu").children[numeroVia];
-      el("menu").scrollLeft = attuale.offsetLeft - el("menu").offsetLeft;
+      const attuale = el("menu").querySelector("[aria-current]");
+      if (attuale) el("menu").scrollLeft = attuale.offsetLeft - el("menu").offsetLeft;
     }
 
     function scegliVia(i) {
       numeroVia = i;
       via = VIE[i];
+      percorsoMenu = via.percorso;
       nuovaPartita();
       window.scrollTo(0, 0);
       el("titolo-via").focus({ preventScroll: true });

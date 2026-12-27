@@ -121,10 +121,23 @@ button:focus-visible { outline: 3px solid var(--accento); outline-offset: 3px; }
   border: 0;
 }
 .logo:hover { color: var(--accento); }
-.punteggio { margin: 0; color: var(--testo-tenue); font-variant-numeric: tabular-nums; }
+.occhiello { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; max-width: none; margin: 0 0 .375rem; font-size: .9375rem; font-weight: 700; color: var(--accento); }
+.punteggio { margin: 0; font-weight: 400; color: var(--testo-tenue); font-variant-numeric: tabular-nums; }
 .punteggio strong { font-size: 1.25rem; color: var(--accento); }
 
-.menu { display: flex; gap: .375rem; }
+.navigazione { display: flex; align-items: center; gap: .625rem 1rem; min-width: 0; }
+.percorsi { display: flex; flex: none; padding: 3px; background: var(--sfondo); border-radius: 999px; }
+.percorsi button {
+  padding: .25rem .75rem;
+  font-size: .9375rem;
+  color: var(--testo-tenue);
+  background: none;
+  border: 0;
+  border-radius: 999px;
+}
+.percorsi button:hover { color: var(--testo); }
+.percorsi button[aria-pressed="true"] { font-weight: 700; color: var(--su-accento); background: var(--accento); }
+.menu { display: flex; gap: .375rem; min-width: 0; }
 .menu button {
   padding: .3125rem .875rem;
   white-space: nowrap;
@@ -155,6 +168,11 @@ button:focus-visible { outline: 3px solid var(--accento); outline-offset: 3px; }
 .metamorfosi .cambia { animation: compari .5s ease-out; }
 
 .tappe { padding-block: 2.5rem 1rem; }
+.percorso + .percorso { margin-top: 2rem; }
+.intestazione-percorso { margin-bottom: .875rem; }
+.intestazione-percorso h3 { margin: 0 0 .125rem; font-size: 1.25rem; font-weight: 800; }
+.intestazione-percorso p { margin: 0; max-width: none; color: var(--testo-tenue); }
+.intestazione-percorso .conta { margin-left: .5rem; font-weight: 700; color: var(--accento); white-space: nowrap; }
 .mappa {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
@@ -503,7 +521,9 @@ button.sbagliata { animation: scuoti .35s ease-out; }
 /* ---------- Schermi piccoli ---------- */
 @media (max-width: 48rem) {
   .testata .contenuto { gap: .375rem 1rem; padding-block: .75rem .5rem; }
-  .menu { order: 1; width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .navigazione { order: 1; width: 100%; }
+  .menu { overflow-x: auto; scrollbar-width: none; }
+  .intestazione-percorso .conta { display: block; margin: .25rem 0 0; }
   .menu button { padding-inline: .75rem; font-size: .9375rem; }
 
   .apertura { grid-template-columns: 1fr; gap: 1rem; padding-block: 2rem; }
