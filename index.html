@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Esercitiamoci con la biochimica</title>
-  <meta name="description" content="Gioco gratuito per studenti di biochimica: ricostruisci le vie di sintesi scegliendo i cofattori giusti. Dal triptofano alla serotonina e alla melatonina, fino a dopamina, noradrenalina, adrenalina e melanina, dal glutammato al GABA, dall'istidina all'istamina e dall'arginina all'ossido nitrico.">
+  <meta name="description" content="Gioco gratuito per studenti di biochimica: ricostruisci le vie di sintesi scegliendo i cofattori giusti. Dal triptofano alla serotonina e alla melatonina, fino a dopamina, noradrenalina, adrenalina e melanina, dal glutammato al GABA, dall'istidina all'istamina, dall'arginina all'ossido nitrico e dalla glicina all'eme.">
   <!-- Il gioco è condiviso solo con una community: chiede ai motori di ricerca di non mostrarlo -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="file.css">
@@ -36,7 +36,7 @@
         <div class="contenuto apertura">
           <div>
             <h1 id="titolo-inizio" tabindex="-1">Esercitiamoci con la biochimica</h1>
-            <p>Segui le molecole mentre si trasformano: dal triptofano a serotonina e melatonina, dalla tirosina a dopamina, adrenalina e melanina, dal glutammato al GABA, dall'istidina all'istamina, dall'arginina all'ossido nitrico.</p>
+            <p>Parti dagli amminoacidi e segui la nascita delle molecole della vita: neurotrasmettitori, ormoni, pigmenti, vitamine e l'eme del sangue.</p>
             <button class="avanti" id="gioca" type="button">Inizia a giocare</button>
             <p class="dove" id="dove" hidden></p>
             <p class="regole">Dopo ogni risposta esatta scopri una curiosità. Il punto va a chi indovina al primo tentativo.</p>
@@ -172,7 +172,8 @@
       { chiave: "tirosina", etichetta: "Tirosina", nome: "Percorso della tirosina", breve: "Dalla tirosina a dopamina, adrenalina e melanina." },
       { chiave: "glutammato", etichetta: "Glutammato", nome: "Percorso del glutammato", breve: "L'acceleratore e il freno del cervello: dal glutammato al GABA." },
       { chiave: "istidina", etichetta: "Istidina", nome: "Percorso dell'istidina", breve: "Dall'istidina all'istamina, la molecola delle allergie." },
-      { chiave: "arginina", etichetta: "Arginina", nome: "Percorso dell'arginina", breve: "Dall'arginina all'ossido nitrico, un gas che fa da messaggero." }
+      { chiave: "arginina", etichetta: "Arginina", nome: "Percorso dell'arginina", breve: "Dall'arginina all'ossido nitrico, un gas che fa da messaggero." },
+      { chiave: "glicina", etichetta: "Glicina", nome: "Percorso della glicina", breve: "Dalla glicina all'eme, il cuore rosso dell'emoglobina." }
     ];
 
     const VIE = [
@@ -1575,6 +1576,281 @@
             { testo: "Ghofrani et al., Sildenafil: from angina to erectile dysfunction to pulmonary hypertension (2006)", url: "https://pubmed.ncbi.nlm.nih.gov/16883306/" }
           ]
         }
+      },
+      {
+        menu: "Niacina",
+        percorso: "triptofano",
+        breve: "Il triptofano diventa anche una vitamina: la niacina, da cui nasce il NAD⁺.",
+        titolo: "Dal triptofano alla niacina",
+        intro: "Solo una piccola parte del triptofano diventa serotonina: la maggior parte, soprattutto nel fegato, segue la via della chinurenina, che arriva fino al NAD⁺. Così il corpo ricava anche una parte della vitamina B3, la niacina.",
+
+        // sagoma: disegni fatti apposta per molecole che non rientrano negli altri schemi
+        molecole: [
+          { nome: "Triptofano", sigla: "Trp", c5: "", cooh: true },
+          { nome: "Chinurenina", sigla: "Kyn", sagoma: "chinurenina" },
+          { nome: "Acido 3-idrossiantranilico", sigla: "verso il NAD⁺", sagoma: "idrossiantranilico" }
+        ],
+
+        passaggi: [
+          {
+            nome: "Apertura dell'anello",
+            nota: "fase limitante",
+            enzima: "Triptofano 2,3-diossigenasi",
+            siglaEnzima: "TDO",
+            descrizione: "Nel fegato la triptofano 2,3-diossigenasi (TDO) lega l'ossigeno con il suo gruppo eme e lo usa per attaccare l'anello indolico del triptofano; in altri tessuti fa lo stesso un enzima simile, la IDO. Un secondo enzima completa il lavoro e si ottiene la chinurenina.",
+            quesito: "Che cosa succede all'anello indolico?",
+            cofattore: "eme + O₂",
+            opzioni: [
+              {
+                testo: "L'anello a cinque atomi si apre: entrano due atomi di ossigeno",
+                corretta: true,
+                spiegazione: "La TDO è una diossigenasi: inserisce entrambi gli atomi di una molecola di O₂ e spezza l'anello pirrolico tra i carboni 2 e 3. Nella chinurenina restano l'anello benzenico, un gruppo amminico che prima era l'azoto dell'anello, e un C=O nella catena laterale."
+              },
+              {
+                testo: "Si aggiunge un –OH al carbonio 5, come fa la TPH",
+                spiegazione: "Quella è la via della serotonina, e l'anello resta intero. Qui invece la TDO lo attacca in un altro modo: guarda la molecola che si forma."
+              },
+              {
+                testo: "Si stacca il gruppo carbossilico, come fa la AADC",
+                spiegazione: "La catena laterale con il gruppo amminico e il carbossilico resta intera. A cambiare è l'anello."
+              }
+            ],
+            bonus: {
+              titolo: "Dove va il triptofano",
+              testo: "Circa il 95% del triptofano della dieta che non serve a costruire proteine finisce nella via della chinurenina, quasi tutto nel fegato: alla serotonina ne resta pochissimo. Durante un'infezione o un'infiammazione, inoltre, molte cellule accendono la IDO, che consuma ancora più triptofano. È uno dei motivi per cui i ricercatori studiano il legame tra infiammazione, triptofano e umore.",
+              fonte: { testo: "Badawy, International Journal of Tryptophan Research, 2017", url: "https://pubmed.ncbi.nlm.nih.gov/28469468/" }
+            }
+          },
+          {
+            nome: "Due enzimi in fila",
+            nota: "",
+            enzima: "Chinureninasi",
+            siglaEnzima: "Chinureninasi",
+            descrizione: "Prima la chinurenina 3-monoossigenasi (KMO) aggiunge un –OH all'anello; poi la chinureninasi spezza la catena laterale e libera una molecola di alanina. Resta l'acido 3-idrossiantranilico, che con pochi altri passaggi diventa acido chinolinico e infine NAD⁺.",
+            quesito: "La chinureninasi usa un cofattore che conosci bene. Quale?",
+            cofattore: "PLP (vit. B6)",
+            opzioni: [
+              {
+                testo: "Piridossalfosfato (PLP), dalla vitamina B6",
+                corretta: true,
+                spiegazione: "Il PLP non serve solo alle decarbossilasi: qui aiuta a spezzare un legame tra due carboni della catena laterale. Anche questa volta il PLP si lega al gruppo amminico: è il cofattore tuttofare delle reazioni degli amminoacidi."
+              },
+              {
+                testo: "Tetraidrobiopterina (BH4)",
+                spiegazione: "La BH4 aiuta le idrossilasi come la TPH e la TH. Anche la KMO aggiunge un –OH, ma usa il FAD; la chinureninasi, invece, non aggiunge nulla: spezza la catena."
+              },
+              {
+                testo: "S-adenosilmetionina (SAM)",
+                spiegazione: "La SAM dona metili, e qui non si aggiunge nessun metile. Si stacca un pezzo della catena laterale."
+              }
+            ],
+            bonus: {
+              titolo: "Una vitamina che sappiamo costruire",
+              testo: "La niacina è considerata una vitamina, ma in parte la produciamo da soli. Servono circa 60 mg di triptofano per ottenere 1 mg di niacina: per questo nelle tabelle nutrizionali si parla di «equivalenti di niacina», che contano anche il triptofano. Ecco perché le proteine della dieta aiutano a non restare senza niacina.",
+              fonte: { testo: "MedlinePlus, L-Tryptophan", url: "https://medlineplus.gov/druginfo/natural/326.html" }
+            }
+          },
+          {
+            // Domanda di ragionamento: non aggiunge una reazione allo schema
+            nome: "Ora ragiona",
+            descrizione: "Tra Settecento e Novecento, nelle campagne dell'Italia settentrionale, molti contadini mangiavano quasi solo polenta. Si ammalavano di pellagra: la pelle si arrossava e si squamava al sole, comparivano diarrea e, nei casi gravi, disturbi mentali. Il mais contiene poca niacina utilizzabile e anche poco triptofano.",
+            quesito: "Perché anche la carenza di triptofano peggiorava la pellagra?",
+            opzioni: [
+              {
+                testo: "Perché il corpo ricava una parte della niacina proprio dal triptofano",
+                corretta: true,
+                spiegazione: "La pellagra è una carenza di niacina. Chi mangia poca niacina può compensare in parte con il triptofano, attraverso la via della chinurenina. Con una dieta quasi solo di mais, poveri entrambi, nessuna delle due strade bastava."
+              },
+              {
+                testo: "Perché senza triptofano manca la serotonina, che protegge la pelle",
+                spiegazione: "La serotonina non protegge la pelle dal sole, e i sintomi della pellagra sono quelli di una carenza di niacina. Ripensa a dove porta la via della chinurenina."
+              },
+              {
+                testo: "Perché il triptofano e la niacina sono la stessa molecola",
+                spiegazione: "Sono molecole diverse: il triptofano è un amminoacido, la niacina una vitamina. Ma una può diventare l'altra: come?"
+              }
+            ],
+            riepilogo: "il corpo ricava parte della niacina dal triptofano: con una dieta povera di entrambi compare la pellagra",
+            bonus: {
+              titolo: "Le quattro D della pellagra",
+              testo: "I medici la ricordano con quattro D: dermatite, diarrea, demenza e, se non curata, decesso. La pelle somiglia a una scottatura solare e peggiora a ogni esposizione al sole. In America centrale, dove il mais si mangiava da millenni, la pellagra era rara: lì il mais veniva cotto con la calce, un procedimento che rende la niacina disponibile. In Europa il mais arrivò senza questa tecnica.",
+              fonte: { testo: "Hegyi, Schwartz e Hegyi, International Journal of Dermatology, 2004", url: "https://pubmed.ncbi.nlm.nih.gov/14693013/" }
+            }
+          }
+        ],
+
+        recap: {
+          pulsante: "A cosa serve il NAD⁺?",
+          titolo: "Il NAD⁺: il coenzima che trasporta elettroni",
+          intro: "Dalla niacina nasce uno dei coenzimi più importanti della cellula. Lo incontrerai in quasi ogni capitolo del metabolismo.",
+          sezioni: [
+            {
+              titolo: "Il trasportatore di elettroni",
+              paragrafi: [
+                "Il NAD⁺ accetta due elettroni e un protone e diventa NADH; poi li cede altrove e torna NAD⁺. Così porta elettroni dalla glicolisi e dal ciclo di Krebs fino alla catena respiratoria, dove la loro energia serve a produrre ATP.",
+                "Una sua versione con un fosfato in più, il NADP⁺, lavora soprattutto nelle reazioni di sintesi, per esempio degli acidi grassi, e nelle difese contro i radicali liberi."
+              ]
+            },
+            {
+              titolo: "Non solo energia",
+              paragrafi: [
+                "Alcuni enzimi non si limitano a usare il NAD⁺: lo consumano. Le sirtuine lo usano per regolare l'attività dei geni, le PARP per riparare il DNA danneggiato.",
+                "Con l'età la quantità di NAD⁺ nei tessuti diminuisce lentamente, e i ricercatori studiano se questo calo contribuisca all'invecchiamento. Gli integratori che promettono di aumentarlo, però, non hanno ancora dimostrato benefici chiari nelle persone."
+              ]
+            }
+          ],
+          nota: "Queste descrizioni sono semplificate. Le informazioni hanno scopo didattico e non sostituiscono il parere del medico.",
+          fonti: [
+            { testo: "Covarrubias et al., NAD⁺ metabolism and its roles in cellular processes during ageing (2021)", url: "https://pubmed.ncbi.nlm.nih.gov/33353981/" },
+            { testo: "Badawy, Kynurenine pathway of tryptophan metabolism (2017)", url: "https://pubmed.ncbi.nlm.nih.gov/28469468/" }
+          ]
+        }
+      },
+      {
+        menu: "Eme",
+        percorso: "glicina",
+        invito: "Inizia il percorso della glicina",
+        breve: "Dalla glicina all'anello che lega il ferro: i primi passi dell'eme.",
+        titolo: "Dalla glicina all'eme",
+        intro: "Ogni giorno il corpo produce eme per l'emoglobina dei globuli rossi, la mioglobina dei muscoli e molti enzimi. La via parte dall'amminoacido più semplice, la glicina, e ha otto passaggi: qui vediamo i primi due, quelli in cui si decide tutto.",
+
+        molecole: [
+          { nome: "Glicina", sigla: "Gly + succinil-CoA", sagoma: "glicina" },
+          { nome: "Acido δ-amminolevulinico", sigla: "ALA", sagoma: "ala" },
+          { nome: "Porfobilinogeno", sigla: "PBG · verso l'eme", sagoma: "pbg" }
+        ],
+
+        passaggi: [
+          {
+            nome: "Condensazione",
+            nota: "fase limitante",
+            enzima: "ALA sintasi",
+            siglaEnzima: "ALAS",
+            descrizione: "Nei mitocondri l'ALA sintasi (ALAS) unisce la glicina a una molecola che arriva dal ciclo di Krebs; nella reazione si liberano CO₂ e coenzima A. Si forma l'acido δ-amminolevulinico (ALA). È il passaggio che regola tutta la via: quando c'è abbastanza eme, l'enzima rallenta.",
+            quesito: "Con quale molecola si unisce la glicina?",
+            cofattore: "PLP (vit. B6)",
+            opzioni: [
+              {
+                testo: "Succinil-CoA, dal ciclo di Krebs",
+                corretta: true,
+                spiegazione: "Conta i carboni: la glicina ne porta due e ne perde uno come CO₂, il succinile ne porta quattro. In tutto cinque, proprio quelli dell'ALA. E indovina chi aiuta l'enzima a legare la glicina e a staccarne la CO₂? Ancora una volta il PLP."
+              },
+              {
+                testo: "Acetil-CoA, dal ciclo di Krebs",
+                spiegazione: "Conta i carboni: l'ALA ne ha cinque. La glicina ne porta due e uno si perde come CO₂: ne servono altri quattro, e l'acetile ne ha solo due."
+              },
+              {
+                testo: "Glutammato",
+                spiegazione: "È la strada delle piante e di molti batteri, che costruiscono l'ALA dal glutammato. Noi animali usiamo un'altra molecola, presa dal ciclo di Krebs."
+              }
+            ],
+            bonus: {
+              titolo: "Rosso sangue, verde foglia",
+              testo: "L'eme dell'emoglobina e la clorofilla delle foglie sono cugini: hanno lo stesso anello di base, una porfirina, che al centro tiene un metallo. Nell'eme c'è il ferro, nella clorofilla il magnesio. Le piante però costruiscono l'ALA in un altro modo, partendo dal glutammato legato al suo tRNA: lo stesso tRNA che serve a costruire le proteine.",
+              fonte: { testo: "Jahn, Verkamp e Söll, Trends in Biochemical Sciences, 1992", url: "https://pubmed.ncbi.nlm.nih.gov/1502723/" }
+            }
+          },
+          {
+            nome: "Due ALA, un anello",
+            nota: "",
+            enzima: "ALA deidratasi",
+            siglaEnzima: "ALAD",
+            descrizione: "Nel citoplasma l'ALA deidratasi (ALAD) unisce due molecole di ALA e chiude un anello, perdendo due molecole d'acqua: si forma il porfobilinogeno (PBG), il primo anello pirrolico della via. Quattro PBG, legati insieme e poi modificati, daranno l'anello di porfirina dell'eme.",
+            quesito: "Quale metallo serve nel sito attivo dell'ALAD?",
+            cofattore: "Zn²⁺",
+            opzioni: [
+              {
+                testo: "Lo zinco",
+                corretta: true,
+                spiegazione: "L'ALAD contiene zinco: gli ioni aiutano a tenere le due molecole di ALA nella posizione giusta perché reagiscano. Tieni a mente questo zinco: servirà nella prossima domanda."
+              },
+              {
+                testo: "Il ferro",
+                spiegazione: "Il ferro entrerà solo alla fine della via, nell'ottavo passaggio, quando un enzima, la ferrochelatasi, lo inserisce al centro della porfirina. Qui serve un altro metallo."
+              },
+              {
+                testo: "Il rame",
+                spiegazione: "Il rame lo hai incontrato nella DBH e nella tirosinasi, enzimi che lavorano con l'ossigeno. Qui non serve l'ossigeno: si uniscono due molecole perdendo acqua."
+              }
+            ],
+            bonus: {
+              titolo: "Le porfirie",
+              testo: "Se uno degli otto enzimi della via funziona male, si accumulano le molecole che lo precedono: sono le porfirie, un gruppo di malattie rare. In alcune le porfirine accumulate nella pelle assorbono la luce e la rendono sensibilissima al sole; in altre, i precursori accumulati nel fegato causano crisi di forte dolore addominale e disturbi neurologici.",
+              fonte: [
+                { testo: "Bissell, Anderson e Bonkovsky, New England Journal of Medicine, 2017", url: "https://pubmed.ncbi.nlm.nih.gov/28854095/" },
+                { testo: "Ajioka, Phillips e Kushner, Biochimica et Biophysica Acta, 2006", url: "https://pubmed.ncbi.nlm.nih.gov/16839620/" }
+              ]
+            }
+          },
+          {
+            // Domanda di ragionamento: non aggiunge una reazione allo schema
+            nome: "Ora ragiona",
+            descrizione: "Il piombo, che in passato si trovava nelle vernici, nella benzina e nelle vecchie tubature, entra nel sito attivo dell'ALAD al posto dello zinco e la blocca.",
+            quesito: "Che cosa si accumula nel sangue e nelle urine di chi è intossicato?",
+            opzioni: [
+              {
+                testo: "L'ALA, che l'ALAD non riesce più a trasformare",
+                corretta: true,
+                spiegazione: "Quando un enzima si blocca, si accumula il suo substrato: qui l'ALA, che si ritrova nel sangue e nelle urine. Più avanti nella via si forma meno eme, e compare l'anemia. Il piombo blocca anche l'ultimo enzima, la ferrochelatasi: è uno dei motivi per cui è così tossico."
+              },
+              {
+                testo: "Il porfobilinogeno, che non viene più usato",
+                spiegazione: "Il porfobilinogeno è proprio il prodotto dell'ALAD: se l'enzima è bloccato, se ne forma di meno, non di più. Che cosa c'è prima del blocco?"
+              },
+              {
+                testo: "L'eme, che si forma in eccesso",
+                spiegazione: "È il contrario: se un passaggio si blocca, alla fine della via arriva meno materiale, e l'eme diminuisce. Cerca la molecola che si ferma prima del blocco."
+              }
+            ],
+            riepilogo: "il piombo blocca l'ALAD: si accumula l'ALA, si forma meno eme e compare l'anemia",
+            bonus: {
+              titolo: "Nessuna dose è sicura",
+              testo: "Secondo l'Organizzazione mondiale della sanità, non esiste un livello di esposizione al piombo senza effetti dannosi. Nei bambini anche quantità piccole nel sangue possono ridurre l'intelligenza e la capacità di imparare; negli adulti il piombo danneggia cuore, vasi e reni. Per misurare l'esposizione si usano anche gli effetti sulla via dell'eme, come l'attività dell'ALAD nei globuli rossi.",
+              fonte: [
+                { testo: "Organizzazione mondiale della sanità, Lead poisoning (scheda informativa)", url: "https://www.who.int/news-room/fact-sheets/detail/lead-poisoning-and-health" },
+                { testo: "Scinicariello et al., Environmental Health Perspectives, 2007", url: "https://pubmed.ncbi.nlm.nih.gov/17366816/" }
+              ]
+            }
+          }
+        ],
+
+        recap: {
+          pulsante: "A cosa serve l'eme?",
+          titolo: "L'eme: un anello con il ferro al centro",
+          intro: "L'eme è una porfirina con uno ione ferro al centro. Questo stesso piccolo gruppo lavora in proteine diversissime: molte le hai già incontrate nel gioco.",
+          sezioni: [
+            {
+              titolo: "Un gruppo, molti lavori",
+              tabella: {
+                colonne: ["", "Che cosa fa l'eme"],
+                righe: [
+                  ["Emoglobina", "Lega l'ossigeno nei globuli rossi e lo trasporta dai polmoni ai tessuti"],
+                  ["Mioglobina", "Tiene una riserva di ossigeno nei muscoli"],
+                  ["Citocromi della catena respiratoria", "Trasportano elettroni nei mitocondri, per produrre ATP"],
+                  ["Citocromi P450", "Smaltiscono molti farmaci nel fegato: sono quelli che la cimetidina blocca"],
+                  ["NOS", "Attiva l'ossigeno per produrre l'ossido nitrico"],
+                  ["TDO", "Lega l'ossigeno per aprire l'anello del triptofano"],
+                  ["Citocromo b561", "Porta elettroni attraverso la membrana delle vescicole"]
+                ]
+              },
+              paragrafi: [
+                "Il ferro dell'eme può legare l'ossigeno o passare da Fe²⁺ a Fe³⁺: per questo lo stesso gruppo serve sia a trasportare l'ossigeno sia a trasportare elettroni."
+              ]
+            },
+            {
+              titolo: "Dal rosso al giallo",
+              paragrafi: [
+                "I globuli rossi vecchi vengono smontati soprattutto nella milza. L'anello dell'eme viene aperto e diventa biliverdina, verde, e poi bilirubina, gialla. È la stessa sequenza di colori di un livido che guarisce: dal blu-violaceo al verde, poi al giallo.",
+                "Il fegato elimina la bilirubina con la bile. Se si accumula nel sangue, la pelle e il bianco degli occhi diventano gialli: è l'ittero, frequente per esempio nei neonati nei primi giorni di vita."
+              ]
+            }
+          ],
+          nota: "Queste descrizioni sono semplificate. Le informazioni hanno scopo didattico e non sostituiscono il parere del medico.",
+          fonti: [
+            { testo: "Ajioka, Phillips e Kushner, Biosynthesis of heme in mammals (2006)", url: "https://pubmed.ncbi.nlm.nih.gov/16839620/" },
+            { testo: "Bissell, Anderson e Bonkovsky, Porphyria (2017)", url: "https://pubmed.ncbi.nlm.nih.gov/28854095/" }
+          ]
+        }
       }
     ];
 
@@ -2060,6 +2336,87 @@
         titolo: "Sildenafil", forme: ["sildenafil"],
         testo: "È il primo farmaco che blocca in modo selettivo la fosfodiesterasi 5. Si usa per la disfunzione erettile e per l'ipertensione polmonare, sempre su prescrizione medica."
       },
+      chinurenina: {
+        titolo: "Chinurenina (Kyn)", forme: ["chinurenina", "Kyn"], formula: "C₁₀H₁₂N₂O₃",
+        molecola: { nome: "Chinurenina", sagoma: "chinurenina" },
+        testo: "È il primo prodotto stabile della via che degrada la maggior parte del triptofano. Da lei nascono molte molecole diverse: alcune agiscono sul sistema nervoso e sul sistema immunitario, altre portano fino al NAD⁺."
+      },
+      tdo: {
+        titolo: "Triptofano 2,3-diossigenasi (TDO) e IDO", forme: ["triptofano 2,3-diossigenasi", "TDO", "IDO"],
+        testo: "Sono gli enzimi che avviano la via della chinurenina e ne regolano la velocità. La TDO lavora nel fegato; la IDO in molti altri tessuti, soprattutto durante l'infiammazione. Entrambe contengono un gruppo eme."
+      },
+      kmo: {
+        titolo: "Chinurenina 3-monoossigenasi (KMO)", forme: ["chinurenina 3-monoossigenasi", "KMO"],
+        testo: "È l'enzima che aggiunge un –OH all'anello della chinurenina, usando l'ossigeno, il NADPH e il FAD. Si trova sulla membrana esterna dei mitocondri."
+      },
+      chinureninasi: {
+        titolo: "Chinureninasi", forme: ["chinureninasi"],
+        testo: "È l'enzima della via della chinurenina che spezza la catena laterale e libera una molecola di alanina."
+      },
+      idrossiantranilico: {
+        titolo: "Acido 3-idrossiantranilico", forme: ["acido 3-idrossiantranilico"], formula: "C₇H₇NO₃",
+        molecola: { nome: "Acido 3-idrossiantranilico", sagoma: "idrossiantranilico" },
+        testo: "È un anello benzenico con tre gruppi vicini: un carbossile, un gruppo amminico e un –OH. Un enzima apre il suo anello e la molecola si richiude in un anello con l'azoto, l'acido chinolinico, da cui nasce il NAD⁺."
+      },
+      nad: {
+        titolo: "NAD⁺ (nicotinammide adenina dinucleotide)", forme: ["NAD⁺", "NADH", "NADP⁺", "nicotinammide adenina dinucleotide"],
+        testo: "È il coenzima che trasporta elettroni nelle ossidoriduzioni: nella forma NAD⁺ li accetta, nella forma NADH li cede. La sua parte reattiva viene dalla niacina."
+      },
+      niacina: {
+        titolo: "Niacina (vitamina B3)", forme: ["niacina", "vitamina B3", "acido nicotinico"], formula: "C₆H₅NO₂",
+        testo: "È la vitamina B3: un anello piridinico, cioè a sei atomi con un azoto, con un gruppo carbossilico. Si trova in carne, pesce, legumi e cereali integrali. Serve a costruire il NAD⁺ e il NADP⁺."
+      },
+      pellagra: {
+        titolo: "Pellagra", forme: ["pellagra"],
+        testo: "È la malattia dovuta a una grave carenza di niacina. Colpisce pelle, intestino e sistema nervoso. Nell'Ottocento era molto diffusa nelle campagne dell'Italia settentrionale."
+      },
+      glicina: {
+        titolo: "Glicina (Gly)", forme: ["glicina", "Gly"], formula: "C₂H₅NO₂",
+        molecola: { nome: "Glicina", sagoma: "glicina" },
+        testo: "È l'amminoacido più semplice: la sua catena laterale è un solo atomo di idrogeno, quindi non ha un carbonio chirale. È molto abbondante nel collagene. Fa anche da neurotrasmettitore inibitorio nel midollo spinale."
+      },
+      succinilcoa: {
+        titolo: "Succinil-CoA", forme: ["succinil-CoA"],
+        testo: "È un intermedio del ciclo di Krebs: un gruppo a quattro carboni, il succinile, legato al coenzima A. Il suo legame tioestere è ricco di energia."
+      },
+      ala: {
+        titolo: "Acido δ-amminolevulinico (ALA)", forme: ["acido δ-amminolevulinico", "ALA"], formula: "C₅H₉NO₃",
+        molecola: { nome: "Acido δ-amminolevulinico", sagoma: "ala" },
+        testo: "È il primo precursore specifico dell'eme: una catena di cinque carboni con un gruppo amminico, un C=O e un gruppo carbossilico. La lettera δ indica la posizione del gruppo amminico, contando dal carbossile."
+      },
+      alas: {
+        titolo: "ALA sintasi (ALAS)", forme: ["ALA sintasi", "ALAS"],
+        testo: "È il primo enzima della via dell'eme e quello che ne regola la velocità. Lavora nei mitocondri. Ne esistono due forme: una in quasi tutte le cellule e una, più abbondante, nei precursori dei globuli rossi."
+      },
+      alad: {
+        titolo: "ALA deidratasi (ALAD)", forme: ["ALA deidratasi", "ALAD"],
+        testo: "È il secondo enzima della via dell'eme, nel citoplasma. È chiamata anche porfobilinogeno sintasi. È molto sensibile al piombo."
+      },
+      pbg: {
+        titolo: "Porfobilinogeno (PBG)", forme: ["porfobilinogeno", "PBG"], formula: "C₁₀H₁₄N₂O₄",
+        molecola: { nome: "Porfobilinogeno", sagoma: "pbg" },
+        testo: "È un anello pirrolico, a cinque atomi con un azoto, che porta tre catene laterali. Quattro porfobilinogeni si legano in fila e si chiudono in un grande anello: è l'inizio della porfirina."
+      },
+      eme: {
+        titolo: "Eme", forme: ["eme", "gruppo eme"], formula: "C₃₄H₃₂FeN₄O₄",
+        testo: "È una porfirina con uno ione ferro al centro. Si lega a molte proteine diverse e permette loro di legare l'ossigeno o di trasportare elettroni."
+      },
+      porfirina: {
+        titolo: "Porfirina", forme: ["porfirina", "porfirine"],
+        testo: "È un grande anello piatto formato da quattro anelli pirrolici uniti da ponti di carbonio. Al centro può legare un metallo: ferro nell'eme, magnesio nella clorofilla. Assorbe molto la luce, ed è per questo che eme e clorofilla sono così colorati."
+      },
+      porfirie: {
+        titolo: "Porfirie", forme: ["porfirie", "porfiria"],
+        testo: "Sono malattie rare, quasi sempre ereditarie, dovute al cattivo funzionamento di uno degli enzimi della via dell'eme. Si accumulano le molecole che precedono il blocco."
+      },
+      ferrochelatasi: {
+        titolo: "Ferrochelatasi", forme: ["ferrochelatasi"],
+        testo: "È l'ultimo enzima della via dell'eme: nei mitocondri inserisce uno ione ferro al centro della protoporfirina."
+      },
+      piombo: {
+        titolo: "Piombo", forme: ["piombo"],
+        testo: "È un metallo pesante tossico. In passato era usato nelle vernici, nella benzina e nelle tubature; oggi molte di queste fonti sono vietate. Si accumula nelle ossa e danneggia soprattutto il sistema nervoso, il sangue e i reni."
+      },
       tirosinasi: {
         titolo: "Tirosinasi", forme: ["tirosinasi"],
         testo: "È l'enzima chiave della produzione di melanina. Lavora nei melanosomi dei melanociti e trasforma la tirosina in dopachinone con due reazioni di fila. Non va confusa con la tirosina idrossilasi: il nome è simile, ma enzima, gene e cellule sono diversi."
@@ -2233,8 +2590,9 @@
     function segnaRisposta() {
       memoria.risposte[`${numeroVia}-${passaggio}`] = oggi();
       const fine = passaggio + 1 >= via.passaggi.length;
+      const dopo = prossimaDi(numeroVia);
       memoria.ultimo = !fine ? { via: numeroVia, passaggio: passaggio + 1, punti }
-        : numeroVia + 1 < VIE.length ? { via: numeroVia + 1, passaggio: 0, punti: 0 } : null;
+        : dopo !== undefined ? { via: dopo, passaggio: 0, punti: 0 } : null;
       segnaGiorno();
     }
 
@@ -2340,7 +2698,43 @@
         </svg>`;
     }
 
-    function disegnaMolecola({ nome, c5, cooh, acetile, soloAnello, numeri, benzene, oh3, ohBeta, nMetile, chinone, catena, sinistra, sinistraVerde, imidazolo, metileAnello, guanidina, ossidoNitrico }) {
+    // Molecole con un disegno proprio: chinurenina, acido 3-idrossiantranilico, glicina, ALA, porfobilinogeno
+    function disegnaSagoma({ nome, sagoma }) {
+      const v = [[30, 0], [15, 26], [-15, 26], [-30, 0], [-15, -26], [15, -26]];
+      const interno = (p, q) => {
+        const a = p.map(x => x * .78), b = q.map(x => x * .78), d = [b[0] - a[0], b[1] - a[1]];
+        return `M${a[0] + d[0] * .16} ${a[1] + d[1] * .16}L${b[0] - d[0] * .16} ${b[1] - d[1] * .16}`;
+      };
+      const benzene = `<path d="M${v.map(p => p.join(" ")).join("L")}Z ${interno(v[0], v[1])}${interno(v[2], v[3])}${interno(v[4], v[5])}"/>`;
+      const doppio = (x1, y1, x2, y2, classe = "") => `<path${classe} d="M${x1 - 2.4} ${y1}V${y2} M${x1 + 2.4} ${y1}V${y2}"/>`;   // C=O verticale
+      const verde = ' class="aggiunto"';
+      const corpi = {
+        chinurenina: `<g transform="translate(-22 8)">${benzene}
+          <path${verde} d="M15-26 26-45"/><text${verde} x="31" y="-49" text-anchor="end">H₂N</text>
+          <path d="M30 0 56-15 82 0 108-15 108-37 M108-15 130-2"/>
+          ${doppio(56, -15, 56, -38, verde)}<text${verde} x="56" y="-44" text-anchor="middle">O</text>
+          <text x="108" y="-43" text-anchor="middle">NH₂</text><text x="132" y="9">COOH</text></g>`,
+        idrossiantranilico: `${benzene}
+          <path d="M30 0H50 M15-26 26-45"/><text x="53" y="5">COOH</text><text x="30" y="-51" text-anchor="middle">NH₂</text>
+          <path${verde} d="M-15-26-26-45"/><text${verde} x="-28" y="-47" text-anchor="end">HO</text>`,
+        glicina: `<g transform="translate(10 0)">
+          <path d="M-4-9 16-21 42-6 64 7"/>${doppio(42, -6, 42, -30)}
+          <text x="-6" y="-1" text-anchor="end">H₂N</text><text x="42" y="-36" text-anchor="middle">O</text><text x="66" y="12">OH</text>
+          <text class="piccolo" x="20" y="44" text-anchor="middle">+ succinil-CoA</text></g>`,
+        ala: `<g transform="translate(14 0)">
+          <path d="M-58-13-40-23-14-8 12-23 38-8 58-20"/>${doppio(-14, -8, -14, 14, verde)}
+          <text x="-60" y="-3" text-anchor="end">H₂N</text><text${verde} x="-14" y="27" text-anchor="middle">O</text><text x="60" y="-15">COOH</text></g>`,
+        pbg: `<g transform="translate(28 6)">
+          <path d="M-5.5 21.9-23 7-14-20 14-20 23 7 5.5 21.9 M-16.6 5.9-10.3-14.8 M10.3-14.8 16.6 5.9"/>
+          <path d="M-23 7-44 15 M-14-20-24-40 M14-20 24-40"/>
+          <text x="0" y="29" text-anchor="middle">N</text><text x="0" y="43" text-anchor="middle">H</text>
+          <text x="-46" y="21" text-anchor="end">CH₂NH₂</text><text x="-24" y="-45" text-anchor="end">CH₂COOH</text><text x="22" y="-45">CH₂CH₂COOH</text></g>`
+      };
+      return `<svg viewBox="-78 -91 236 152" role="img" aria-label="Formula di struttura: ${nome}">${corpi[sagoma]}</svg>`;
+    }
+
+    function disegnaMolecola({ nome, c5, cooh, acetile, soloAnello, numeri, benzene, oh3, ohBeta, nMetile, chinone, catena, sinistra, sinistraVerde, imidazolo, metileAnello, guanidina, ossidoNitrico, sagoma }) {
+      if (sagoma) return disegnaSagoma({ nome, sagoma });
       if (guanidina) return disegnaGuanidina({ nome, guanidina, ossidoNitrico });
       if (imidazolo) return disegnaImidazolo({ nome, cooh, metileAnello });
       if (catena) return disegnaCatena({ nome, sinistra, sinistraVerde, cooh });
@@ -2957,7 +3351,7 @@
         `<li><strong>${p.nome}</strong>: ${collega(p.riepilogo || `${via.molecole[i].sigla} → ${via.molecole[i + 1].sigla}, enzima ${p.siglaEnzima}, cofattori: ${p.cofattore}`)}</li>`
       ).join("");
 
-      const prossima = VIE[numeroVia + 1];
+      const prossima = VIE[prossimaDi(numeroVia)];
       el("apri-recap").hidden = !via.recap;
       if (via.recap) el("apri-recap").textContent = via.recap.pulsante;
       el("prossima-via").hidden = !prossima;
@@ -2967,7 +3361,8 @@
       el("titolo-finale").focus();
     }
 
-    const invitoA = prossima => prossima.invito || `Continua con la ${prossima.menu.toLowerCase()}`;
+    // Cambiando percorso si usa l'invito della tappa ("Inizia il percorso…")
+    const invitoA = prossima => (prossima.percorso !== via.percorso && prossima.invito) || `Continua con la ${prossima.menu.toLowerCase()}`;
 
     // Mostra una sola schermata: "inizio", "domanda", "finale" o "recap"
     function mostraSchermata(nome) {
@@ -2998,7 +3393,7 @@
       if (completate.size === VIE.length || (!u && completate.size)) return 4;
       if (!u) return 4;                                   // primo accesso: mostra tutta la trasformazione
       const p = Math.min(u.passaggio, 2);
-      return VIE[u.via].codone ? 0 : u.via === 0 ? p : VIE[u.via].menu === "Melatonina" ? 2 + p : 4;
+      return VIE[u.via].codone || VIE[u.via].menu === "Niacina" ? 0 : u.via === 0 ? p : VIE[u.via].menu === "Melatonina" ? 2 + p : 4;
     }
 
     function avviaMetamorfosi() {
@@ -3107,7 +3502,7 @@
     function mostraInizio() {
       mostraSchermata("inizio");
       segnaGiorno();
-      const prossima = VIE.findIndex(v => !completate.has(v.menu));
+      const prossima = ORDINE().find(i => !completate.has(VIE[i].menu)) ?? -1;
       const u = memoria.ultimo;
       const iniziato = completate.size > 0 || Object.keys(memoria.risposte).length > 0;
       el("gioca").textContent = !iniziato ? "Inizia a giocare" : !u && prossima < 0 ? "Rigioca dall'inizio" : "Continua a giocare";
@@ -3153,7 +3548,7 @@
     // daEsercizio: la pagina è stata aperta a metà via, quindi si torna all'esercizio
     function mostraRecap(daEsercizio = false) {
       const { sezioni, nota, fonti } = via.recap;
-      const prossima = daEsercizio ? null : VIE[numeroVia + 1];
+      const prossima = daEsercizio ? null : VIE[prossimaDi(numeroVia)];
       mostraSchermata("recap");
       el("testo-recap").innerHTML =
         sezioni.map((s, i) => `<details class="sezione" name="sezione"${i === 0 ? " open" : ""}><summary><h2>${s.titolo}</h2></summary>${s.frammento ? disegnaFrammento(s.frammento) : ""}${s.tabella ? disegnaTabella(s.tabella) : ""}${s.paragrafi.map(p => `<p>${collega(p)}</p>`).join("")}</details>`).join("") +
@@ -3188,6 +3583,10 @@
       const tappe = tappeDi(percorso.chiave);
       return { percorso, numero: tappe.indexOf(i) + 1, totale: tappe.length };
     }
+
+    // Ordine di gioco: tutte le tappe di un percorso, poi il percorso successivo
+    const ORDINE = () => PERCORSI.flatMap(p => tappeDi(p.chiave));
+    const prossimaDi = i => ORDINE()[ORDINE().indexOf(i) + 1];
 
     let percorsoMenu = null;   // percorso mostrato nel menu (si può guardare l'altro senza cambiare tappa)
 
@@ -3242,8 +3641,8 @@
 
     el("avanti").addEventListener("click", avanza);
     el("apri-recap").addEventListener("click", () => mostraRecap());
-    el("recap-prossima").addEventListener("click", () => scegliVia(numeroVia + 1));
-    el("prossima-via").addEventListener("click", () => scegliVia(numeroVia + 1));
+    el("recap-prossima").addEventListener("click", () => scegliVia(prossimaDi(numeroVia)));
+    el("prossima-via").addEventListener("click", () => scegliVia(prossimaDi(numeroVia)));
     el("rigioca").addEventListener("click", () => {
       nuovaPartita();
       el("titolo-passaggio").focus();

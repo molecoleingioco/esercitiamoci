@@ -563,7 +563,8 @@ button.sbagliata { animation: scuoti .35s ease-out; }
 /* ---------- Schermi piccoli ---------- */
 @media (max-width: 48rem) {
   .testata .contenuto { gap: .375rem 1rem; padding-block: .75rem .5rem; }
-  .navigazione { order: 1; width: 100%; }
+  .navigazione { order: 1; width: 100%; flex-wrap: wrap; gap: .5rem; }
+  .percorsi { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
   .menu { overflow-x: auto; scrollbar-width: none; }
   .intestazione-percorso .conta { display: block; margin: .25rem 0 0; }
   .menu button { padding-inline: .75rem; font-size: .9375rem; }
