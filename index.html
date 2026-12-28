@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Esercitiamoci con la biochimica</title>
-  <meta name="description" content="Gioco gratuito per studenti di biochimica: ricostruisci le vie di sintesi scegliendo i cofattori giusti. Dal triptofano alla serotonina e alla melatonina, fino a dopamina, noradrenalina, adrenalina e melanina, dal glutammato al GABA e dall'istidina all'istamina.">
+  <meta name="description" content="Gioco gratuito per studenti di biochimica: ricostruisci le vie di sintesi scegliendo i cofattori giusti. Dal triptofano alla serotonina e alla melatonina, fino a dopamina, noradrenalina, adrenalina e melanina, dal glutammato al GABA, dall'istidina all'istamina e dall'arginina all'ossido nitrico.">
   <!-- Il gioco è condiviso solo con una community: chiede ai motori di ricerca di non mostrarlo -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="file.css">
@@ -36,7 +36,7 @@
         <div class="contenuto apertura">
           <div>
             <h1 id="titolo-inizio" tabindex="-1">Esercitiamoci con la biochimica</h1>
-            <p>Segui le molecole mentre si trasformano: dal triptofano a serotonina e melatonina, dalla tirosina a dopamina, adrenalina e melanina, dal glutammato al GABA, dall'istidina all'istamina.</p>
+            <p>Segui le molecole mentre si trasformano: dal triptofano a serotonina e melatonina, dalla tirosina a dopamina, adrenalina e melanina, dal glutammato al GABA, dall'istidina all'istamina, dall'arginina all'ossido nitrico.</p>
             <button class="avanti" id="gioca" type="button">Inizia a giocare</button>
             <p class="dove" id="dove" hidden></p>
             <p class="regole">Dopo ogni risposta esatta scopri una curiosità. Il punto va a chi indovina al primo tentativo.</p>
@@ -171,7 +171,8 @@
       { chiave: "triptofano", etichetta: "Triptofano", nome: "Percorso del triptofano", breve: "Dal codice genetico alla serotonina e alla melatonina." },
       { chiave: "tirosina", etichetta: "Tirosina", nome: "Percorso della tirosina", breve: "Dalla tirosina a dopamina, adrenalina e melanina." },
       { chiave: "glutammato", etichetta: "Glutammato", nome: "Percorso del glutammato", breve: "L'acceleratore e il freno del cervello: dal glutammato al GABA." },
-      { chiave: "istidina", etichetta: "Istidina", nome: "Percorso dell'istidina", breve: "Dall'istidina all'istamina, la molecola delle allergie." }
+      { chiave: "istidina", etichetta: "Istidina", nome: "Percorso dell'istidina", breve: "Dall'istidina all'istamina, la molecola delle allergie." },
+      { chiave: "arginina", etichetta: "Arginina", nome: "Percorso dell'arginina", breve: "Dall'arginina all'ossido nitrico, un gas che fa da messaggero." }
     ];
 
     const VIE = [
@@ -1311,8 +1312,15 @@
             ],
             bonus: {
               titolo: "Un Nobel, due farmaci",
-              testo: "Nel 1972 il farmacologo scozzese James Black dimostrò che nello stomaco l'istamina agisce su un recettore diverso da quello delle allergie, il recettore H2, e sviluppò il primo farmaco che lo blocca: la cimetidina, che riduce l'acidità e cambiò la cura dell'ulcera. Qualche anno prima aveva creato il propranololo, il primo beta-bloccante usato in clinica, quello che hai incontrato nella tappa dell'adrenalina. Nel 1988 ricevette il premio Nobel per la medicina.",
-              fonte: { testo: "The Nobel Prize in Physiology or Medicine 1988", url: "https://www.nobelprize.org/prizes/medicine/1988/press-release/" }
+              testo: [
+                "Nel 1972 il farmacologo scozzese James Black dimostrò che nello stomaco l'istamina agisce su un recettore diverso da quello delle allergie, il recettore H2, e sviluppò il primo farmaco che lo blocca: la cimetidina, che riduce l'acidità e cambiò la cura dell'ulcera. Qualche anno prima aveva creato il propranololo, il primo beta-bloccante usato in clinica, quello che hai incontrato nella tappa dell'adrenalina. Nel 1988 ricevette il premio Nobel per la medicina.",
+                "Una nota sui farmaci di oggi: la cimetidina è ancora in commercio in diversi paesi, ma si usa poco, perché blocca alcuni enzimi del fegato che smaltiscono altri farmaci e può quindi interferire con molte terapie. Le si preferiscono altri antagonisti H2 con lo stesso meccanismo d'azione, come la famotidina, oppure farmaci di un'altra classe, gli inibitori della pompa protonica."
+              ],
+              fonte: [
+                { testo: "The Nobel Prize in Physiology or Medicine 1988", url: "https://www.nobelprize.org/prizes/medicine/1988/press-release/" },
+                { testo: "Pino e Patel, Cimetidine, StatPearls (2026)", url: "https://pubmed.ncbi.nlm.nih.gov/31334975/" },
+                { testo: "Patel e Ahlawat, Famotidine, StatPearls (2025)", url: "https://pubmed.ncbi.nlm.nih.gov/30521199/" }
+              ]
             }
           },
           {
@@ -1417,6 +1425,154 @@
             { testo: "Thangam et al., The role of histamine and histamine receptors in mast cell-mediated allergy and inflammation (2018)", url: "https://pubmed.ncbi.nlm.nih.gov/30150993/" },
             { testo: "Haas, Sergeeva e Selbach, Histamine in the nervous system (2008)", url: "https://pubmed.ncbi.nlm.nih.gov/18626069/" },
             { testo: "The Nobel Prize in Physiology or Medicine 1988", url: "https://www.nobelprize.org/prizes/medicine/1988/press-release/" }
+          ]
+        }
+      },
+      {
+        menu: "Ossido nitrico",
+        percorso: "arginina",
+        invito: "Inizia il percorso dell'arginina",
+        breve: "Dall'arginina a un gas che dilata i vasi: l'ossido nitrico.",
+        titolo: "Dall'arginina all'ossido nitrico",
+        intro: "L'ossido nitrico è un gas, ed è anche un messaggero: dilata i vasi, aiuta i neuroni a comunicare e difende dai microbi. Nasce dall'arginina in due passaggi, fatti dallo stesso enzima.",
+
+        // guanidina: disegno della catena dell'arginina; variante = "arginina", "idrossi" o "citrullina"
+        molecole: [
+          { nome: "Arginina", sigla: "Arg", guanidina: "arginina" },
+          { nome: "N-idrossiarginina", sigla: "intermedio", guanidina: "idrossi" },
+          { nome: "Citrullina", sigla: "+ ossido nitrico (NO)", guanidina: "citrullina", ossidoNitrico: true }
+        ],
+
+        passaggi: [
+          {
+            nome: "Prima ossidazione",
+            nota: "",
+            enzima: "Ossido nitrico sintasi",
+            siglaEnzima: "NOS",
+            descrizione: "L'ossido nitrico sintasi (NOS) aggiunge un –OH a uno degli azoti della catena laterale dell'arginina, usando l'ossigeno molecolare. Per farlo ha bisogno di diversi cofattori: è uno degli enzimi più ricchi di cofattori che si conoscano.",
+            quesito: "Quale di questi è un cofattore della NOS?",
+            cofattore: "BH4 + eme",
+            opzioni: [
+              {
+                testo: "Tetraidrobiopterina (BH4)",
+                corretta: true,
+                spiegazione: "La riconosci: è la stessa BH4 della TPH e della TH. Nella NOS lavora insieme a un gruppo eme, che contiene ferro, e a tre trasportatori di elettroni: NADPH, FAD e FMN. Ancora una volta, ferro e BH4 servono ad attivare l'ossigeno."
+              },
+              {
+                testo: "Piridossalfosfato (PLP)",
+                spiegazione: "Il PLP serve alle decarbossilasi degli amminoacidi, come la AADC e la GAD. Qui l'arginina non perde la CO₂: guadagna un ossigeno."
+              },
+              {
+                testo: "S-adenosilmetionina (SAM)",
+                spiegazione: "La SAM dona gruppi metile. Qui invece si aggiunge un –OH, usando l'ossigeno: pensa alle idrossilasi che hai già incontrato."
+              }
+            ],
+            bonus: {
+              titolo: "Un Nobel per un gas",
+              testo: "Nel 1980 Robert Furchgott scoprì che i vasi sanguigni si dilatano solo se il loro rivestimento interno, l'endotelio, è intatto: le cellule dell'endotelio dovevano liberare un messaggero sconosciuto. Nel 1986 lui e Louis Ignarro dimostrarono che quel messaggero era l'ossido nitrico, un gas. Ferid Murad aveva già scoperto che la nitroglicerina agisce liberando proprio ossido nitrico. Nel 1998 i tre ricevettero il premio Nobel per la medicina.",
+              fonte: { testo: "The Nobel Prize in Physiology or Medicine 1998", url: "https://www.nobelprize.org/prizes/medicine/1998/press-release/" }
+            }
+          },
+          {
+            nome: "Seconda ossidazione",
+            nota: "",
+            enzima: "Ossido nitrico sintasi",
+            siglaEnzima: "NOS",
+            descrizione: "Con un secondo giro di reazione, la stessa NOS spezza la N-idrossiarginina in due: da una parte la citrullina, un amminoacido che non fa parte delle proteine, dall'altra l'ossido nitrico (NO), una piccola molecola fatta di un azoto e un ossigeno.",
+            quesito: "Da dove viene l'azoto dell'ossido nitrico?",
+            cofattore: "BH4 + eme",
+            opzioni: [
+              {
+                testo: "Da un azoto del gruppo guanidinico della catena laterale",
+                corretta: true,
+                spiegazione: "È lo stesso azoto che nel primo passaggio aveva ricevuto l'–OH. L'ossigeno dell'NO, invece, viene dall'ossigeno molecolare. Al posto di quel gruppo, sulla citrullina resta un C=O: è diventata un'urea."
+              },
+              {
+                testo: "Dal gruppo amminico legato al carbonio α",
+                spiegazione: "Quell'azoto resta al suo posto: la citrullina è ancora un amminoacido, con il suo gruppo amminico e il suo gruppo carbossilico. Guarda che cosa cambia in fondo alla catena laterale."
+              },
+              {
+                testo: "Dall'aria che respiriamo, insieme all'ossigeno",
+                spiegazione: "Dall'aria arriva l'ossigeno dell'NO, non l'azoto. L'azoto dell'aria (N₂) è così stabile che il nostro corpo non riesce a usarlo: l'azoto ci arriva solo dal cibo, soprattutto dagli amminoacidi."
+              }
+            ],
+            bonus: {
+              titolo: "La dinamite che cura",
+              testo: "Alfred Nobel aveva inventato la dinamite, in cui la nitroglicerina, un esplosivo instabile, è trattenuta da una terra porosa. Quando si ammalò di cuore, il medico gli prescrisse proprio la nitroglicerina. Nobel rifiutò di prenderla e scrisse in una lettera: «È ironico che il mio medico mi ordini di mangiare nitroglicerina». Che calmasse il dolore al petto si sapeva da decenni, ma per scoprire che lo faceva liberando ossido nitrico ci volle quasi un secolo.",
+              fonte: { testo: "The Nobel Prize in Physiology or Medicine 1998", url: "https://www.nobelprize.org/prizes/medicine/1998/press-release/" }
+            }
+          },
+          {
+            // Domanda di ragionamento: non aggiunge una reazione allo schema
+            nome: "Ora ragiona",
+            descrizione: "L'ossido nitrico entra nelle cellule muscolari dei vasi e attiva un enzima, la guanilato ciclasi, che produce GMP ciclico (cGMP): il cGMP fa rilassare il muscolo e il vaso si dilata. Un altro enzima, la fosfodiesterasi 5 (PDE5), demolisce il cGMP e spegne il segnale. La nitroglicerina, usata per l'angina, libera ossido nitrico; il sildenafil blocca la PDE5.",
+            quesito: "Perché questi due farmaci non vanno presi insieme?",
+            opzioni: [
+              {
+                testo: "Si sommano: troppo cGMP, i vasi si dilatano e la pressione crolla",
+                corretta: true,
+                spiegazione: "La nitroglicerina fa produrre più cGMP, il sildenafil impedisce che venga demolito: insieme ne fanno accumulare moltissimo. I vasi si dilatano troppo e la pressione può scendere in modo pericoloso. Per questo l'associazione è controindicata."
+              },
+              {
+                testo: "Si annullano: il sildenafil blocca l'ossido nitrico",
+                spiegazione: "Il sildenafil non blocca l'ossido nitrico né la sua produzione: blocca l'enzima che demolisce il cGMP. Prova a seguire che cosa succede al cGMP con entrambi i farmaci."
+              },
+              {
+                testo: "Nessun problema: agiscono su enzimi diversi",
+                spiegazione: "È vero che agiscono su enzimi diversi, ma lungo la stessa via. Quando due farmaci spingono la stessa via nella stessa direzione, i loro effetti si sommano."
+              }
+            ],
+            riepilogo: "nitroglicerina e sildenafil aumentano entrambi il cGMP: insieme i vasi si dilatano troppo e la pressione crolla",
+            bonus: {
+              titolo: "Un farmaco nato per un'altra cosa",
+              testo: "Il sildenafil fu sviluppato negli anni Novanta come possibile farmaco contro l'angina. Durante gli studi si scoprì un effetto inatteso, e in meno di vent'anni è diventato una cura per la disfunzione erettile e poi, con un altro nome commerciale, per l'ipertensione polmonare. Funziona però solo se c'è un po' di ossido nitrico prodotto dall'organismo: senza NO non c'è cGMP da proteggere.",
+              fonte: [
+                { testo: "Ghofrani et al., Nature Reviews Drug Discovery, 2006", url: "https://pubmed.ncbi.nlm.nih.gov/16883306/" },
+                { testo: "Morrisette e Dunn, Current Cardiology Reports, 2023", url: "https://pubmed.ncbi.nlm.nih.gov/37074567/" }
+              ]
+            }
+          }
+        ],
+
+        recap: {
+          pulsante: "A cosa serve l'ossido nitrico?",
+          titolo: "L'ossido nitrico: un gas che fa da messaggero",
+          intro: "È il messaggero più piccolo che si conosca: non ha bisogno di vescicole né di recettori sulla membrana. Vediamo come fa a regolare la pressione, a comunicare tra neuroni e a difenderci.",
+          sezioni: [
+            {
+              titolo: "Un messaggero diverso dagli altri",
+              paragrafi: [
+                "Gli altri neurotrasmettitori che hai incontrato vengono conservati in vescicole e si legano a recettori sulla superficie delle cellule. L'ossido nitrico no: è un gas piccolissimo, si forma solo quando serve e attraversa le membrane in ogni direzione.",
+                "Dura pochi secondi, perché reagisce in fretta con l'ossigeno e con altre molecole: agisce quindi solo vicino al punto in cui nasce. Dentro la cellula bersaglio attiva la guanilato ciclasi, e il cGMP prodotto porta il messaggio."
+              ]
+            },
+            {
+              titolo: "Tre NOS, tre lavori",
+              tabella: {
+                colonne: ["", "Dove si trova", "Che cosa fa"],
+                righe: [
+                  ["nNOS (neuronale)", "Neuroni del cervello e dei nervi periferici", "Segnale tra neuroni, plasticità delle sinapsi, rilassamento di alcuni muscoli lisci"],
+                  ["eNOS (endoteliale)", "Cellule che rivestono i vasi", "Mantiene i vasi dilatati, aiuta a regolare la pressione e ostacola la formazione di trombi"],
+                  ["iNOS (inducibile)", "Molte cellule, quando un'infezione o un'infiammazione la attivano", "Produce grandi quantità di NO contro microbi e parassiti; in eccesso contribuisce allo shock settico"]
+                ]
+              },
+              paragrafi: [
+                "Le tre forme usano gli stessi substrati e gli stessi cofattori, ma sono attive in cellule diverse e in quantità molto diverse."
+              ]
+            },
+            {
+              titolo: "Dai vasi al respiro",
+              paragrafi: [
+                "Quando l'endotelio lavora male, per esempio con il fumo, il diabete o il colesterolo alto, produce meno ossido nitrico: i vasi si dilatano meno e diventano più vulnerabili. È uno dei primi segni di danno ai vasi.",
+                "L'ossido nitrico si forma anche nelle vie respiratorie, e la sua quantità nell'aria espirata si misura per valutare alcune infiammazioni, come l'asma. Partecipa inoltre al senso dell'olfatto."
+              ]
+            }
+          ],
+          nota: "Queste descrizioni sono semplificate. Le informazioni hanno scopo didattico e non sostituiscono il parere del medico.",
+          fonti: [
+            { testo: "Förstermann e Sessa, Nitric oxide synthases: regulation and function (2012)", url: "https://pubmed.ncbi.nlm.nih.gov/21890489/" },
+            { testo: "The Nobel Prize in Physiology or Medicine 1998", url: "https://www.nobelprize.org/prizes/medicine/1998/press-release/" },
+            { testo: "Ghofrani et al., Sildenafil: from angina to erectile dysfunction to pulmonary hypertension (2006)", url: "https://pubmed.ncbi.nlm.nih.gov/16883306/" }
           ]
         }
       }
@@ -1853,6 +2009,57 @@
         titolo: "Sindrome sgombroide", forme: ["sindrome sgombroide"],
         testo: "È un'intossicazione da istamina dovuta a pesce conservato male, soprattutto tonno, sgombro e pesci simili. I sintomi somigliano a un'allergia e compaiono pochi minuti dopo il pasto; viene spesso scambiata per un'allergia al pesce."
       },
+      arginina: {
+        titolo: "Arginina (Arg)", forme: ["arginina", "Arg"], formula: "C₆H₁₄N₄O₂",
+        molecola: { nome: "Arginina", guanidina: "arginina" },
+        testo: "È un amminoacido con un gruppo guanidinico in fondo alla catena laterale, che a pH fisiologico è carico positivamente. Oltre a far parte delle proteine, partecipa al ciclo dell'urea e alla produzione della creatina."
+      },
+      citrullina: {
+        titolo: "Citrullina", forme: ["citrullina"], formula: "C₆H₁₃N₃O₃",
+        molecola: { nome: "Citrullina", guanidina: "citrullina" },
+        testo: "È un amminoacido che non fa parte delle proteine. Il nome viene da Citrullus, il nome scientifico dell'anguria, da cui fu isolata. Si forma anche nel ciclo dell'urea, e può essere riconvertita in arginina."
+      },
+      idrossiarginina: {
+        titolo: "N-idrossiarginina", forme: ["N-idrossiarginina"],
+        molecola: { nome: "N-idrossiarginina", guanidina: "idrossi" },
+        testo: "È l'intermedio della reazione della NOS: un'arginina con un –OH legato a un azoto del gruppo guanidinico. Resta legata all'enzima, che la trasforma subito nel passaggio successivo."
+      },
+      ossidoNitrico: {
+        titolo: "Ossido nitrico (NO)", forme: ["ossido nitrico", "monossido di azoto"], formula: "NO",
+        testo: "È una piccola molecola fatta di un atomo di azoto e uno di ossigeno, con un elettrone spaiato: è quindi un radicale, molto reattivo. È un gas che attraversa le membrane e dura pochi secondi. Fa da messaggero nei vasi, nei neuroni e nel sistema immunitario."
+      },
+      nos: {
+        titolo: "Ossido nitrico sintasi (NOS)", forme: ["ossido nitrico sintasi", "NOS", "nNOS", "eNOS", "iNOS"],
+        testo: "È l'enzima che produce l'ossido nitrico a partire dall'arginina e dall'ossigeno. Ne esistono tre forme: neuronale (nNOS), endoteliale (eNOS) e inducibile (iNOS). È formato da due metà: una raccoglie elettroni, l'altra li usa per la reazione."
+      },
+      guanidinico: {
+        titolo: "Gruppo guanidinico", forme: ["gruppo guanidinico"], formula: "–NH–C(=NH)–NH₂",
+        testo: "È un gruppo con un carbonio legato a tre azoti. Lega facilmente un protone e a pH fisiologico è carico positivamente, con la carica distribuita sui tre azoti: per questo è molto stabile."
+      },
+      endotelio: {
+        titolo: "Endotelio", forme: ["endotelio"],
+        testo: "È lo strato di cellule piatte che riveste l'interno dei vasi sanguigni e del cuore. Non è un semplice rivestimento: produce sostanze, come l'ossido nitrico, che regolano il diametro dei vasi e la coagulazione."
+      },
+      guanilatoCiclasi: {
+        titolo: "Guanilato ciclasi", forme: ["guanilato ciclasi"],
+        testo: "È l'enzima che trasforma il GTP in GMP ciclico. La forma solubile, nel citoplasma, contiene un gruppo eme che lega l'ossido nitrico: è il suo principale bersaglio."
+      },
+      cgmp: {
+        titolo: "GMP ciclico (cGMP)", forme: ["GMP ciclico", "cGMP"],
+        testo: "È un secondo messaggero: una piccola molecola che porta un segnale all'interno della cellula. Nel muscolo liscio dei vasi ne fa diminuire il calcio e lo fa rilassare."
+      },
+      pde5: {
+        titolo: "Fosfodiesterasi 5 (PDE5)", forme: ["fosfodiesterasi 5", "PDE5"],
+        testo: "È l'enzima che demolisce il cGMP e spegne il suo segnale. È abbondante nel muscolo liscio di alcuni vasi, per esempio in quelli dei polmoni."
+      },
+      nitroglicerina: {
+        titolo: "Nitroglicerina", forme: ["nitroglicerina"], formula: "C₃H₅N₃O₉",
+        testo: "È un esplosivo e, in dosi piccolissime, un farmaco. Nel corpo libera ossido nitrico, che dilata i vasi: per questo si usa, sotto la lingua, per calmare il dolore al petto dell'angina."
+      },
+      sildenafil: {
+        titolo: "Sildenafil", forme: ["sildenafil"],
+        testo: "È il primo farmaco che blocca in modo selettivo la fosfodiesterasi 5. Si usa per la disfunzione erettile e per l'ipertensione polmonare, sempre su prescrizione medica."
+      },
       tirosinasi: {
         titolo: "Tirosinasi", forme: ["tirosinasi"],
         testo: "È l'enzima chiave della produzione di melanina. Lavora nei melanosomi dei melanociti e trasforma la tirosina in dopachinone con due reazioni di fila. Non va confusa con la tirosina idrossilasi: il nome è simile, ma enzima, gene e cellule sono diversi."
@@ -2108,7 +2315,33 @@
         </svg>`;
     }
 
-    function disegnaMolecola({ nome, c5, cooh, acetile, soloAnello, numeri, benzene, oh3, ohBeta, nMetile, chinone, catena, sinistra, sinistraVerde, imidazolo, metileAnello }) {
+    // Arginina, N-idrossiarginina e citrullina: catena con il gruppo guanidinico a sinistra
+    function disegnaGuanidina({ nome, guanidina, ossidoNitrico }) {
+      const seg = (p, q, ta = 0, tb = 0, off = 0) => {   // legame da p a q, accorciato agli estremi e spostato di lato
+        const d = [q[0] - p[0], q[1] - p[1]], l = Math.hypot(...d), u = d.map(x => x / l), n = [-u[1] * off, u[0] * off];
+        return `M${(p[0] + u[0] * ta + n[0]).toFixed(1)} ${(p[1] + u[1] * ta + n[1]).toFixed(1)}L${(q[0] - u[0] * tb + n[0]).toFixed(1)} ${(q[1] - u[1] * tb + n[1]).toFixed(1)}`;
+      };
+      const A = [76, -8], B = [50, -23], C = [24, -8], Dd = [-2, -23], E = [-28, -8], Z = [-54, -23], U = [-54, -50], L = [-80, -8];
+      const sopra = guanidina === "citrullina" ? '<text class="aggiunto" x="-54" y="-49" text-anchor="middle">O</text>'
+        : guanidina === "idrossi" ? '<text x="-59" y="-49">N–<tspan class="aggiunto">OH</tspan></text>'
+        : '<text x="-59" y="-49">NH</text>';
+      const verde = guanidina === "arginina" ? "" : ' class="aggiunto"';
+      return `
+        <svg viewBox="-110 -86 256 165" role="img" aria-label="Formula di struttura: ${nome}">
+          <path d="M76-30 76-8 50-23 24-8-2-23${seg(Dd, E, 0, 9)}${seg(E, Z, 9, 0)}${seg(Z, L, 0, 9)} M76-8 98 5"/>
+          <path${verde} d="${seg(Z, U, 0, 9, 2.4)}${seg(Z, U, 0, 9, -2.4)}"/>
+          <text x="-28" y="-3.5" text-anchor="middle">N</text>
+          <text x="-28" y="11" text-anchor="middle">H</text>
+          ${sopra}
+          <text x="-74.5" y="-3.5" text-anchor="end">H₂N</text>
+          <text x="76" y="-36" text-anchor="middle">NH₂</text>
+          <text x="100" y="16">COOH</text>
+          ${ossidoNitrico ? '<text class="aggiunto" x="22" y="48" text-anchor="middle" font-size="18">+ N=O</text>' : ""}
+        </svg>`;
+    }
+
+    function disegnaMolecola({ nome, c5, cooh, acetile, soloAnello, numeri, benzene, oh3, ohBeta, nMetile, chinone, catena, sinistra, sinistraVerde, imidazolo, metileAnello, guanidina, ossidoNitrico }) {
+      if (guanidina) return disegnaGuanidina({ nome, guanidina, ossidoNitrico });
       if (imidazolo) return disegnaImidazolo({ nome, cooh, metileAnello });
       if (catena) return disegnaCatena({ nome, sinistra, sinistraVerde, cooh });
       if (benzene) return disegnaFenile({ nome, oh3, ohBeta, cooh, nMetile, chinone });
