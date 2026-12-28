@@ -67,6 +67,12 @@
       <div class="contenuto tappe">
         <h2>Scegli una tappa</h2>
         <div id="mappa"></div>
+        <button class="tappa ripasso-card" id="apri-ripasso" type="button">
+          <span class="numero-tappa">★</span>
+          <strong>Ripasso finale: la mappa dei cofattori</strong>
+          <span class="breve">Pochi cofattori, tante reazioni: rivedi il filo che lega tutte le tappe e mettilo alla prova con cinque domande.</span>
+          <span class="stato">Apri il ripasso</span>
+        </button>
         <p class="azzera"><button type="button" id="azzera">Usi un dispositivo condiviso? Ricomincia da zero</button></p>
       </div>
       <noscript><p class="contenuto">Per giocare devi attivare JavaScript nel browser.</p></noscript>
@@ -121,6 +127,16 @@
       <button class="avanti" id="apri-recap" type="button"></button>
       <button class="avanti" id="prossima-via" type="button"></button>
       <button class="avanti secondario" id="rigioca" type="button">Gioca di nuovo</button>
+    </section>
+
+    <!-- Ripasso finale: mappa dei cofattori e domande trasversali -->
+    <section class="recap ripasso-finale" id="ripasso-finale" hidden>
+      <div id="mappa-cofattori"></div>
+      <h2 class="titolo-quiz">Metti alla prova il filo</h2>
+      <p class="sottotitolo-quiz">Queste domande si risolvono collegando tappe diverse.</p>
+      <div id="quiz-finale"></div>
+      <p class="esito-quiz" id="esito-quiz" role="status"></p>
+      <button class="avanti secondario" id="chiudi-ripasso" type="button">Torna alla schermata iniziale</button>
     </section>
 
     <!-- Pagina di approfondimento, si apre dal riepilogo -->
@@ -2552,6 +2568,89 @@
     };
 
     /* =====================================================
+       RIPASSO FINALE
+       Le reazioni indicano la tappa con la sua posizione in VIE.
+       ===================================================== */
+    const COFATTORI = [
+      {
+        nome: "PLP", sottotitolo: "dalla vitamina B6",
+        come: "Il PLP si lega al gruppo amminico dell'amminoacido e forma una base di Schiff. Il suo anello attira gli elettroni come una spugna, e così uno dei legami vicini al carbonio α si indebolisce e può spezzarsi. A seconda dell'enzima si stacca la CO₂, si taglia la catena oppure si unisce un'altra molecola: il PLP è il tuttofare delle reazioni degli amminoacidi.",
+        reazioni: [
+          ["AADC", "5-HTP → serotonina", 0], ["AADC", "L-DOPA → dopamina", 3], ["GAD", "glutammato → GABA", 6],
+          ["HDC", "istidina → istamina", 7], ["Chinureninasi", "taglio della catena verso il NAD⁺", 9], ["ALAS", "glicina + succinil-CoA → ALA", 10]
+        ]
+      },
+      {
+        nome: "BH4 e ferro", sottotitolo: "le idrossilasi",
+        come: "Ferro e BH4 lavorano in coppia per attivare l'ossigeno molecolare: la BH4 cede elettroni e il ferro lega l'O₂ e ne spezza il legame. Un atomo di ossigeno finisce sul substrato come –OH, l'altro diventa acqua. Poi la BH4, ossidata, deve essere rigenerata.",
+        reazioni: [["TPH", "triptofano → 5-HTP", 0], ["TH", "tirosina → L-DOPA", 3], ["NOS", "arginina → ossido nitrico (con il ferro dell'eme)", 8]]
+      },
+      {
+        nome: "SAM", sottotitolo: "il donatore di metili",
+        come: "La SAM ha uno zolfo con carica positiva, che rende il metile vicino facile da cedere. L'enzima lo sposta sul suo bersaglio e la SAM diventa SAH, che la cellula ricicla in metionina. Il donatore è sempre lo stesso, ma il metile finisce su atomi diversi.",
+        reazioni: [["ASMT", "su un ossigeno: N-acetilserotonina → melatonina", 2], ["PNMT", "su un azoto della catena: noradrenalina → adrenalina", 4], ["HNMT", "su un azoto dell'anello: istamina → metilistamina", 7]]
+      },
+      {
+        nome: "Rame", sottotitolo: "ossigeno senza BH4",
+        come: "Anche gli enzimi con il rame lavorano con l'ossigeno, ma senza BH4: il rame passa da Cu²⁺ a Cu⁺ e viceversa. La DBH riceve gli elettroni dalla vitamina C, che il citocromo b561 rigenera dentro le vescicole; la tirosinasi, con i suoi due atomi di rame, lega l'O₂ direttamente.",
+        reazioni: [["DBH", "dopamina → noradrenalina (con la vitamina C)", 4], ["Tirosinasi", "tirosina → L-DOPA → dopachinone", 5]]
+      },
+      {
+        nome: "Eme", sottotitolo: "il ferro dentro un anello",
+        come: "Il ferro dell'eme può legare l'ossigeno oppure passare da Fe²⁺ a Fe³⁺ e trasportare elettroni. Per questo lo stesso gruppo serve a enzimi molto diversi, oltre che all'emoglobina.",
+        reazioni: [["TDO", "triptofano → chinurenina", 9], ["NOS", "arginina → ossido nitrico (con la BH4)", 8], ["Citocromo b561", "rigenera la vitamina C nelle vescicole", 4]]
+      },
+      {
+        nome: "Altri aiutanti", sottotitolo: "un solo enzima ciascuno",
+        come: "Alcune reazioni del gioco usano cofattori o cosubstrati che compaiono una volta sola: l'acetil-CoA cede un acetile, lo zinco tiene in posizione due molecole di ALA, l'acqua rompe il legame dell'ammide.",
+        reazioni: [["AANAT", "acetil-CoA: serotonina → N-acetilserotonina", 2], ["ALAD", "zinco: 2 ALA → porfobilinogeno", 10], ["Glutaminasi", "acqua: glutammina → glutammato", 6]]
+      }
+    ];
+
+    const QUIZ_FINALE = [
+      {
+        quesito: "Quale cofattore hanno in comune la AADC, la GAD e la HDC?",
+        opzioni: [
+          { testo: "Il PLP", corretta: true, spiegazione: "Sono tutte decarbossilasi di amminoacidi: il PLP si lega al gruppo amminico e aiuta a staccare la CO₂." },
+          { testo: "La BH4", spiegazione: "La BH4 serve alle idrossilasi, che aggiungono un –OH. Qui si toglie una CO₂." },
+          { testo: "La SAM", spiegazione: "La SAM dona metili. Le tre reazioni invece staccano una CO₂." }
+        ]
+      },
+      {
+        quesito: "La TPH, la TH e la NOS aggiungono un atomo di ossigeno al loro substrato. Che cosa usano tutte e tre?",
+        opzioni: [
+          { testo: "Ferro e BH4", corretta: true, spiegazione: "Il ferro lega l'ossigeno e la BH4 fornisce gli elettroni: un atomo di O finisce sul substrato, l'altro diventa acqua. Nella NOS il ferro è quello di un gruppo eme." },
+          { testo: "Rame e vitamina C", spiegazione: "Rame e vitamina C servono alla DBH, che aggiunge un –OH alla dopamina. La TPH, la TH e la NOS usano un'altra coppia." },
+          { testo: "PLP e zinco", spiegazione: "Il PLP serve alle reazioni sul gruppo amminico, lo zinco all'ALAD. Nessuno dei due attiva l'ossigeno." }
+        ]
+      },
+      {
+        quesito: "La ASMT, la PNMT e la HNMT spostano lo stesso gruppo, preso dalla stessa molecola. Quale?",
+        opzioni: [
+          { testo: "Un metile, dalla SAM", corretta: true, spiegazione: "Il donatore è lo stesso, ma il metile finisce su atomi diversi: un ossigeno nella melatonina, l'azoto della catena nell'adrenalina, un azoto dell'anello nella metilistamina." },
+          { testo: "Un acetile, dall'acetil-CoA", spiegazione: "L'acetil-CoA serve alla AANAT, nella sintesi della melatonina. Le tre metiltransferasi lo dicono già nel nome che cosa trasferiscono." },
+          { testo: "Un gruppo –OH, dall'ossigeno", spiegazione: "Aggiungere –OH è il lavoro delle idrossilasi. Queste tre sono metiltransferasi." }
+        ]
+      },
+      {
+        quesito: "La TH e la tirosinasi trasformano entrambe la tirosina in L-DOPA. Che cosa le distingue?",
+        opzioni: [
+          { testo: "Il metallo e i cofattori: ferro e BH4 la TH, rame la tirosinasi", corretta: true, spiegazione: "Stessa reazione, due enzimi diversi, in cellule diverse: la TH nei neuroni e nel surrene, la tirosinasi nei melanociti. E la tirosinasi va avanti fino al dopachinone." },
+          { testo: "Il substrato: la tirosinasi parte dalla fenilalanina", spiegazione: "Partono entrambe dalla tirosina, e il nome della tirosinasi lo ricorda." },
+          { testo: "Nulla: sono lo stesso enzima con due nomi", spiegazione: "Sono proteine diverse, codificate da geni diversi: per questo chi ha l'albinismo produce comunque dopamina." }
+        ]
+      },
+      {
+        quesito: "Una carenza di vitamina B6 può rallentare molte vie del gioco. Quale di queste NON ne risente direttamente?",
+        opzioni: [
+          { testo: "La trasformazione della serotonina in melatonina", corretta: true, spiegazione: "La AANAT usa l'acetil-CoA e la ASMT la SAM: nessuna delle due ha bisogno del PLP. Certo, se manca la B6 si forma meno serotonina da trasformare." },
+          { testo: "La sintesi del GABA", spiegazione: "La GAD usa il PLP: è proprio la ragione delle convulsioni dei neonati con carenza di B6." },
+          { testo: "La sintesi dell'eme", spiegazione: "Il primo enzima, l'ALA sintasi, usa il PLP per unire la glicina al succinil-CoA." }
+        ]
+      }
+    ];
+
+    /* =====================================================
        2. STATO DELLA PARTITA
        ===================================================== */
     let numeroVia = 0;      // via in corso
@@ -3354,9 +3453,10 @@
       const prossima = VIE[prossimaDi(numeroVia)];
       el("apri-recap").hidden = !via.recap;
       if (via.recap) el("apri-recap").textContent = via.recap.pulsante;
-      el("prossima-via").hidden = !prossima;
+      // Dopo l'ultima tappa si propone il ripasso finale
+      el("prossima-via").hidden = false;
       el("prossima-via").classList.toggle("secondario", Boolean(via.recap));
-      if (prossima) el("prossima-via").textContent = invitoA(prossima);
+      el("prossima-via").textContent = prossima ? invitoA(prossima) : "Vai al ripasso finale";
       togliDoppioni();
       el("titolo-finale").focus();
     }
@@ -3366,11 +3466,21 @@
 
     // Mostra una sola schermata: "inizio", "domanda", "finale" o "recap"
     function mostraSchermata(nome) {
-      for (const s of ["inizio", "domanda", "finale", "recap"]) el(s).hidden = s !== nome;
+      for (const s of ["inizio", "domanda", "finale", "recap", "ripasso-finale"]) el(s).hidden = s !== nome;
       for (const s of ["testata", "scena", "corpo"]) el(s).hidden = nome === "inizio";
       if (nome !== "inizio") disegnaMenu();
       fermaMetamorfosi();
       if (nome === "inizio") return;
+      document.querySelector(".occhiello .punteggio").hidden = nome === "ripasso-finale";
+      if (nome === "ripasso-finale") {
+        el("via").hidden = true;
+        el("scena").classList.add("senza-schema");
+        el("titolo-via").textContent = "La mappa dei cofattori";
+        el("intro-via").textContent = "Hai visto nascere molte molecole diverse, ma i cofattori sono pochi e tornano sempre. Apri una scheda per rivedere come funziona ciascuno e quali reazioni lo usano.";
+        el("intro-via").hidden = false;
+        el("occhiello").textContent = "Ripasso finale";
+        return;
+      }
 
       const testi = nome === "recap" ? via.recap : via;
       el("via").hidden = nome === "recap";
@@ -3569,6 +3679,55 @@
       window.scrollTo(0, 0);
     }
 
+    /* ----- Ripasso finale ----- */
+    let puntiQuiz = 0;
+
+    function mostraRipasso() {
+      mostraSchermata("ripasso-finale");
+      el("menu").querySelectorAll("[aria-current]").forEach(b => b.removeAttribute("aria-current"));
+      el("mappa-cofattori").innerHTML = COFATTORI.map((f, i) => `
+        <details class="sezione cofattore-scheda" name="cofattore"${i === 0 ? " open" : ""}>
+          <summary><h2>${f.nome} <span class="sottotitolo-cofattore">· ${f.sottotitolo}</span></h2><span class="conta-reazioni">${f.reazioni.length} reazioni</span></summary>
+          <p class="come-funziona"><strong>Come funziona.</strong> ${collega(f.come)}</p>
+          <ul class="reazioni">${f.reazioni.map(([enzima, reazione, tappa]) => `
+            <li><span class="enzima-mappa">${collega(enzima)}</span><span class="reazione-mappa">${collega(reazione)}</span>
+              <button class="vai-tappa" type="button" data-tappa="${tappa}">${VIE[tappa].menu} →</button></li>`).join("")}</ul>
+        </details>`).join("");
+      el("mappa-cofattori").querySelectorAll(".vai-tappa").forEach(b => b.addEventListener("click", () => scegliVia(Number(b.dataset.tappa))));
+      el("mappa-cofattori").querySelectorAll(".sezione").forEach(s => s.addEventListener("toggle", () => {
+        if (s.open) s.firstElementChild.scrollIntoView({ block: "nearest" });
+      }));
+
+      // Domande trasversali: il punto va a chi indovina al primo tentativo
+      puntiQuiz = 0;
+      el("esito-quiz").textContent = "";
+      el("quiz-finale").replaceChildren(...QUIZ_FINALE.map((d, n) => {
+        const scheda = document.createElement("article");
+        scheda.className = "scheda domanda-finale";
+        // Nelle domande di verifica niente collegamenti al glossario
+        scheda.innerHTML = `<p class="quesito">${n + 1}. ${d.quesito}</p><div class="opzioni-ripasso"></div><div class="esito-ripasso" role="status"></div>`;
+        let sbagliato = false;
+        scheda.querySelector(".opzioni-ripasso").append(...mescola(d.opzioni).map(opzione => {
+          const b = creaBottone("opzione", opzione.testo, () => {
+            b.classList.add(opzione.corretta ? "giusta" : "sbagliata");
+            b.disabled = true;
+            scheda.querySelector(".esito-ripasso").innerHTML = `<strong>${opzione.corretta ? "Esatto!" : "Non è questa."}</strong> ${opzione.spiegazione}`;
+            if (!opzione.corretta) { sbagliato = true; return; }
+            scheda.querySelectorAll("button").forEach(x => x.disabled = true);
+            if (!sbagliato) puntiQuiz++;
+            const risolte = el("quiz-finale").querySelectorAll(".opzione.giusta").length;
+            if (risolte === QUIZ_FINALE.length) el("esito-quiz").textContent = `Al primo tentativo: ${puntiQuiz} su ${QUIZ_FINALE.length}. ${puntiQuiz === QUIZ_FINALE.length ? "Hai trovato il filo!" : "Riapri le schede dei cofattori per ripassare."}`;
+            togliDoppioni();
+          });
+          return b;
+        }));
+        return scheda;
+      }));
+      togliDoppioni();
+      window.scrollTo(0, 0);
+      el("titolo-via").focus({ preventScroll: true });
+    }
+
     function tornaAllEsercizio() {
       mostraSchermata("domanda");
       el("avanti").focus();
@@ -3642,7 +3801,12 @@
     el("avanti").addEventListener("click", avanza);
     el("apri-recap").addEventListener("click", () => mostraRecap());
     el("recap-prossima").addEventListener("click", () => scegliVia(prossimaDi(numeroVia)));
-    el("prossima-via").addEventListener("click", () => scegliVia(prossimaDi(numeroVia)));
+    el("prossima-via").addEventListener("click", () => {
+      const dopo = prossimaDi(numeroVia);
+      if (dopo === undefined) mostraRipasso(); else scegliVia(dopo);
+    });
+    el("apri-ripasso").addEventListener("click", mostraRipasso);
+    el("chiudi-ripasso").addEventListener("click", () => { mostraInizio(); window.scrollTo(0, 0); });
     el("rigioca").addEventListener("click", () => {
       nuovaPartita();
       el("titolo-passaggio").focus();

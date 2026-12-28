@@ -505,6 +505,27 @@ button:focus-visible { outline: 3px solid var(--accento); outline-offset: 3px; }
 .recap a { color: var(--accento); }
 .recap > .avanti:first-of-type { margin-top: 1rem; }
 
+/* ---------- Ripasso finale ---------- */
+.ripasso-card { margin-top: 2rem; background: var(--bonus-sfondo); border-color: var(--bonus); }
+.ripasso-card .numero-tappa { color: var(--bonus-sfondo); background: var(--bonus); }
+.ripasso-card .stato { color: var(--bonus); }
+.cofattore-scheda summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; list-style: none; }
+.cofattore-scheda summary::-webkit-details-marker { display: none; }
+.cofattore-scheda summary::before { content: "▸"; color: var(--accento); }
+.cofattore-scheda[open] summary::before { content: "▾"; }
+.sottotitolo-cofattore { font-weight: 400; color: var(--testo-tenue); }
+.conta-reazioni { margin-left: auto; font-size: .9375rem; font-weight: 700; color: var(--accento); }
+.come-funziona { max-width: 70ch; }
+.reazioni { margin: 0 0 1rem; padding: 0; list-style: none; }
+.reazioni li { display: grid; grid-template-columns: 9.5rem 1fr auto; align-items: center; gap: .5rem 1rem; padding: .5rem 0; border-top: 1px solid var(--bordo); }
+.enzima-mappa { font-weight: 800; }
+.vai-tappa { padding: .25rem .75rem; font-size: .9375rem; font-weight: 600; color: var(--accento); background: none; border: 2px solid var(--bordo); border-radius: 999px; white-space: nowrap; }
+.vai-tappa:hover { border-color: var(--accento); }
+.titolo-quiz { margin-top: 2rem; }
+.sottotitolo-quiz { color: var(--testo-tenue); }
+.domanda-finale { margin-bottom: 1rem; }
+.esito-quiz { font-size: 1.125rem; font-weight: 800; color: var(--accento); }
+
 /* ---------- Glossario ---------- */
 .termine {
   color: inherit;
@@ -573,6 +594,8 @@ button.sbagliata { animation: scuoti .35s ease-out; }
   .metamorfosi { order: -1; }
   .metamorfosi svg { max-width: 17rem; }
   .mappa, .schede-oggi { grid-template-columns: 1fr; }
+  .reazioni li { grid-template-columns: 1fr auto; }
+  .reazione-mappa { grid-column: 1 / -1; grid-row: 2; }
 
   /* La via scorre di lato, così la domanda resta vicina */
   .via { overflow-x: auto; margin-inline: -1.25rem; padding-inline: 1.25rem; padding-bottom: .5rem; scrollbar-width: thin; scrollbar-color: var(--bordo) transparent; }
