@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Esercitiamoci con la biochimica</title>
-  <meta name="description" content="Gioco gratuito per studenti di biochimica: ricostruisci le vie di sintesi scegliendo i cofattori giusti. Dal triptofano alla serotonina e alla melatonina, fino a dopamina, noradrenalina, adrenalina e melanina, e dal glutammato al GABA.">
+  <meta name="description" content="Gioco gratuito per studenti di biochimica: ricostruisci le vie di sintesi scegliendo i cofattori giusti. Dal triptofano alla serotonina e alla melatonina, fino a dopamina, noradrenalina, adrenalina e melanina, dal glutammato al GABA e dall'istidina all'istamina.">
   <!-- Il gioco è condiviso solo con una community: chiede ai motori di ricerca di non mostrarlo -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="file.css">
@@ -36,7 +36,7 @@
         <div class="contenuto apertura">
           <div>
             <h1 id="titolo-inizio" tabindex="-1">Esercitiamoci con la biochimica</h1>
-            <p>Segui le molecole mentre si trasformano: dal triptofano a serotonina e melatonina, dalla tirosina a dopamina, adrenalina e melanina, dal glutammato al GABA.</p>
+            <p>Segui le molecole mentre si trasformano: dal triptofano a serotonina e melatonina, dalla tirosina a dopamina, adrenalina e melanina, dal glutammato al GABA, dall'istidina all'istamina.</p>
             <button class="avanti" id="gioca" type="button">Inizia a giocare</button>
             <p class="dove" id="dove" hidden></p>
             <p class="regole">Dopo ogni risposta esatta scopri una curiosità. Il punto va a chi indovina al primo tentativo.</p>
@@ -170,7 +170,8 @@
     const PERCORSI = [
       { chiave: "triptofano", etichetta: "Triptofano", nome: "Percorso del triptofano", breve: "Dal codice genetico alla serotonina e alla melatonina." },
       { chiave: "tirosina", etichetta: "Tirosina", nome: "Percorso della tirosina", breve: "Dalla tirosina a dopamina, adrenalina e melanina." },
-      { chiave: "glutammato", etichetta: "Glutammato", nome: "Percorso del glutammato", breve: "L'acceleratore e il freno del cervello: dal glutammato al GABA." }
+      { chiave: "glutammato", etichetta: "Glutammato", nome: "Percorso del glutammato", breve: "L'acceleratore e il freno del cervello: dal glutammato al GABA." },
+      { chiave: "istidina", etichetta: "Istidina", nome: "Percorso dell'istidina", breve: "Dall'istidina all'istamina, la molecola delle allergie." }
     ];
 
     const VIE = [
@@ -1268,6 +1269,156 @@
             { testo: "Sigel e Ernst, The benzodiazepine binding sites of GABA-A receptors (2018)", url: "https://pubmed.ncbi.nlm.nih.gov/29716746/" }
           ]
         }
+      },
+      {
+        menu: "Istamina",
+        percorso: "istidina",
+        invito: "Inizia il percorso dell'istidina",
+        breve: "Dall'istidina all'istamina: allergie, stomaco e veglia.",
+        titolo: "Dall'istidina all'istamina",
+        intro: "L'istamina fa prudere una puntura di zanzara, scatena le allergie, aiuta lo stomaco a produrre acido e ci tiene svegli. Nasce dall'istidina con una sola reazione.",
+
+        // imidazolo: disegno con l'anello imidazolico; metileAnello = metile sull'azoto dell'anello
+        molecole: [
+          { nome: "Istidina", sigla: "His", imidazolo: true, cooh: true },
+          { nome: "Istamina", sigla: "HA", imidazolo: true },
+          { nome: "Metilistamina", sigla: "forma inattiva", imidazolo: true, metileAnello: true }
+        ],
+
+        passaggi: [
+          {
+            nome: "Decarbossilazione",
+            nota: "",
+            enzima: "Istidina decarbossilasi",
+            siglaEnzima: "HDC",
+            descrizione: "Nei mastociti, nei basofili, in alcune cellule dello stomaco e in un piccolo gruppo di neuroni, l'istidina decarbossilasi (HDC) toglie all'istidina il gruppo carbossilico, che si libera come CO₂. Si forma l'istamina.",
+            quesito: "Quale cofattore serve alla HDC?",
+            cofattore: "PLP (vit. B6)",
+            opzioni: [
+              {
+                testo: "Piridossalfosfato (PLP), dalla vitamina B6",
+                corretta: true,
+                spiegazione: "Ormai lo riconosci: dopo la AADC e la GAD, la HDC è la terza decarbossilasi di amminoacidi del gioco che usa il PLP. Il PLP si lega al gruppo amminico dell'istidina e aiuta a staccare la CO₂."
+              },
+              {
+                testo: "Tetraidrobiopterina (BH4)",
+                spiegazione: "La BH4 serve alle idrossilasi, come la TPH e la TH, che aggiungono un –OH a un anello. Qui invece si stacca una CO₂."
+              },
+              {
+                testo: "Flavina adenina dinucleotide (FAD)",
+                spiegazione: "Il FAD trasporta elettroni nelle ossidoriduzioni. Staccare la CO₂ da un amminoacido non è un'ossidoriduzione: serve un altro cofattore."
+              }
+            ],
+            bonus: {
+              titolo: "Un Nobel, due farmaci",
+              testo: "Nel 1972 il farmacologo scozzese James Black dimostrò che nello stomaco l'istamina agisce su un recettore diverso da quello delle allergie, il recettore H2, e sviluppò il primo farmaco che lo blocca: la cimetidina, che riduce l'acidità e cambiò la cura dell'ulcera. Qualche anno prima aveva creato il propranololo, il primo beta-bloccante usato in clinica, quello che hai incontrato nella tappa dell'adrenalina. Nel 1988 ricevette il premio Nobel per la medicina.",
+              fonte: { testo: "The Nobel Prize in Physiology or Medicine 1988", url: "https://www.nobelprize.org/prizes/medicine/1988/press-release/" }
+            }
+          },
+          {
+            nome: "N-metilazione",
+            nota: "",
+            enzima: "Istamina N-metiltransferasi",
+            siglaEnzima: "HNMT",
+            descrizione: "Una volta liberata, l'istamina va spenta. Nel cervello e in molti tessuti ci pensa l'istamina N-metiltransferasi (HNMT), che le aggiunge un gruppo metile preso dalla SAM. La metilistamina non attiva più i recettori.",
+            quesito: "Su quale atomo dell'istamina finisce il metile?",
+            cofattore: "SAM",
+            opzioni: [
+              {
+                testo: "Su un azoto dell'anello imidazolico",
+                corretta: true,
+                spiegazione: "La HNMT mette il metile sull'azoto dell'anello più lontano dalla catena laterale. Il gruppo amminico della catena resta libero, ma l'anello modificato non si adatta più ai recettori. È la stessa SAM della ASMT e della PNMT: un donatore, molti bersagli diversi."
+              },
+              {
+                testo: "Sull'azoto del gruppo amminico della catena laterale",
+                spiegazione: "È lì che la PNMT mette il metile della noradrenalina, ma la HNMT lavora diversamente. Guarda bene: nell'istamina ci sono altri azoti."
+              },
+              {
+                testo: "Su un ossigeno, come fa la ASMT",
+                spiegazione: "La ASMT metila un –OH, ma nell'istamina non c'è nessun ossigeno. Conta gli azoti della molecola."
+              }
+            ],
+            bonus: {
+              titolo: "L'istamina nel piatto",
+              testo: "Formaggi stagionati, salumi, vino e alcuni pesci possono contenere molta istamina. Di solito la smaltisce un altro enzima, la diammino ossidasi (DAO), che lavora soprattutto nell'intestino. Si parla di intolleranza all'istamina quando questa difesa funziona poco: un disturbo descritto solo all'inizio degli anni Duemila, che secondo gli studiosi ha ancora bisogno di ricerche per essere definito e diagnosticato bene.",
+              fonte: { testo: "Comas-Basté et al., Biomolecules, 2020", url: "https://pubmed.ncbi.nlm.nih.gov/32824107/" }
+            }
+          },
+          {
+            // Domanda di ragionamento: non aggiunge una reazione allo schema
+            nome: "Ora ragiona",
+            descrizione: "Dopo aver mangiato tonno o sgombro rimasti a lungo fuori dal frigorifero, alcune persone hanno arrossamento, prurito, mal di testa e palpitazioni pochi minuti dopo il pasto, anche se non sono allergiche al pesce. Cuocere bene il pesce non evita il problema.",
+            quesito: "Che cosa è successo?",
+            opzioni: [
+              {
+                testo: "I batteri del pesce hanno trasformato l'istidina in istamina",
+                corretta: true,
+                spiegazione: "Il muscolo di tonno e sgombro contiene molta istidina libera. Se il pesce non resta al freddo, i batteri che lo contaminano la decarbossilano con una loro istidina decarbossilasi, e si accumula istamina, che la cottura non distrugge. Chi lo mangia ne riceve una dose che provoca sintomi simili a un'allergia: è la sindrome sgombroide."
+              },
+              {
+                testo: "È una vera allergia alle proteine del pesce",
+                spiegazione: "In un'allergia è il sistema immunitario di chi mangia a liberare la sua istamina. Qui i sintomi compaiono anche in chi non è allergico: l'istamina doveva essere già nel piatto. Da dove può arrivare?"
+              },
+              {
+                testo: "La cottura ha trasformato l'istidina in istamina",
+                spiegazione: "Il calore da solo non decarbossila l'istidina: serve un enzima. E chi può averne uno, in un pesce rimasto fuori dal frigorifero?"
+              }
+            ],
+            riepilogo: "i batteri del pesce mal conservato decarbossilano l'istidina: l'istamina resiste alla cottura e dà sintomi simili a un'allergia",
+            bonus: {
+              titolo: "Perché alcuni antistaminici fanno dormire",
+              testo: "Nel cervello l'istamina è prodotta solo da un piccolo nucleo dell'ipotalamo, i cui neuroni sono attivi soltanto quando siamo svegli: l'istamina ci tiene vigili. Gli antistaminici più vecchi entrano facilmente nel cervello, bloccano i recettori H1 anche lì e fanno venire sonno. Quelli più recenti sono stati studiati per entrarci poco: misurando con la PET quanti recettori del cervello occupano, si possono classificare in sedativi, poco sedativi e non sedativi.",
+              fonte: [
+                { testo: "Haas, Sergeeva e Selbach, Physiological Reviews, 2008", url: "https://pubmed.ncbi.nlm.nih.gov/18626069/" },
+                { testo: "Yanai et al., Pharmacology & Therapeutics, 2017", url: "https://pubmed.ncbi.nlm.nih.gov/28457804/" },
+                { testo: "Feng, Teuber e Gershwin, sindrome sgombroide, 2016", url: "https://pubmed.ncbi.nlm.nih.gov/25876709/" }
+              ]
+            }
+          }
+        ],
+
+        recap: {
+          pulsante: "A cosa serve l'istamina?",
+          titolo: "L'istamina: una molecola, quattro recettori",
+          intro: "La stessa piccola molecola fa cose diversissime, dal prurito all'acidità di stomaco alla veglia. Il segreto, ancora una volta, sono i recettori.",
+          sezioni: [
+            {
+              titolo: "Quattro recettori, quattro storie",
+              tabella: {
+                colonne: ["", "Dove si trova", "Che cosa fa", "Farmaci"],
+                righe: [
+                  ["H1", "Vasi sanguigni, bronchi, terminazioni nervose della pelle, cervello", "Dilata i vasi, li rende più permeabili, provoca prurito; nel cervello mantiene la veglia", "Antistaminici per le allergie"],
+                  ["H2", "Cellule della parete dello stomaco", "Stimola la produzione di acido", "Antagonisti H2, come la famotidina"],
+                  ["H3", "Neuroni", "Frena il rilascio di istamina e di altri neurotrasmettitori", "Il pitolisant, usato per la narcolessia"],
+                  ["H4", "Cellule del sistema immunitario, soprattutto i mastociti", "Partecipa all'infiammazione e alle allergie", "In fase di studio"]
+                ]
+              },
+              paragrafi: [
+                "I mastociti sono le cellule che producono più istamina nel corpo: la tengono pronta in granuli, come in un magazzino, per liberarla in un istante."
+              ]
+            },
+            {
+              titolo: "L'allergia, passo per passo",
+              paragrafi: [
+                "In una persona allergica, il sistema immunitario produce anticorpi IgE contro qualcosa di innocuo, come il polline. Le IgE si attaccano alla superficie dei mastociti. Al contatto successivo con il polline, i mastociti liberano di colpo l'istamina dei loro granuli.",
+                "Arrivano così i sintomi che conosciamo: naso che cola, occhi che lacrimano, prurito, pomfi sulla pelle. Nella forma più grave, l'anafilassi, la pressione crolla e i bronchi si chiudono: ed ecco perché il farmaco salvavita è l'adrenalina, che fa l'opposto."
+              ]
+            },
+            {
+              titolo: "Lo stomaco e il cervello",
+              paragrafi: [
+                "Nello stomaco, alcune cellule vicine alla parete liberano istamina quando mangiamo: tramite i recettori H2 stimola le cellule parietali a produrre acido cloridrico. Per questo i farmaci anti-H2 riducono l'acidità.",
+                "Nel cervello i neuroni che producono istamina si trovano tutti in un piccolo nucleo dell'ipotalamo, ma mandano fibre ovunque. Sono attivi solo quando siamo svegli, e insieme agli altri sistemi della vigilanza ci mantengono attenti."
+              ]
+            }
+          ],
+          nota: "Queste descrizioni sono semplificate. Le informazioni hanno scopo didattico e non sostituiscono il parere del medico.",
+          fonti: [
+            { testo: "Thangam et al., The role of histamine and histamine receptors in mast cell-mediated allergy and inflammation (2018)", url: "https://pubmed.ncbi.nlm.nih.gov/30150993/" },
+            { testo: "Haas, Sergeeva e Selbach, Histamine in the nervous system (2008)", url: "https://pubmed.ncbi.nlm.nih.gov/18626069/" },
+            { testo: "The Nobel Prize in Physiology or Medicine 1988", url: "https://www.nobelprize.org/prizes/medicine/1988/press-release/" }
+          ]
+        }
       }
     ];
 
@@ -1659,6 +1810,49 @@
         titolo: "Umami", forme: ["umami"],
         testo: "È il quinto gusto di base, accanto a dolce, salato, acido e amaro. In giapponese significa «saporito». Lo riconoscono recettori della lingua sensibili al glutammato."
       },
+      istidina: {
+        titolo: "Istidina (His)", forme: ["istidina", "His"], formula: "C₆H₉N₃O₂",
+        molecola: { nome: "Istidina", imidazolo: true, cooh: true },
+        testo: "È un amminoacido con un anello imidazolico nella catena laterale. Nelle proteine si trova spesso nei siti attivi degli enzimi, perché il suo anello può cedere o accettare un protone a pH fisiologico."
+      },
+      istamina: {
+        titolo: "Istamina", forme: ["istamina"], formula: "C₅H₉N₃",
+        molecola: { nome: "Istamina", imidazolo: true },
+        testo: "È un'ammina biogena che si forma dall'istidina. Fa da segnale nelle allergie e nell'infiammazione, stimola la produzione di acido nello stomaco e, nel cervello, fa da neurotrasmettitore della veglia."
+      },
+      metilistamina: {
+        titolo: "Metilistamina", forme: ["metilistamina"], formula: "C₆H₁₁N₃",
+        molecola: { nome: "Metilistamina", imidazolo: true, metileAnello: true },
+        testo: "È la forma inattiva dell'istamina, prodotta dalla HNMT. Non attiva i recettori e viene poi ossidata ed eliminata con le urine."
+      },
+      imidazolo: {
+        titolo: "Anello imidazolico", forme: ["anello imidazolico", "imidazolo"], formula: "C₃H₄N₂",
+        testo: "È un anello aromatico a cinque atomi, tre di carbonio e due di azoto. Uno dei due azoti porta un idrogeno, l'altro ha una coppia di elettroni libera e può legare un protone: per questo l'anello fa facilmente da acido o da base."
+      },
+      hdc: {
+        titolo: "Istidina decarbossilasi (HDC)", forme: ["istidina decarbossilasi", "HDC"],
+        testo: "È l'enzima che trasforma l'istidina in istamina. Si trova nei mastociti, nei basofili, in alcune cellule dello stomaco e nei neuroni che usano l'istamina. Anche molti batteri ne hanno una propria."
+      },
+      hnmt: {
+        titolo: "Istamina N-metiltransferasi (HNMT)", forme: ["istamina N-metiltransferasi", "HNMT"],
+        testo: "È l'enzima che inattiva l'istamina all'interno delle cellule, aggiungendole un gruppo metile. Nel cervello è la via principale per spegnerla."
+      },
+      dao: {
+        titolo: "Diammino ossidasi (DAO)", forme: ["diammino ossidasi", "DAO"],
+        testo: "È l'enzima che degrada l'istamina fuori dalle cellule, soprattutto nell'intestino. È la prima difesa contro l'istamina contenuta nei cibi."
+      },
+      mastociti: {
+        titolo: "Mastociti", forme: ["mastociti", "mastocita"],
+        testo: "Sono cellule del sistema immunitario sparse nei tessuti, soprattutto vicino ai vasi, nella pelle, nei bronchi e nell'intestino. Conservano istamina e altre sostanze in granuli e le liberano in un istante quando vengono attivate, per esempio nelle allergie."
+      },
+      antistaminici: {
+        titolo: "Antistaminici", forme: ["antistaminici", "antistaminico"],
+        testo: "Sono farmaci che bloccano i recettori H1 dell'istamina e riducono i sintomi delle allergie. Quelli di prima generazione entrano nel cervello e fanno venire sonno; quelli più recenti ci entrano poco."
+      },
+      sgombroide: {
+        titolo: "Sindrome sgombroide", forme: ["sindrome sgombroide"],
+        testo: "È un'intossicazione da istamina dovuta a pesce conservato male, soprattutto tonno, sgombro e pesci simili. I sintomi somigliano a un'allergia e compaiono pochi minuti dopo il pasto; viene spesso scambiata per un'allergia al pesce."
+      },
       tirosinasi: {
         titolo: "Tirosinasi", forme: ["tirosinasi"],
         testo: "È l'enzima chiave della produzione di melanina. Lavora nei melanosomi dei melanociti e trasforma la tirosina in dopachinone con due reazioni di fila. Non va confusa con la tirosina idrossilasi: il nome è simile, ma enzima, gene e cellule sono diversi."
@@ -1891,7 +2085,31 @@
         </svg>`;
     }
 
-    function disegnaMolecola({ nome, c5, cooh, acetile, soloAnello, numeri, benzene, oh3, ohBeta, nMetile, chinone, catena, sinistra, sinistraVerde }) {
+    // Istidina, istamina e metilistamina: anello imidazolico (N in alto e in basso a sinistra)
+    function disegnaImidazolo({ nome, cooh, metileAnello }) {
+      const k = [[0, -25.5], [24.3, -7.9], [15, 20.6], [-15, 20.6], [-24.3, -7.9]];   // N3, C4, C5, N1, C2
+      const azoto = new Set([0, 3]);
+      const lato = (a, b, rientro = 0) => {   // legame tra due vertici, accorciato vicino agli azoti
+        let [p, q] = [k[a], k[b]];
+        if (rientro) { p = p.map(x => x * rientro); q = q.map(x => x * rientro); }
+        const d = [q[0] - p[0], q[1] - p[1]], l = Math.hypot(...d), u = d.map(x => x / l);
+        const ta = azoto.has(a) ? 9 : rientro ? 4 : 0, tb = azoto.has(b) ? 9 : rientro ? 4 : 0;
+        return `M${(p[0] + u[0] * ta).toFixed(1)} ${(p[1] + u[1] * ta).toFixed(1)}L${(q[0] - u[0] * tb).toFixed(1)} ${(q[1] - u[1] * tb).toFixed(1)}`;
+      };
+      return `
+        <svg viewBox="-78 -78 236 152" role="img" aria-label="Formula di struttura: ${nome}">
+          <path d="${lato(0, 1)}${lato(1, 2)}${lato(2, 3)}${lato(3, 4)}${lato(4, 0)}${lato(1, 2, .74)}${lato(4, 0, .74)}"/>
+          <path d="M24.3-7.9 50-23 76-8 76-30"/>
+          <text x="0" y="-21" text-anchor="middle">N</text>
+          <text x="-15" y="25" text-anchor="middle">N</text>
+          ${metileAnello ? '<text class="aggiunto" x="-22" y="25" text-anchor="end">H₃C–</text>' : '<text x="-15" y="39" text-anchor="middle">H</text>'}
+          <text x="76" y="-36" text-anchor="middle">NH₂</text>
+          ${cooh ? '<line class="rimosso" x1="76" y1="-8" x2="98" y2="5"/><text class="rimosso" x="100" y="16">COOH</text>' : ""}
+        </svg>`;
+    }
+
+    function disegnaMolecola({ nome, c5, cooh, acetile, soloAnello, numeri, benzene, oh3, ohBeta, nMetile, chinone, catena, sinistra, sinistraVerde, imidazolo, metileAnello }) {
+      if (imidazolo) return disegnaImidazolo({ nome, cooh, metileAnello });
       if (catena) return disegnaCatena({ nome, sinistra, sinistraVerde, cooh });
       if (benzene) return disegnaFenile({ nome, oh3, ohBeta, cooh, nMetile, chinone });
       const linea = (x1, y1, x2, y2, c = "") =>
