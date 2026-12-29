@@ -353,6 +353,7 @@
         percorso: "triptofano",
         breve: "Componi la tripletta con le quattro basi e scopri come la cellula la legge.",
         invito: "Un passo indietro: il codone del triptofano",
+        continua: "Un passo indietro: il codone del triptofano",
         titolo: "Dal codice genetico al triptofano",
         intro: "Il triptofano è il punto di partenza della serotonina. Ma come fa la cellula a inserirlo in una proteina?",
         fine: "Codone decifrato",
@@ -1996,7 +1997,7 @@
                 ]
               },
               paragrafi: [
-                "I sistemi lavorano sempre insieme: la tabella indica quale prevale. La fosfocreatina è il più rapido ma anche il più piccolo, e a intensità massima si esaurisce in pochi secondi. Per questo nessuno riesce a mantenere la velocità massima a lungo.",
+                "I tempi della tabella sono indicativi: variano da persona a persona, con l'allenamento e con il tipo di sforzo. I sistemi, inoltre, lavorano sempre insieme: la tabella indica soltanto quale prevale. La fosfocreatina è il più rapido ma anche il più piccolo, e a intensità massima si esaurisce in pochi secondi. Per questo nessuno riesce a mantenere la velocità massima a lungo.",
                 "Nel recupero la reazione si inverte: i mitocondri producono ATP e la creatina chinasi lo usa per ricaricare la fosfocreatina. Circa metà della riserva torna in una trentina di secondi, ma per ricaricarla quasi tutta servono alcuni minuti: è il motivo dei recuperi lunghi tra una ripetuta e l'altra negli allenamenti di velocità e di forza.",
                 "Gli integratori di creatina aumentano la riserva dei muscoli, e il vantaggio si vede soprattutto negli sforzi brevi, intensi e ripetuti, come gli sprint degli sport di squadra o le serie in palestra; nella resistenza pura serve molto meno. I vegetariani, che con la dieta ne ricevono poca, partono spesso da riserve più basse e rispondono di più. Nelle prime settimane il peso può salire di uno o due chili, perché il muscolo trattiene più acqua insieme alla creatina."
               ]
@@ -2022,6 +2023,158 @@
             { testo: "Mercimek-Andrews e Salomons, Creatine Deficiency Disorders, GeneReviews (aggiornato nel 2025)", url: "https://pubmed.ncbi.nlm.nih.gov/20301745/" },
             { testo: "Brosnan, da Silva e Brosnan, The metabolic burden of creatine synthesis (2011)", url: "https://pubmed.ncbi.nlm.nih.gov/21387089/" },
             { testo: "Kreider et al., ISSN position stand: safety and efficacy of creatine supplementation (2017)", url: "https://pubmed.ncbi.nlm.nih.gov/28615996/" }
+          ]
+        }
+      },
+      {
+        menu: "Ormoni tiroidei",
+        continua: "Continua con gli ormoni tiroidei",
+        percorso: "tirosina",
+        breve: "Tirosina più iodio: gli ormoni che regolano il metabolismo, costruiti dentro una proteina.",
+        titolo: "Dalla tirosina agli ormoni tiroidei",
+        intro: "Gli ormoni della tiroide regolano il metabolismo di quasi tutte le cellule. Nascono dalla tirosina e dallo iodio, ma con una particolarità: le tirosine non sono libere, fanno parte di una grande proteina.",
+
+        // iodi: atomi di iodio accanto all'–OH; sagoma "t4" = tiroxina, con due anelli
+        molecole: [
+          { nome: "Tirosina", sigla: "Tyr", benzene: true, cooh: true },
+          { nome: "Diiodotirosina", sigla: "DIT · dentro la tireoglobulina", benzene: true, cooh: true, iodi: true },
+          { nome: "Tiroxina", sigla: "T4", sagoma: "t4" }
+        ],
+
+        passaggi: [
+          {
+            nome: "Iodazione",
+            nota: "",
+            enzima: "Tireoperossidasi",
+            siglaEnzima: "TPO",
+            descrizione: "Le cellule della tiroide raccolgono lo iodio dal sangue. Al confine con il follicolo, la tireoperossidasi (TPO) lo rende reattivo usando il suo gruppo eme e l'acqua ossigenata, e lo attacca alle tirosine di una grande proteina, la tireoglobulina. Si formano la monoiodotirosina (MIT) e la diiodotirosina (DIT).",
+            quesito: "In quale punto della tirosina si attacca lo iodio?",
+            cofattore: "eme + H₂O₂",
+            opzioni: [
+              {
+                testo: "Sull'anello, accanto al gruppo –OH",
+                corretta: true,
+                spiegazione: "L'–OH rende più ricchi di elettroni i carboni dell'anello che gli stanno accanto, ed è lì che si lega lo iodio: uno solo dà la MIT, due la DIT. E queste tirosine non sono libere: fanno parte della tireoglobulina. L'ormone si costruisce dentro una proteina."
+              },
+              {
+                testo: "Sul gruppo amminico",
+                spiegazione: "Nella tireoglobulina il gruppo amminico della tirosina è impegnato in un legame peptidico, quindi non è libero. Lo iodio si lega a una parte della molecola che resta disponibile."
+              },
+              {
+                testo: "Sul gruppo carbossilico",
+                spiegazione: "Anche il gruppo carbossilico è impegnato in un legame peptidico, dentro la tireoglobulina. Guarda la catena laterale della tirosina."
+              }
+            ],
+            bonus: {
+              titolo: "Un ormone costruito dentro una proteina",
+              testo: "La tireoglobulina è una proteina enorme, ricca di tirosine, ma solo alcune, in posizioni precise, diventano ormoni. La tiroide la conserva nel follicolo come una riserva pronta all'uso: quando servono ormoni, la cellula la riprende, la digerisce e libera nel sangue la T4 e la T3. Lo iodio, invece, è un elemento raro nel cibo, e per questo la tiroide lo concentra con grande efficienza.",
+              fonte: [
+                { testo: "Citterio, Targovnik e Arvan, Nature Reviews Endocrinology, 2019", url: "https://pubmed.ncbi.nlm.nih.gov/30886364/" },
+                { testo: "Istituto Superiore di Sanità, EpiCentro: Iodio", url: "https://www.epicentro.iss.it/iodio/" }
+              ]
+            }
+          },
+          {
+            nome: "Accoppiamento",
+            nota: "",
+            enzima: "Tireoperossidasi",
+            siglaEnzima: "TPO",
+            descrizione: "La stessa TPO unisce poi due residui di DIT vicini nella tireoglobulina. Si forma la tiroxina (T4), che resta legata alla proteina finché la cellula non la libera.",
+            quesito: "Come nasce la tiroxina da due DIT?",
+            cofattore: "eme + H₂O₂",
+            opzioni: [
+              {
+                testo: "L'anello di una DIT passa sull'–OH dell'altra, legato da un ossigeno",
+                corretta: true,
+                spiegazione: "Si forma un legame etere: due anelli uniti da un atomo di ossigeno. Il resto della DIT che ha ceduto l'anello rimane nella tireoglobulina. La T4 porta quattro iodi, due per anello, da cui il suo «4»; unendo una MIT e una DIT si ottiene invece la T3, con tre iodi."
+              },
+              {
+                testo: "Una DIT riceve altri due atomi di iodio",
+                spiegazione: "Accanto all'–OH di un anello c'è posto solo per due iodi, e la DIT li ha già. La T4 ha quattro iodi perché ha due anelli: da dove arriva il secondo?"
+              },
+              {
+                testo: "Le due DIT si uniscono con un legame peptidico",
+                spiegazione: "Le due DIT sono già unite da legami peptidici, perché fanno parte della stessa proteina. Il nuovo legame unisce gli anelli."
+              }
+            ],
+            bonus: {
+              titolo: "T4 o T3: chi lavora davvero",
+              testo: "La tiroide produce soprattutto T4, ma l'ormone più attivo è la T3. Nei tessuti, enzimi chiamati deiodinasi tolgono uno iodio alla T4 e la trasformano in T3, proprio dove e quando serve. Le deiodinasi contengono selenio, uno degli oligoelementi indispensabili. La levotiroxina, il farmaco più usato quando la tiroide lavora poco, è proprio T4 sintetica: ci pensano poi le deiodinasi.",
+              fonte: { testo: "Arrojo e Drigo et al., Biochimica et Biophysica Acta, 2013", url: "https://pubmed.ncbi.nlm.nih.gov/22967761/" }
+            }
+          },
+          {
+            // Domanda di ragionamento: non aggiunge una reazione allo schema
+            nome: "Ora ragiona",
+            descrizione: "L'ipofisi controlla la tiroide con un ormone, il TSH. Quando gli ormoni tiroidei nel sangue calano, l'ipofisi libera più TSH, che spinge la tiroide a lavorare di più e, a lungo andare, a crescere. Quando gli ormoni salgono, il TSH cala.",
+            quesito: "Perché chi assume troppo poco iodio può sviluppare il gozzo, una tiroide ingrossata?",
+            opzioni: [
+              {
+                testo: "Si formano meno ormoni, l'ipofisi libera più TSH e la tiroide cresce",
+                corretta: true,
+                spiegazione: "Senza iodio la TPO non può costruire gli ormoni. Il loro calo fa salire il TSH, che stimola la tiroide a lavorare di più e a catturare più iodio possibile. Se lo iodio continua a mancare, la stimolazione dura nel tempo e la ghiandola si ingrossa."
+              },
+              {
+                testo: "Al posto dello iodio la tiroide accumula altro materiale che la gonfia",
+                spiegazione: "La tiroide non si gonfia perché si riempie di qualcosa al posto dello iodio. Rileggi che cosa succede al TSH quando gli ormoni calano."
+              },
+              {
+                testo: "Senza iodio la tiroide produce troppi ormoni e si ingrossa per il lavoro",
+                spiegazione: "È il contrario: lo iodio fa parte degli ormoni, quindi senza iodio se ne formano meno. Che cosa fa l'ipofisi in questo caso?"
+              }
+            ],
+            riepilogo: "senza iodio si formano meno ormoni, il TSH sale e stimola la tiroide a crescere: il gozzo",
+            bonus: {
+              titolo: "Poco sale, ma iodato",
+              testo: "Per secoli il gozzo è stato frequente in molte zone d'Italia, soprattutto in montagna, lontano dal mare. Con la legge 55 del 2005 è stato avviato un programma di iodoprofilassi basato sul sale iodato, che contiene 30 mg di iodio per chilo, e oggi l'Italia ha raggiunto un apporto di iodio sufficiente. Il consiglio resta lo stesso: usare poco sale, scegliendolo iodato.",
+              fonte: [
+                { testo: "Istituto Superiore di Sanità, EpiCentro: Iodio", url: "https://www.epicentro.iss.it/iodio/" },
+                { testo: "Zimmermann e Boelaert, Lancet Diabetes & Endocrinology, 2015", url: "https://pubmed.ncbi.nlm.nih.gov/25591468/" }
+              ]
+            }
+          }
+        ],
+
+        recap: {
+          pulsante: "A cosa servono gli ormoni tiroidei?",
+          titolo: "Gli ormoni tiroidei: il regolatore del metabolismo",
+          intro: "Piccole quantità di T3 e T4 bastano a regolare il ritmo di quasi tutte le cellule del corpo, dalla nascita in poi.",
+          sezioni: [
+            {
+              titolo: "Un regolatore che entra nel nucleo",
+              paragrafi: [
+                "A differenza della maggior parte degli ormoni che hai incontrato, la T3 entra nelle cellule e si lega a recettori nel nucleo, che accendono o spengono molti geni. Così aumenta il consumo di energia a riposo, la produzione di calore, la frequenza del cuore e la velocità di molti processi.",
+                "La quantità di ormoni nel sangue resta stabile grazie al circuito tra ipotalamo, ipofisi e tiroide: quando gli ormoni calano il TSH sale, quando salgono il TSH scende."
+              ]
+            },
+            {
+              titolo: "Indispensabili per crescere",
+              paragrafi: [
+                "Gli ormoni tiroidei servono allo sviluppo del cervello e alla crescita, soprattutto prima della nascita e nei primi anni di vita. Per questo la carenza di iodio in gravidanza e nell'infanzia può compromettere lo sviluppo cognitivo.",
+                "In Italia tutti i neonati vengono controllati con un piccolo prelievo dal tallone: tra le malattie che si cercano c'è l'ipotiroidismo congenito, che curato subito permette uno sviluppo normale."
+              ]
+            },
+            {
+              titolo: "Troppo o troppo poco",
+              tabella: {
+                colonne: ["", "Ipotiroidismo (pochi ormoni)", "Ipertiroidismo (troppi ormoni)"],
+                righe: [
+                  ["Metabolismo", "Rallenta: stanchezza, aumento di peso", "Accelera: calo di peso"],
+                  ["Temperatura", "Si sente freddo", "Si sente caldo"],
+                  ["Cuore", "Battito lento", "Battito veloce, palpitazioni"],
+                  ["Altri segni", "Stitichezza, pelle secca", "Tremore fine, debolezza muscolare, diarrea"]
+                ]
+              },
+              paragrafi: [
+                "Entrambe le condizioni sono frequenti e si curano bene: per l'ipotiroidismo si usa la levotiroxina, per l'ipertiroidismo farmaci che frenano la tiroide o altri trattamenti. La diagnosi si fa con gli esami del sangue, misurando il TSH e gli ormoni tiroidei."
+              ]
+            }
+          ],
+          nota: "Queste descrizioni sono semplificate. Le informazioni hanno scopo didattico e non sostituiscono il parere del medico.",
+          fonti: [
+            { testo: "Shahid, Ashraf e Sharma, Physiology, Thyroid Hormone, StatPearls (2026)", url: "https://pubmed.ncbi.nlm.nih.gov/29763182/" },
+            { testo: "Citterio, Targovnik e Arvan, The role of thyroglobulin in thyroid hormonogenesis (2019)", url: "https://pubmed.ncbi.nlm.nih.gov/30886364/" },
+            { testo: "Zimmermann e Boelaert, Iodine deficiency and thyroid disorders (2015)", url: "https://pubmed.ncbi.nlm.nih.gov/25591468/" }
           ]
         }
       }
@@ -2628,6 +2781,64 @@
         titolo: "Creatinina", forme: ["creatinina"], formula: "C₄H₇N₃O",
         testo: "È la forma ad anello della creatina, che si forma da sola, senza enzimi, chiudendo la molecola su se stessa e perdendo acqua. Il corpo non la usa: è un prodotto di scarto."
       },
+      ormoniTiroidei: {
+        titolo: "Ormoni tiroidei (T3 e T4)", forme: ["ormoni tiroidei", "ormone tiroideo"],
+        testo: "Sono gli ormoni prodotti dalla tiroide: la tiroxina (T4) e la triiodotironina (T3). Derivano dalla tirosina e contengono iodio. Regolano il metabolismo, la produzione di calore e lo sviluppo."
+      },
+      tiroxina: {
+        titolo: "Tiroxina (T4)", forme: ["tiroxina", "T4"], formula: "C₁₅H₁₁I₄NO₄",
+        molecola: { nome: "Tiroxina", sagoma: "t4" },
+        testo: "È l'ormone prodotto in maggiore quantità dalla tiroide. Contiene quattro atomi di iodio, da cui il nome T4. Nei tessuti viene trasformata nella T3, più attiva."
+      },
+      t3: {
+        titolo: "Triiodotironina (T3)", forme: ["triiodotironina", "T3"], formula: "C₁₅H₁₂I₃NO₄",
+        testo: "È la forma più attiva degli ormoni tiroidei, con tre atomi di iodio. In parte la produce la tiroide, ma soprattutto si forma nei tessuti a partire dalla T4."
+      },
+      mit: {
+        titolo: "Monoiodotirosina (MIT)", forme: ["monoiodotirosina", "MIT"],
+        testo: "È una tirosina della tireoglobulina che ha ricevuto un atomo di iodio. È uno dei mattoni degli ormoni tiroidei."
+      },
+      dit: {
+        titolo: "Diiodotirosina (DIT)", forme: ["diiodotirosina", "DIT"], formula: "C₉H₉I₂NO₃",
+        molecola: { nome: "Diiodotirosina", benzene: true, cooh: true, iodi: true },
+        testo: "È una tirosina della tireoglobulina che ha ricevuto due atomi di iodio. È il mattone principale degli ormoni tiroidei."
+      },
+      tpo: {
+        titolo: "Tireoperossidasi (TPO)", forme: ["tireoperossidasi", "TPO"],
+        testo: "È l'enzima chiave della produzione degli ormoni tiroidei. Si trova sulla membrana delle cellule della tiroide, rivolta verso il follicolo, e contiene un gruppo eme. Nelle tiroiditi autoimmuni il sistema immunitario produce spesso anticorpi contro di lei."
+      },
+      tireoglobulina: {
+        titolo: "Tireoglobulina", forme: ["tireoglobulina"],
+        testo: "È una grande proteina prodotta dalla tiroide e conservata nei follicoli. È ricca di tirosine e fa da impalcatura e da magazzino per la costruzione degli ormoni tiroidei."
+      },
+      iodio: {
+        titolo: "Iodio", forme: ["iodio", "ioduro"],
+        testo: "È un elemento presente in piccole quantità nel mare, nei pesci, nelle alghe e nel sale iodato. Il corpo lo usa quasi soltanto per produrre gli ormoni tiroidei, e la tiroide lo concentra dal sangue."
+      },
+      tiroide: {
+        titolo: "Tiroide", forme: ["tiroide"],
+        testo: "È una ghiandola a forma di farfalla alla base del collo, davanti alla trachea. È fatta di tante piccole sacche, i follicoli, rivestite da cellule che producono gli ormoni tiroidei."
+      },
+      tsh: {
+        titolo: "TSH (ormone tireostimolante)", forme: ["TSH", "ormone tireostimolante"],
+        testo: "È l'ormone con cui l'ipofisi comanda la tiroide. La sua misura nel sangue è il primo esame per controllare come funziona la tiroide."
+      },
+      gozzo: {
+        titolo: "Gozzo", forme: ["gozzo"],
+        testo: "È l'ingrossamento della tiroide, visibile a volte come un rigonfiamento alla base del collo. Può avere cause diverse."
+      },
+      deiodinasi: {
+        titolo: "Deiodinasi", forme: ["deiodinasi"],
+        testo: "Sono enzimi che tolgono atomi di iodio agli ormoni tiroidei: in questo modo li attivano, trasformando la T4 in T3, oppure li inattivano. Contengono selenio, nella forma di un amminoacido speciale, la selenocisteina."
+      },
+      selenio: {
+        titolo: "Selenio", forme: ["selenio"],
+        testo: "È un oligoelemento indispensabile, presente in pesce, uova, carne e cereali. Fa parte di pochi enzimi molto importanti, tra cui le deiodinasi e alcuni enzimi antiossidanti."
+      },
+      levotiroxina: {
+        titolo: "Levotiroxina", forme: ["levotiroxina"],
+        testo: "È la tiroxina prodotta in laboratorio, identica a quella del corpo. È il farmaco usato quando la tiroide produce pochi ormoni."
+      },
       tirosinasi: {
         titolo: "Tirosinasi", forme: ["tirosinasi"],
         testo: "È l'enzima chiave della produzione di melanina. Lavora nei melanosomi dei melanociti e trasforma la tirosina in dopachinone con due reazioni di fila. Non va confusa con la tirosina idrossilasi: il nome è simile, ma enzima, gene e cellule sono diversi."
@@ -2793,7 +3004,7 @@
       {
         nome: "Eme", sottotitolo: "il ferro dentro un anello",
         come: "Il ferro dell'eme può legare l'ossigeno oppure passare da Fe²⁺ a Fe³⁺ e trasportare elettroni. Per questo lo stesso gruppo serve a enzimi molto diversi, oltre che all'emoglobina.",
-        reazioni: [["TDO", "triptofano → chinurenina", 9], ["NOS", "arginina → ossido nitrico (con la BH4)", 8], ["Citocromo b561", "rigenera la vitamina C nelle vescicole", 4]]
+        reazioni: [["TDO", "triptofano → chinurenina", 9], ["NOS", "arginina → ossido nitrico (con la BH4)", 8], ["Citocromo b561", "rigenera la vitamina C nelle vescicole", 4], ["TPO", "con l'acqua ossigenata: iodio sulla tirosina e unione di due DIT", 12]]
       },
       {
         nome: "Altri aiutanti", sottotitolo: "un solo enzima ciascuno",
@@ -2908,7 +3119,7 @@
     const NUMERI = [[1, 70, 34], [2, 82, 5], [3, 60, -32], [4, 0, -37], [5, -36, -13], [6, -36, 24], [7, 0, 47]];
 
     // Molecole con l'anello benzenico (tirosina, L-DOPA, dopamina), nello stesso stile dell'indolo
-    function disegnaFenile({ nome, oh3, ohBeta, cooh, nMetile, chinone }) {
+    function disegnaFenile({ nome, oh3, ohBeta, cooh, nMetile, chinone, iodi }) {
       const v = [[30, 0], [15, 26], [-15, 26], [-30, 0], [-15, -26], [15, -26]];
       const interno = (a, b) => {   // doppi legami, disegnati dentro l'anello
         const p = v[a].map(x => x * .78), q = v[b].map(x => x * .78);
@@ -2924,6 +3135,7 @@
             ? '<path class="aggiunto" d="M-30-2.4H-47M-30 2.4H-47M-17.1-27.2-25.6-41.9M-12.9-24.8-21.4-39.5"/><text class="aggiunto" x="-54" y="5" text-anchor="middle">O</text><text class="aggiunto" x="-27" y="-46" text-anchor="middle">O</text>'
             : '<text x="-52" y="5" text-anchor="end">HO</text>'}
           ${oh3 ? '<line class="aggiunto" x1="-15" y1="-26" x2="-26" y2="-45"/><text class="aggiunto" x="-28" y="-47" text-anchor="end">HO</text>' : ""}
+          ${iodi ? '<path class="aggiunto" d="M-15-26-24-42 M-15 26-24 42"/><text class="aggiunto" x="-27" y="-46" text-anchor="middle">I</text><text class="aggiunto" x="-27" y="57" text-anchor="middle">I</text>' : ""}
           ${ohBeta ? '<line class="aggiunto" x1="56" y1="-15" x2="56" y2="7"/><text class="aggiunto" x="56" y="23" text-anchor="middle">OH</text>' : ""}
           ${cooh ? '<line class="rimosso" x1="82" y1="0" x2="103" y2="13"/><text class="rimosso" x="105" y="24">COOH</text>' : ""}
         </svg>`;
@@ -3013,7 +3225,19 @@
           ${metile ? `<path${verde} d="M-28-2V12"/><text${verde} x="-28" y="28" text-anchor="middle">CH₃</text>` : '<text x="-28" y="11" text-anchor="middle">H</text>'}
           <text x="20" y="-4">COOH</text></g>`;
       };
+      // Un anello benzenico spostato di dx, con due iodi accanto al carbonio di sinistra
+      const anello = dx => {
+        const w = v.map(([x, y]) => [x + dx, y]);
+        const dentro = (a, b) => interno(v[a], v[b]).replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, x, y) => `${+x + dx} ${y}`);
+        return `<path d="M${w.map(p => p.join(" ")).join("L")}Z ${dentro(0, 1)}${dentro(2, 3)}${dentro(4, 5)}"/>
+          <path d="M${dx - 15}-26 ${dx - 24}-42 M${dx - 15} 26 ${dx - 24} 42"/>
+          <text x="${dx - 27}" y="-46" text-anchor="middle">I</text><text x="${dx - 27}" y="57" text-anchor="middle">I</text>`;
+      };
       const corpi = {
+        t4: `${anello(0)}${anello(-120)}
+          <path d="M30 0 56-15 82 0 82-24 M82 0 103 13 M-150 0H-169"/>
+          <path class="aggiunto" d="M-30 0H-48 M-62 0H-90"/><text class="aggiunto" x="-55" y="5" text-anchor="middle">O</text>
+          <text x="82" y="-30" text-anchor="middle">NH₂</text><text x="105" y="24">COOH</text><text x="-172" y="5" text-anchor="end">HO</text>`,
         chinurenina: `<g transform="translate(-22 8)">${benzene}
           <path${verde} d="M15-26 26-45"/><text${verde} x="31" y="-49" text-anchor="end">H₂N</text>
           <path d="M30 0 56-15 82 0 108-15 108-37 M108-15 130-2"/>
@@ -3037,15 +3261,16 @@
           <text x="0" y="29" text-anchor="middle">N</text><text x="0" y="43" text-anchor="middle">H</text>
           <text x="-46" y="21" text-anchor="end">CH₂NH₂</text><text x="-24" y="-45" text-anchor="end">CH₂COOH</text><text x="22" y="-45">CH₂CH₂COOH</text></g>`
       };
-      return `<svg viewBox="-78 -91 236 152" role="img" aria-label="Formula di struttura: ${nome}">${corpi[sagoma]}</svg>`;
+      const area = { t4: "-212 -66 372 136" }[sagoma] || "-78 -91 236 152";
+      return `<svg viewBox="${area}" role="img" aria-label="Formula di struttura: ${nome}">${corpi[sagoma]}</svg>`;
     }
 
-    function disegnaMolecola({ nome, c5, cooh, acetile, soloAnello, numeri, benzene, oh3, ohBeta, nMetile, chinone, catena, sinistra, sinistraVerde, imidazolo, metileAnello, guanidina, ossidoNitrico, sagoma, con }) {
+    function disegnaMolecola({ nome, c5, cooh, acetile, soloAnello, numeri, benzene, oh3, ohBeta, nMetile, chinone, catena, sinistra, sinistraVerde, imidazolo, metileAnello, guanidina, ossidoNitrico, sagoma, con, iodi }) {
       if (sagoma) return disegnaSagoma({ nome, sagoma, con });
       if (guanidina) return disegnaGuanidina({ nome, guanidina, ossidoNitrico });
       if (imidazolo) return disegnaImidazolo({ nome, cooh, metileAnello });
       if (catena) return disegnaCatena({ nome, sinistra, sinistraVerde, cooh });
-      if (benzene) return disegnaFenile({ nome, oh3, ohBeta, cooh, nMetile, chinone });
+      if (benzene) return disegnaFenile({ nome, oh3, ohBeta, cooh, nMetile, chinone, iodi });
       const linea = (x1, y1, x2, y2, c = "") =>
         `<line class="${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
       return `
@@ -3670,7 +3895,8 @@
     }
 
     // Cambiando percorso si usa l'invito della tappa ("Inizia il percorso…")
-    const invitoA = prossima => (prossima.percorso !== via.percorso && prossima.invito) || `Continua con la ${prossima.menu.toLowerCase()}`;
+    // "continua": testo da usare dentro lo stesso percorso, quando "Continua con la …" non va bene
+    const invitoA = prossima => (prossima.percorso !== via.percorso && prossima.invito) || prossima.continua || `Continua con la ${prossima.menu.toLowerCase()}`;
 
     // Mostra una sola schermata: "inizio", "domanda", "finale" o "recap"
     function mostraSchermata(nome) {
