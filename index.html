@@ -186,7 +186,7 @@
     const PERCORSI = [
       { chiave: "triptofano", etichetta: "Triptofano", nome: "Percorso del triptofano", breve: "Dal codice genetico alla serotonina, alla melatonina e alla niacina." },
       { chiave: "tirosina", etichetta: "Tirosina", nome: "Percorso della tirosina", breve: "Dalla fenilalanina a dopamina, adrenalina, melanina e ormoni tiroidei." },
-      { chiave: "glutammato", etichetta: "Glutammato", nome: "Percorso del glutammato", breve: "L'acceleratore e il freno del cervello: dal glutammato al GABA." },
+      { chiave: "glutammato", etichetta: "Glutammato", nome: "Percorso del glutammato", breve: "Dal glutammato al GABA, il freno del cervello, e al glutatione, la difesa delle cellule." },
       { chiave: "istidina", etichetta: "Istidina", nome: "Percorso dell'istidina", breve: "Dall'istidina all'istamina, la molecola delle allergie." },
       { chiave: "arginina", etichetta: "Arginina", nome: "Percorso dell'arginina", breve: "Dall'arginina all'ossido nitrico, un gas che fa da messaggero." },
       { chiave: "glicina", etichetta: "Glicina", nome: "Percorso della glicina", breve: "Dalla glicina all'eme del sangue e alla creatina dei muscoli." }
@@ -2332,6 +2332,141 @@
             { testo: "van Wegberg et al., The complete European guidelines on phenylketonuria (2017)", url: "https://pubmed.ncbi.nlm.nih.gov/29025426/" }
           ]
         }
+      },
+      {
+        menu: "Glutatione",
+        percorso: "glutammato",
+        continua: "Continua con il glutatione",
+        breve: "Tre amminoacidi e un legame insolito: la difesa delle cellule contro l'ossidazione.",
+        titolo: "Dal glutammato al glutatione",
+        intro: "Il glutatione è formato da tre amminoacidi: glutammato, cisteina e glicina. È la piccola molecola con un gruppo –SH più abbondante nelle cellule, e le protegge dall'ossidazione e dalle sostanze tossiche. Si costruisce in due reazioni, nel citoplasma.",
+
+        // sagoma gluCys e gsh: il glutammato è a destra, la parte aggiunta è verde
+        molecole: [
+          { nome: "Glutammato", sigla: "Glu", catena: true, sinistra: "acido", coohNero: true },
+          { nome: "γ-Glutamilcisteina", sigla: "γ-Glu-Cys", sagoma: "gluCys" },
+          { nome: "Glutatione", sigla: "GSH", sagoma: "gsh" }
+        ],
+
+        passaggi: [
+          {
+            nome: "Unione con la cisteina",
+            nota: "fase limitante",
+            enzima: "Glutammato-cisteina ligasi",
+            siglaEnzima: "GCL",
+            descrizione: "La glutammato-cisteina ligasi (GCL) unisce il glutammato alla cisteina. È la reazione più lenta, quella che regola quanto glutatione si forma. Ma il legame che crea non è un normale legame peptidico.",
+            quesito: "Quale gruppo del glutammato si lega all'azoto della cisteina?",
+            cofattore: "ATP",
+            opzioni: [
+              {
+                testo: "Il carbossile in fondo alla catena laterale",
+                corretta: true,
+                spiegazione: "Nelle proteine il glutammato si lega con il carbossile vicino al gruppo amminico, il carbossile α. La GCL usa invece quello in fondo alla catena laterale, sul carbonio γ: per questo si parla di legame γ-glutamilico, e la molecola si chiama γ-glutamilcisteina. La maggior parte delle peptidasi, gli enzimi che tagliano le proteine, non riconosce questo legame. L'energia per formarlo viene da un ATP."
+              },
+              {
+                testo: "Il carbossile α, come nelle proteine",
+                spiegazione: "È quello che succede nelle proteine, sul ribosoma. Qui invece lavora un enzima da solo, e sceglie un altro carbossile. Guarda la catena laterale del glutammato."
+              },
+              {
+                testo: "Il gruppo amminico del glutammato",
+                spiegazione: "Anche l'azoto della cisteina è un gruppo amminico: due gruppi amminici non formano un legame ammidico. Serve un carbossile, ma quale dei due?"
+              }
+            ],
+            bonus: {
+              titolo: "Il pezzo che decide",
+              testo: "Delle tre materie prime, quella che più spesso fa la differenza è la cisteina: la sua disponibilità, insieme all'attività della GCL, decide quanto glutatione si forma. E quando il glutatione abbonda, frena la GCL stessa: è un controllo a retroazione, come quello delle catecolamine sulla tirosina idrossilasi.",
+              fonte: { testo: "Lu, Glutathione synthesis, Biochimica et Biophysica Acta, 2013", url: "https://pubmed.ncbi.nlm.nih.gov/22995213/" }
+            }
+          },
+          {
+            nome: "Unione con la glicina",
+            nota: "",
+            enzima: "Glutatione sintetasi",
+            siglaEnzima: "GS",
+            descrizione: "La glutatione sintetasi (GS) aggiunge la glicina al carbossile della cisteina, questa volta con un normale legame peptidico. Nasce il glutatione, in sigla GSH: la «SH» ricorda il gruppo della cisteina che gli permette di lavorare.",
+            quesito: "Da dove viene l'energia per formare il nuovo legame?",
+            cofattore: "ATP",
+            opzioni: [
+              {
+                testo: "Dall'ATP",
+                corretta: true,
+                spiegazione: "Unire due amminoacidi costa energia: la GS, come la GCL, scinde un ATP in ADP e fosfato. Ogni molecola di glutatione costa quindi due ATP."
+              },
+              {
+                testo: "Dal NADH",
+                spiegazione: "Il NADH trasporta elettroni nelle ossidoriduzioni, ma qui nessuna molecola si ossida o si riduce: si forma un legame che richiede energia. Ricorda come la GCL ha pagato il primo legame."
+              },
+              {
+                testo: "Dalla SAM",
+                spiegazione: "La SAM dona gruppi metile, ma qui si aggiunge un amminoacido intero. Ricorda come la GCL ha pagato il primo legame."
+              }
+            ],
+            bonus: {
+              titolo: "Come lavora il glutatione",
+              testo: "Il gruppo –SH della cisteina cede elettroni alle molecole ossidanti, come l'acqua ossigenata, e le rende innocue, spesso con l'aiuto della glutatione perossidasi, un enzima che contiene selenio. Due glutationi ossidati si uniscono con un ponte tra i loro zolfi e formano il GSSG. Poi la glutatione reduttasi, usando il NADPH, li riporta alla forma attiva: il glutatione si ricarica e torna a lavorare.",
+              fonte: { testo: "Forman, Zhang e Rinna, Molecular Aspects of Medicine, 2009", url: "https://pubmed.ncbi.nlm.nih.gov/18796312/" }
+            }
+          },
+          {
+            // Domanda di ragionamento: non aggiunge una reazione allo schema
+            nome: "Ora ragiona",
+            descrizione: "Nel fegato una piccola parte del paracetamolo diventa una molecola molto reattiva, il NAPQI. Di solito il glutatione si lega subito al NAPQI e lo rende innocuo. In un sovradosaggio però il NAPQI si forma in grande quantità, il glutatione del fegato si esaurisce e il NAPQI attacca le proteine delle cellule. L'antidoto, da dare il prima possibile, è la N-acetilcisteina.",
+            quesito: "Perché la N-acetilcisteina funziona?",
+            opzioni: [
+              {
+                testo: "Fornisce cisteina, e il fegato può ricostruire il glutatione",
+                corretta: true,
+                spiegazione: "La N-acetilcisteina porta al fegato la cisteina, il componente che decide quanto glutatione si forma: la GCL e la GS possono così rifornire le scorte. In parte, inoltre, si lega direttamente al NAPQI. È molto efficace se viene data entro 8 ore."
+              },
+              {
+                testo: "Impedisce che il paracetamolo venga assorbito nell'intestino",
+                spiegazione: "Per questo, nelle prime ore, si può usare il carbone attivo. La N-acetilcisteina lavora invece nel fegato: guarda il suo nome, che cosa contiene?"
+              },
+              {
+                testo: "Distrugge il paracetamolo nel sangue",
+                spiegazione: "Il problema non è il paracetamolo in sé, ma il NAPQI, e la difesa naturale contro il NAPQI è il glutatione. Che cosa serve al fegato per produrne altro?"
+              }
+            ],
+            riepilogo: "la N-acetilcisteina fornisce cisteina: il fegato ricostruisce il glutatione che neutralizza il NAPQI del paracetamolo",
+            bonus: {
+              titolo: "Attenzione ai doppioni",
+              testo: "Alle dosi indicate, il glutatione del fegato basta a neutralizzare il NAPQI. Il paracetamolo però si trova in molti prodotti diversi, da solo o insieme ad altri farmaci, per esempio in quelli contro raffreddore e influenza: prendendone due insieme si può superare la dose senza accorgersene. Per questo conviene leggere il foglietto illustrativo e chiedere al farmacista.",
+              fonte: [
+                { testo: "Schaffer, Murray e Khazaeni, Acetaminophen Toxicity, StatPearls (2026)", url: "https://pubmed.ncbi.nlm.nih.gov/28722946/" },
+                { testo: "Ershad, Naji e Patel, N-Acetylcysteine, StatPearls (2024)", url: "https://pubmed.ncbi.nlm.nih.gov/30725868/" },
+                { testo: "Heard, Acetylcysteine for acetaminophen poisoning, NEJM, 2008", url: "https://pubmed.ncbi.nlm.nih.gov/18635433/" }
+              ]
+            }
+          }
+        ],
+
+        recap: {
+          pulsante: "A cosa serve il glutatione?",
+          titolo: "Il glutatione: la difesa delle cellule",
+          intro: "Una piccola molecola presente in tutti i tessuti, che neutralizza ossidanti e sostanze tossiche e si ricarica di continuo.",
+          sezioni: [
+            {
+              titolo: "Le fave e i globuli rossi",
+              paragrafi: [
+                "Per ricaricare il glutatione serve il NADPH. Nei globuli rossi, che non hanno mitocondri, il NADPH viene soprattutto dall'enzima glucosio-6-fosfato deidrogenasi (G6PD).",
+                "Il deficit di G6PD è uno dei difetti enzimatici ereditari più comuni: riguarda circa 500 milioni di persone, che per lo più stanno bene tutta la vita. Se però mangiano fave o assumono alcuni farmaci, le sostanze ossidanti consumano il glutatione, che non si ricarica abbastanza, e molti globuli rossi si rompono: è il favismo.",
+                "Il deficit è frequente dove in passato c'era la malaria, perché in parte protegge da questa malattia. In Italia è diffuso soprattutto in Sardegna."
+              ]
+            },
+            {
+              titolo: "Un aiuto per eliminare le sostanze estranee",
+              paragrafi: [
+                "Il glutatione non lavora solo contro gli ossidanti. Molte sostanze estranee e reattive, come il NAPQI del paracetamolo, vengono legate al glutatione da enzimi chiamati glutatione S-transferasi. Il prodotto è meno reattivo e più solubile in acqua, e dopo altre trasformazioni viene eliminato con le urine o con la bile."
+              ]
+            }
+          ],
+          nota: "Queste descrizioni sono semplificate. Le informazioni hanno scopo didattico e non sostituiscono il parere del medico.",
+          fonti: [
+            { testo: "Forman, Zhang e Rinna, Glutathione: overview of its protective roles, measurement, and biosynthesis (2009)", url: "https://pubmed.ncbi.nlm.nih.gov/18796312/" },
+            { testo: "Luzzatto, Ally e Notaro, Glucose-6-phosphate dehydrogenase deficiency, Blood (2020)", url: "https://pubmed.ncbi.nlm.nih.gov/32702756/" },
+            { testo: "Mak e Shah, Glucose-6-Phosphate Dehydrogenase Deficiency, StatPearls (2025)", url: "https://pubmed.ncbi.nlm.nih.gov/29262208/" }
+          ]
+        }
       }
     ];
 
@@ -2857,8 +2992,8 @@
         testo: "È un anello benzenico con tre gruppi vicini: un carbossile, un gruppo amminico e un –OH. Un enzima apre il suo anello e la molecola si richiude in un anello con l'azoto, l'acido chinolinico, da cui nasce il NAD⁺."
       },
       nad: {
-        titolo: "NAD⁺ (nicotinammide adenina dinucleotide)", forme: ["NAD⁺", "NADH", "NADP⁺", "nicotinammide adenina dinucleotide"],
-        testo: "È il coenzima che trasporta elettroni nelle ossidoriduzioni: nella forma NAD⁺ li accetta, nella forma NADH li cede. La sua parte reattiva viene dalla niacina."
+        titolo: "NAD⁺ (nicotinammide adenina dinucleotide)", forme: ["NAD⁺", "NADH", "NADP⁺", "NADPH", "nicotinammide adenina dinucleotide"],
+        testo: "È il coenzima che trasporta elettroni nelle ossidoriduzioni: nella forma NAD⁺ li accetta, nella forma NADH li cede. La sua parte reattiva viene dalla niacina. Con un fosfato in più diventa NADP⁺ e NADPH, che servono soprattutto nelle sintesi e nelle difese contro l'ossidazione."
       },
       niacina: {
         titolo: "Niacina (vitamina B3)", forme: ["niacina", "vitamina B3", "acido nicotinico"], formula: "C₆H₅NO₂",
@@ -3044,6 +3179,46 @@
         titolo: "Melanosomi", forme: ["melanosomi"],
         testo: "Sono i piccoli organelli dei melanociti in cui si forma la melanina. Una volta pieni di pigmento, passano alle cellule vicine della pelle."
       },
+      glutatione: {
+        titolo: "Glutatione (GSH)", forme: ["glutatione", "GSH"],
+        testo: "È una piccola molecola formata da tre amminoacidi: glutammato, cisteina e glicina. Si trova in tutti i tessuti e protegge le cellule dall'ossidazione e dalle sostanze tossiche."
+      },
+      gluCys: {
+        titolo: "γ-Glutamilcisteina", forme: ["γ-glutamilcisteina"],
+        testo: "È la molecola intermedia della sintesi del glutatione, formata da glutammato e cisteina. Per diventare glutatione le manca ancora la glicina."
+      },
+      gcl: {
+        titolo: "Glutammato-cisteina ligasi (GCL)", forme: ["glutammato-cisteina ligasi", "GCL"],
+        testo: "È l'enzima del primo passaggio della sintesi del glutatione. È formato da due parti: una che lavora e una che ne regola l'attività. Il nome «ligasi» indica un enzima che unisce due molecole."
+      },
+      gs: {
+        titolo: "Glutatione sintetasi (GS)", forme: ["glutatione sintetasi", "GS"],
+        testo: "È l'enzima del secondo passaggio della sintesi del glutatione: completa la molecola aggiungendo la glicina."
+      },
+      gssg: {
+        titolo: "Glutatione ossidato (GSSG)", forme: ["GSSG", "glutatione ossidato"],
+        testo: "Sono due molecole di glutatione unite da un ponte tra i loro atomi di zolfo. Si forma quando il glutatione ha ceduto i suoi elettroni."
+      },
+      paracetamolo: {
+        titolo: "Paracetamolo", forme: ["paracetamolo"],
+        testo: "È un farmaco contro il dolore e la febbre, tra i più usati al mondo. Negli Stati Uniti si chiama acetaminofene."
+      },
+      napqi: {
+        titolo: "NAPQI", forme: ["NAPQI"],
+        testo: "È la sigla di N-acetil-p-benzochinoneimmina, la molecola reattiva che si forma nel fegato da una piccola parte del paracetamolo. Reagisce facilmente con i gruppi –SH."
+      },
+      nac: {
+        titolo: "N-acetilcisteina (NAC)", forme: ["N-acetilcisteina"],
+        testo: "È la cisteina con un gruppo acetile sul suo azoto. Come farmaco si usa, per esempio, per rendere più fluido il catarro."
+      },
+      g6pd: {
+        titolo: "Glucosio-6-fosfato deidrogenasi (G6PD)", forme: ["glucosio-6-fosfato deidrogenasi", "G6PD"],
+        testo: "È l'enzima che avvia la via dei pentoso fosfati, in cui il glucosio produce NADPH. Il suo gene si trova sul cromosoma X."
+      },
+      favismo: {
+        titolo: "Favismo", forme: ["favismo"],
+        testo: "È la rottura improvvisa di molti globuli rossi (anemia emolitica acuta) che può colpire chi ha il deficit di G6PD dopo aver mangiato fave."
+      },
       cisteina: {
         titolo: "Cisteina", forme: ["cisteina"], formula: "C₃H₇NO₂S",
         testo: "È un amminoacido che contiene un gruppo tiolico (–SH). Il suo zolfo reagisce facilmente con altre molecole: nelle proteine forma ponti disolfuro, nei melanociti si lega al dopachinone e porta alla feomelanina."
@@ -3184,8 +3359,8 @@
       },
       {
         nome: "Altri aiutanti", sottotitolo: "un solo enzima ciascuno",
-        come: "Alcune reazioni del gioco usano cofattori o cosubstrati che compaiono una volta sola: l'acetil-CoA cede un acetile, lo zinco tiene in posizione due molecole di ALA, l'acqua rompe il legame dell'ammide.",
-        reazioni: [["AANAT", "acetil-CoA: serotonina → N-acetilserotonina", 2], ["ALAD", "zinco: 2 ALA → porfobilinogeno", 10], ["Glutaminasi", "acqua: glutammina → glutammato", 6], ["AGAT", "nessun cofattore: arginina + glicina → guanidinoacetato", 11]]
+        come: "Alcune reazioni del gioco usano cofattori o cosubstrati che compaiono una volta sola: l'acetil-CoA cede un acetile, lo zinco tiene in posizione due molecole di ALA, l'acqua rompe il legame dell'ammide, l'ATP paga i due legami del glutatione.",
+        reazioni: [["AANAT", "acetil-CoA: serotonina → N-acetilserotonina", 2], ["ALAD", "zinco: 2 ALA → porfobilinogeno", 10], ["Glutaminasi", "acqua: glutammina → glutammato", 6], ["AGAT", "nessun cofattore: arginina + glicina → guanidinoacetato", 11], ["GCL e GS", "ATP: glutammato + cisteina + glicina → glutatione", 14]]
       }
     ];
 
@@ -3321,7 +3496,7 @@
 
     // Catene senza anelli (glutammina, glutammato, GABA): il primo carbonio a sinistra
     // porta un C=O e un –OH (acido) o un –NH₂ (ammide); a destra il carbonio con l'NH₂
-    function disegnaCatena({ nome, sinistra, sinistraVerde, cooh }) {
+    function disegnaCatena({ nome, sinistra, sinistraVerde, cooh, coohNero }) {
       const classe = sinistraVerde ? ' class="aggiunto"' : "";
       return `
         <svg viewBox="-104 -92 236 152" role="img" aria-label="Formula di struttura: ${nome}">
@@ -3330,7 +3505,8 @@
           <text x="-40" y="-28" text-anchor="middle">O</text>
           <text${classe} x="-60" y="19" text-anchor="end">${sinistra === "ammide" ? "H₂N" : "HO"}</text>
           <text x="38" y="-45" text-anchor="middle">NH₂</text>
-          ${cooh ? '<line class="rimosso" x1="38" y1="-15" x2="60" y2="-2"/><text class="rimosso" x="62" y="9">COOH</text>' : ""}
+          ${coohNero ? '<line x1="38" y1="-15" x2="60" y2="-2"/><text x="62" y="9">COOH</text>'
+            : cooh ? '<line class="rimosso" x1="38" y1="-15" x2="60" y2="-2"/><text class="rimosso" x="62" y="9">COOH</text>' : ""}
         </svg>`;
     }
 
@@ -3411,7 +3587,24 @@
           <path d="M${dx - 15}-26 ${dx - 24}-42 M${dx - 15} 26 ${dx - 24} 42"/>
           <text x="${dx - 27}" y="-46" text-anchor="middle">I</text><text x="${dx - 27}" y="57" text-anchor="middle">I</text>`;
       };
+      // Glutammato legato con il carbossile γ all'azoto della cisteina; glicina = glicina aggiunta (verde)
+      const glutammile = (cisteinaVerde, glicina) => {
+        const c = cisteinaVerde ? verde : "", g = glicina ? verde : "";
+        return `<path d="M-40 0-14-15 12 0 38-15 38-39 M38-15 60-2"/>${doppio(-40, 0, -40, -22)}
+          <text x="-40" y="-28" text-anchor="middle">O</text><text x="38" y="-45" text-anchor="middle">NH₂</text><text x="62" y="9">COOH</text>
+          <path${c} d="M-40 0-59 11 M-73 11-92 0 M-92 0V-30L-110-40.5"/>
+          <text${c} x="-66" y="20" text-anchor="middle">N</text><text${c} x="-66" y="34" text-anchor="middle">H</text>
+          <text${c} x="-112" y="-36" text-anchor="end">HS</text>
+          ${glicina
+            ? `<path d="M-92 0-118 15"/>${doppio(-118, 15, -118, 37)}<text x="-118" y="51" text-anchor="middle">O</text>
+              <path${g} d="M-118 15-137 4 M-151 4-170 15-190 3.5"/>
+              <text${g} x="-144" y="5" text-anchor="middle">N</text><text${g} x="-144" y="-10" text-anchor="middle">H</text>
+              <text${g} x="-192" y="8" text-anchor="end">HOOC</text>`
+            : `<path${c} d="M-92 0-112 11.5"/><text${c} x="-114" y="21" text-anchor="end">HOOC</text>`}`;
+      };
       const corpi = {
+        gluCys: glutammile(true, false),
+        gsh: glutammile(false, true),
         t4: `${anello(0)}${anello(-120)}
           <path d="M30 0 56-15 82 0 82-24 M82 0 103 13 M-150 0H-169"/>
           <path class="aggiunto" d="M-30 0H-48 M-62 0H-90"/><text class="aggiunto" x="-55" y="5" text-anchor="middle">O</text>
@@ -3439,15 +3632,16 @@
           <text x="0" y="29" text-anchor="middle">N</text><text x="0" y="43" text-anchor="middle">H</text>
           <text x="-46" y="21" text-anchor="end">CH₂NH₂</text><text x="-24" y="-45" text-anchor="end">CH₂COOH</text><text x="22" y="-45">CH₂CH₂COOH</text></g>`
       };
-      const area = { t4: "-212 -66 372 136" }[sagoma] || "-78 -91 236 152";
-      return `<svg viewBox="${area}" role="img" aria-label="Formula di struttura: ${nome}">${corpi[sagoma]}</svg>`;
+      const area = { t4: "-212 -66 372 136", gluCys: "-162 -66 266 126", gsh: "-236 -66 340 126" }[sagoma] || "-78 -91 236 152";
+      const [, , w, hh] = area.split(" ").map(Number), larga = w / hh > 1.8;
+      return `<svg viewBox="${area}"${larga ? ` class="larga" style="aspect-ratio: ${w} / ${hh}"` : ""} role="img" aria-label="Formula di struttura: ${nome}">${corpi[sagoma]}</svg>`;
     }
 
-    function disegnaMolecola({ nome, c5, cooh, acetile, soloAnello, numeri, benzene, oh3, ohBeta, nMetile, chinone, catena, sinistra, sinistraVerde, imidazolo, metileAnello, guanidina, ossidoNitrico, sagoma, con, iodi, senzaOH, ohVerde }) {
+    function disegnaMolecola({ nome, c5, cooh, acetile, soloAnello, numeri, benzene, oh3, ohBeta, nMetile, chinone, catena, sinistra, sinistraVerde, imidazolo, metileAnello, guanidina, ossidoNitrico, sagoma, con, iodi, senzaOH, ohVerde, coohNero }) {
       if (sagoma) return disegnaSagoma({ nome, sagoma, con });
       if (guanidina) return disegnaGuanidina({ nome, guanidina, ossidoNitrico });
       if (imidazolo) return disegnaImidazolo({ nome, cooh, metileAnello });
-      if (catena) return disegnaCatena({ nome, sinistra, sinistraVerde, cooh });
+      if (catena) return disegnaCatena({ nome, sinistra, sinistraVerde, cooh, coohNero });
       if (benzene) return disegnaFenile({ nome, oh3, ohBeta, cooh, nMetile, chinone, iodi, senzaOH, ohVerde });
       const linea = (x1, y1, x2, y2, c = "") =>
         `<line class="${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;

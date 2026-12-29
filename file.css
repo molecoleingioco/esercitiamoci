@@ -264,6 +264,9 @@ button:focus-visible { outline: 3px solid var(--accento); outline-offset: 3px; }
 .molecola strong { font-size: 1.125rem; }
 .molecola > span:last-child { color: var(--testo-tenue); font-size: .9375rem; }
 .molecola svg { width: 100%; max-width: 17rem; aspect-ratio: 248 / 160; }
+/* Molecole lunghe: più spazio nella riga, stesse dimensioni dei caratteri */
+.molecola:has(svg.larga) { flex-grow: 1.5; }
+.molecola svg.larga { max-width: 24rem; }
 .ignota {
   display: grid;
   place-items: center;
@@ -600,6 +603,7 @@ button.sbagliata { animation: scuoti .35s ease-out; }
   /* La via scorre di lato, così la domanda resta vicina */
   .via { overflow-x: auto; margin-inline: -1.25rem; padding-inline: 1.25rem; padding-bottom: .5rem; scrollbar-width: thin; scrollbar-color: var(--bordo) transparent; }
   .molecola { flex: 0 0 10.5rem; }
+  .molecola:has(svg.larga) { flex-basis: 15rem; }
   .molecola strong { font-size: 1rem; }
   .ignota { width: 5rem; margin-block: .875rem; font-size: 2rem; }
   .reazione { flex-basis: 6.5rem; font-size: .9375rem; }
