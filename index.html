@@ -663,9 +663,9 @@
               }
             ],
             bonus: {
-              titolo: "Una catena di messaggeri",
-              testo: "La dopamina non è un punto d'arrivo. Nei neuroni del sistema nervoso simpatico e nella parte interna del surrene, un altro enzima, la dopamina β-idrossilasi, la trasforma in noradrenalina con l'aiuto della vitamina C e del rame. Nel surrene, poi, la noradrenalina riceve un gruppo metile dalla SAM e diventa adrenalina, l'ormone delle situazioni di allarme.",
-              fonte: { testo: "Daubner et al., Archives of Biochemistry and Biophysics, 2011", url: "https://pubmed.ncbi.nlm.nih.gov/21176768/" }
+              titolo: "Una molecola scoperta nelle fave",
+              testo: "La L-DOPA fu isolata per la prima volta tra il 1910 e il 1913, dalle piantine di fava. Per decenni rimase una curiosità della chimica delle piante: solo nel 1938 si scoprì l'enzima che la trasforma in dopamina, e nel 1961 arrivarono i primi risultati sorprendenti nei malati di Parkinson. Le fave torneranno nel gioco, con il glutatione, per tutt'altra storia.",
+              fonte: { testo: "Hornykiewicz, A brief history of levodopa, Journal of Neurology, 2010", url: "https://pubmed.ncbi.nlm.nih.gov/21080185/" }
             }
           },
           {
@@ -673,22 +673,22 @@
             nota: "",
             enzima: "Decarbossilasi degli amminoacidi aromatici",
             siglaEnzima: "AADC",
-            descrizione: "La L-DOPA perde il gruppo carbossilico, che si libera come CO₂, e diventa dopamina. L'enzima lo hai già incontrato: è la stessa decarbossilasi degli L-amminoacidi aromatici (AADC) che forma la serotonina.",
-            quesito: "Quale cofattore serve alla AADC?",
+            descrizione: "La L-DOPA perde il gruppo carbossilico, che si libera come CO₂, e diventa dopamina. L'enzima è la decarbossilasi degli L-amminoacidi aromatici (AADC), e lo hai già incontrato.",
+            quesito: "Quale altra molecola del gioco forma la AADC?",
             cofattore: "PLP (vit. B6)",
             opzioni: [
               {
-                testo: "Piridossalfosfato (PLP), dalla vitamina B6",
+                testo: "La serotonina, dal 5-HTP",
                 corretta: true,
-                spiegazione: "La AADC è la stessa della serotonina, quindi anche il cofattore è lo stesso: il PLP si lega al gruppo amminico della L-DOPA e aiuta a staccare la CO₂."
+                spiegazione: "È la stessa decarbossilasi degli L-amminoacidi aromatici: stacca la CO₂ dal 5-HTP e forma la serotonina, la stacca dalla L-DOPA e forma la dopamina. E usa lo stesso cofattore, il PLP, che si lega al gruppo amminico e aiuta a liberare la CO₂."
               },
               {
-                testo: "Tetraidrobiopterina (BH4)",
-                spiegazione: "La BH4 è servita alla TH nel primo passaggio. Per staccare la CO₂ da un amminoacido serve un cofattore diverso."
+                testo: "La melatonina, dalla serotonina",
+                spiegazione: "Per la melatonina servono una N-acetilazione e una O-metilazione, con la AANAT e la ASMT: nessuna CO₂ si stacca. Dove hai visto un amminoacido aromatico perdere la CO₂?"
               },
               {
-                testo: "S-adenosilmetionina (SAM)",
-                spiegazione: "La SAM dona gruppi metile: servirà più avanti, per trasformare la noradrenalina in adrenalina. Qui non si aggiunge nulla, si stacca una CO₂."
+                testo: "Il NAD⁺, dal triptofano",
+                spiegazione: "La via del triptofano verso il NAD⁺ usa altri enzimi, tra cui la chinureninasi. Cerca una reazione in cui un amminoacido aromatico perde la CO₂."
               }
             ],
             bonus: {
@@ -1187,21 +1187,21 @@
             enzima: "Decarbossilasi dell'acido glutammico",
             siglaEnzima: "GAD",
             descrizione: "La decarbossilasi dell'acido glutammico (GAD) toglie al glutammato il gruppo carbossilico vicino all'azoto, che si libera come CO₂. Si ottiene il GABA, l'acido γ-amminobutirrico: da un acceleratore nasce un freno.",
-            quesito: "Quale cofattore serve alla GAD?",
+            quesito: "Il GABA è uno degli amminoacidi delle proteine?",
             cofattore: "PLP (vit. B6)",
             opzioni: [
               {
-                testo: "Piridossalfosfato (PLP), dalla vitamina B6",
+                testo: "No: il suo gruppo amminico non è sul carbonio α",
                 corretta: true,
-                spiegazione: "Come la AADC di serotonina e dopamina. Le decarbossilasi degli amminoacidi usano quasi tutte il PLP, che si lega al gruppo amminico e aiuta a staccare la CO₂."
+                spiegazione: "Il GABA ha un gruppo amminico e un carbossile, quindi è un amminoacido, ma il suo azoto sta sul carbonio γ, il terzo dopo il carbossile. Non ha un codone e non entra nelle proteine: lavora da messaggero libero. Come la AADC, la GAD usa il PLP, che si lega al gruppo amminico e aiuta a staccare la CO₂."
               },
               {
-                testo: "Tiamina pirofosfato (TPP), dalla vitamina B1",
-                spiegazione: "La TPP decarbossila gli α-chetoacidi, come il piruvato. Il glutammato invece è un amminoacido."
+                testo: "Sì: è uno dei 20 amminoacidi delle proteine",
+                spiegazione: "I 20 amminoacidi delle proteine hanno tutti il gruppo amminico sul carbonio α, accanto al carbossile. Dove si trova l'azoto nel GABA? Il suo nome lo dice."
               },
               {
-                testo: "Biotina (vitamina B7)",
-                spiegazione: "La biotina serve ad aggiungere CO₂ nelle carbossilazioni. Qui la CO₂ si stacca."
+                testo: "Sì: è il 21° amminoacido, letto dal codone UGA",
+                spiegazione: "Il 21° amminoacido è la selenocisteina, che si incontra con gli ormoni tiroidei. Il GABA non ha nessun codone: guarda dove si trova il suo azoto."
               }
             ],
             bonus: {
@@ -1310,21 +1310,21 @@
             enzima: "Istidina decarbossilasi",
             siglaEnzima: "HDC",
             descrizione: "Nei mastociti, nei basofili, in alcune cellule dello stomaco e in un piccolo gruppo di neuroni, l'istidina decarbossilasi (HDC) toglie all'istidina il gruppo carbossilico, che si libera come CO₂. Si forma l'istamina.",
-            quesito: "Quale cofattore serve alla HDC?",
+            quesito: "Prima della HDC hai incontrato la AADC e la GAD. Che cosa hanno in comune queste tre decarbossilasi?",
             cofattore: "PLP (vit. B6)",
             opzioni: [
               {
-                testo: "Piridossalfosfato (PLP), dalla vitamina B6",
+                testo: "Usano tutte il PLP per staccare la CO₂ da un amminoacido",
                 corretta: true,
-                spiegazione: "Ormai lo riconosci: dopo la AADC e la GAD, la HDC è la terza decarbossilasi di amminoacidi del gioco che usa il PLP. Il PLP si lega al gruppo amminico dell'istidina e aiuta a staccare la CO₂."
+                spiegazione: "Il PLP, che viene dalla vitamina B6, si lega al gruppo amminico dell'amminoacido e forma una base di Schiff: così il legame con il carbossile si indebolisce e la CO₂ si stacca. Ecco perché a una sola vitamina sono legati neurotrasmettitori diversissimi: serotonina, dopamina, GABA e istamina."
               },
               {
-                testo: "Tetraidrobiopterina (BH4)",
-                spiegazione: "La BH4 serve alle idrossilasi, come la TPH e la TH, che aggiungono un –OH a un anello. Qui invece si stacca una CO₂."
+                testo: "Lavorano tutte soltanto nel cervello",
+                spiegazione: "Non proprio: la HDC lavora soprattutto nei mastociti e nello stomaco, e la GAD anche nel pancreas. Pensa piuttosto a come staccano la CO₂."
               },
               {
-                testo: "Flavina adenina dinucleotide (FAD)",
-                spiegazione: "Il FAD trasporta elettroni nelle ossidoriduzioni. Staccare la CO₂ da un amminoacido non è un'ossidoriduzione: serve un altro cofattore."
+                testo: "Usano tutte la BH4, come le idrossilasi",
+                spiegazione: "La BH4 serve alle idrossilasi, come la TPH e la TH, che aggiungono un –OH a un anello. Qui invece si stacca una CO₂: con quale cofattore?"
               }
             ],
             bonus: {
@@ -2373,9 +2373,12 @@
               }
             ],
             bonus: {
-              titolo: "Il pezzo che decide",
-              testo: "Delle tre materie prime, quella che più spesso fa la differenza è la cisteina: la sua disponibilità, insieme all'attività della GCL, decide quanto glutatione si forma. E quando il glutatione abbonda, frena la GCL stessa: è un controllo a retroazione, come quello delle catecolamine sulla tirosina idrossilasi.",
-              fonte: { testo: "Lu, Glutathione synthesis, Biochimica et Biophysica Acta, 2013", url: "https://pubmed.ncbi.nlm.nih.gov/22995213/" }
+              titolo: "La gamma-GT delle analisi del sangue",
+              testo: "Il legame γ resiste a quasi tutte le peptidasi, ma non a tutte. Sulla superficie delle cellule lavora la γ-glutamil transpeptidasi, che stacca il glutammato dal glutatione e permette di riciclarne i pezzi. Il nome ti dice qualcosa? È la «gamma-GT» delle analisi del sangue: viene soprattutto dal fegato, e valori alti possono segnalare un problema del fegato o delle vie biliari, ma anche il consumo di alcol. A interpretarli è il medico.",
+              fonte: [
+                { testo: "Hanigan, Physiological role of gamma-glutamyl transpeptidase, Analytical Biochemistry, 2026", url: "https://pubmed.ncbi.nlm.nih.gov/41692366/" },
+                { testo: "MedlinePlus: Gamma-glutamyl transferase (GGT) blood test", url: "https://medlineplus.gov/ency/article/003458.htm" }
+              ]
             }
           },
           {
@@ -2383,22 +2386,22 @@
             nota: "",
             enzima: "Glutatione sintetasi",
             siglaEnzima: "GS",
-            descrizione: "La glutatione sintetasi (GS) aggiunge la glicina al carbossile della cisteina, questa volta con un normale legame peptidico. Nasce il glutatione, in sigla GSH: la «SH» ricorda il gruppo della cisteina che gli permette di lavorare.",
-            quesito: "Da dove viene l'energia per formare il nuovo legame?",
+            descrizione: "La glutatione sintetasi (GS) aggiunge la glicina alla γ-glutamilcisteina, spendendo un altro ATP. Nasce il glutatione, in sigla GSH.",
+            quesito: "A quale gruppo della cisteina si lega la glicina?",
             cofattore: "ATP",
             opzioni: [
               {
-                testo: "Dall'ATP",
+                testo: "Al carbossile",
                 corretta: true,
-                spiegazione: "Unire due amminoacidi costa energia: la GS, come la GCL, scinde un ATP in ADP e fosfato. Ogni molecola di glutatione costa quindi due ATP."
+                spiegazione: "La glicina si lega con il suo azoto al carbossile della cisteina: questa volta è un normale legame peptidico. Così il gruppo –SH della cisteina resta libero, ed è proprio lui a far lavorare il glutatione: la «SH» della sigla GSH lo ricorda. In tutto, ogni molecola di glutatione costa due ATP."
               },
               {
-                testo: "Dal NADH",
-                spiegazione: "Il NADH trasporta elettroni nelle ossidoriduzioni, ma qui nessuna molecola si ossida o si riduce: si forma un legame che richiede energia. Ricorda come la GCL ha pagato il primo legame."
+                testo: "Al gruppo –SH",
+                spiegazione: "Se la glicina si legasse allo zolfo, il gruppo –SH sparirebbe: e la sigla GSH dice che nel glutatione c'è ancora. Quale altro gruppo della cisteina è libero?"
               },
               {
-                testo: "Dalla SAM",
-                spiegazione: "La SAM dona gruppi metile, ma qui si aggiunge un amminoacido intero. Ricorda come la GCL ha pagato il primo legame."
+                testo: "Al gruppo amminico",
+                spiegazione: "L'azoto della cisteina è già impegnato: è quello che si è legato al glutammato nel primo passaggio. Quale altro gruppo della cisteina è libero?"
               }
             ],
             bonus: {
@@ -2462,6 +2465,7 @@
           ],
           nota: "Queste descrizioni sono semplificate. Le informazioni hanno scopo didattico e non sostituiscono il parere del medico.",
           fonti: [
+            { testo: "Lu, Glutathione synthesis (2013)", url: "https://pubmed.ncbi.nlm.nih.gov/22995213/" },
             { testo: "Forman, Zhang e Rinna, Glutathione: overview of its protective roles, measurement, and biosynthesis (2009)", url: "https://pubmed.ncbi.nlm.nih.gov/18796312/" },
             { testo: "Luzzatto, Ally e Notaro, Glucose-6-phosphate dehydrogenase deficiency, Blood (2020)", url: "https://pubmed.ncbi.nlm.nih.gov/32702756/" },
             { testo: "Mak e Shah, Glucose-6-Phosphate Dehydrogenase Deficiency, StatPearls (2025)", url: "https://pubmed.ncbi.nlm.nih.gov/29262208/" }
