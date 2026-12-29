@@ -184,12 +184,12 @@
     // Le tappe sono divise in due percorsi. L'ordine di VIE non va cambiato:
     // i progressi salvati usano la posizione delle tappe.
     const PERCORSI = [
-      { chiave: "triptofano", etichetta: "Triptofano", nome: "Percorso del triptofano", breve: "Dal codice genetico alla serotonina e alla melatonina." },
-      { chiave: "tirosina", etichetta: "Tirosina", nome: "Percorso della tirosina", breve: "Dalla tirosina a dopamina, adrenalina e melanina." },
+      { chiave: "triptofano", etichetta: "Triptofano", nome: "Percorso del triptofano", breve: "Dal codice genetico alla serotonina, alla melatonina e alla niacina." },
+      { chiave: "tirosina", etichetta: "Tirosina", nome: "Percorso della tirosina", breve: "Dalla fenilalanina a dopamina, adrenalina, melanina e ormoni tiroidei." },
       { chiave: "glutammato", etichetta: "Glutammato", nome: "Percorso del glutammato", breve: "L'acceleratore e il freno del cervello: dal glutammato al GABA." },
       { chiave: "istidina", etichetta: "Istidina", nome: "Percorso dell'istidina", breve: "Dall'istidina all'istamina, la molecola delle allergie." },
       { chiave: "arginina", etichetta: "Arginina", nome: "Percorso dell'arginina", breve: "Dall'arginina all'ossido nitrico, un gas che fa da messaggero." },
-      { chiave: "glicina", etichetta: "Glicina", nome: "Percorso della glicina", breve: "Dalla glicina all'eme, il cuore rosso dell'emoglobina." }
+      { chiave: "glicina", etichetta: "Glicina", nome: "Percorso della glicina", breve: "Dalla glicina all'eme del sangue e alla creatina dei muscoli." }
     ];
 
     const VIE = [
@@ -626,7 +626,6 @@
       },
       {
         menu: "Dopamina",
-        invito: "Inizia il percorso della tirosina",
         percorso: "tirosina",
         breve: "Dalla tirosina alla molecola della motivazione, con un enzima che conosci già.",
         titolo: "Sintesi della dopamina",
@@ -2187,6 +2186,151 @@
             { testo: "MedlinePlus Magazine: Hypothyroidism vs. hyperthyroidism, what's the difference?", url: "https://magazine.medlineplus.gov/article/hypothyroidism-vs-hyperthyroidism-whats-the-difference" }
           ]
         }
+      },
+      {
+        menu: "Fenilalanina",
+        percorso: "tirosina",
+        ordine: 2.5,   // prima della dopamina: è la prima tappa del percorso
+        invito: "Inizia il percorso della tirosina",
+        breve: "Da dove viene la tirosina: un'idrossilasi che conosci e una malattia che si scopre alla nascita.",
+        titolo: "Dalla fenilalanina alla tirosina",
+        intro: "La tirosina, il punto di partenza di questo percorso, arriva con il cibo, ma il corpo sa anche costruirla da un altro amminoacido, la fenilalanina, che invece è essenziale. Basta una sola reazione.",
+
+        // senzaOH = anello senza –OH (fenilalanina); ohVerde = –OH appena aggiunto
+        molecole: [
+          { nome: "Fenilalanina", sigla: "Phe", benzene: true, senzaOH: true, cooh: true },
+          { nome: "Tirosina", sigla: "Tyr", benzene: true, ohVerde: true, cooh: true }
+        ],
+
+        passaggi: [
+          {
+            nome: "Idrossilazione",
+            nota: "",
+            enzima: "Fenilalanina idrossilasi",
+            siglaEnzima: "PAH",
+            descrizione: "Soprattutto nel fegato, la fenilalanina idrossilasi (PAH) aggiunge un gruppo –OH all'anello della fenilalanina e la trasforma in tirosina. È un'idrossilasi della stessa famiglia della TPH della serotonina, e lavora con la BH4 e il ferro.",
+            quesito: "In quale punto dell'anello va il nuovo –OH?",
+            cofattore: "BH4 + Fe²⁺",
+            opzioni: [
+              {
+                testo: "Sul carbonio dell'anello opposto alla catena laterale",
+                corretta: true,
+                spiegazione: "La PAH mette l'–OH sul carbonio più lontano dalla catena laterale, la posizione para: ed ecco la tirosina, con il suo anello fenolico. Come nella TPH, la BH4 cede gli elettroni e il ferro attiva l'ossigeno molecolare: un atomo finisce sull'anello, l'altro diventa acqua."
+              },
+              {
+                testo: "Sul carbonio dell'anello vicino alla catena laterale",
+                spiegazione: "La PAH sceglie un punto preciso dell'anello, ma non questo: nella tirosina l'–OH sta il più lontano possibile dalla catena laterale."
+              },
+              {
+                testo: "Sulla catena laterale, al posto di un idrogeno",
+                spiegazione: "Le idrossilasi della famiglia della TPH lavorano sull'anello aromatico, non sulla catena laterale. La tirosina ha un anello fenolico: dove si trova il suo –OH?"
+              }
+            ],
+            bonus: {
+              titolo: "Un test che diventa verde",
+              testo: "Nel 1934, in Norvegia, una madre portò i suoi due bambini, che non si sviluppavano normalmente, dal medico e chimico Asbjørn Følling. Følling aggiunse alle loro urine qualche goccia di cloruro ferrico, e le urine diventarono verde scuro: contenevano acido fenilpiruvico, un prodotto della fenilalanina in eccesso. Era la scoperta della fenilchetonuria. Quasi trent'anni dopo, Robert Guthrie mise a punto un test semplice su una goccia di sangue essiccata: fu il primo screening di massa dei neonati.",
+              fonte: [
+                { testo: "Centerwall e Centerwall, The discovery of phenylketonuria, Pediatrics, 2000", url: "https://pubmed.ncbi.nlm.nih.gov/10617710/" },
+                { testo: "Guthrie e Susi, Pediatrics, 1963", url: "https://pubmed.ncbi.nlm.nih.gov/14063511/" },
+                { testo: "Science History Institute: On the scent, the discovery of PKU", url: "https://www.sciencehistory.org/stories/magazine/on-the-scent-the-discovery-of-pku/" }
+              ]
+            }
+          },
+          {
+            // Domanda di ragionamento: non aggiunge una reazione allo schema
+            nome: "Ora ragiona",
+            descrizione: "In circa un neonato su 10.000 la PAH non funziona, per una mutazione ereditata da entrambi i genitori: è la fenilchetonuria (PKU). Alla nascita il bambino sembra sano.",
+            quesito: "Che cosa succede se non si interviene, mentre il neonato si nutre di latte?",
+            opzioni: [
+              {
+                testo: "La fenilalanina si accumula e danneggia il cervello in sviluppo",
+                corretta: true,
+                spiegazione: "La fenilalanina delle proteine del latte non trova più la sua via principale e si accumula nel sangue e nel cervello; una parte diventa acido fenilpiruvico, che finisce nelle urine. Senza cura, il danno porta a una grave disabilità intellettiva. Con una dieta povera di fenilalanina, iniziata subito dopo la nascita, l'intelligenza resta invece nella norma. E la tirosina? Per queste persone diventa un amminoacido da assumere con la dieta."
+              },
+              {
+                testo: "Manca la fenilalanina, quindi non si formano le proteine",
+                spiegazione: "La fenilalanina arriva con il cibo: la PAH serve a consumarla, non a produrla. Se l'enzima si ferma, che fine fa quella che continua ad arrivare?"
+              },
+              {
+                testo: "Nulla di grave: la tirosina arriva comunque con il latte",
+                spiegazione: "È vero che la tirosina si può assumere con il cibo, ma il problema è l'altro amminoacido. Che fine fa la fenilalanina che non viene più trasformata?"
+              }
+            ],
+            riepilogo: "senza la PAH la fenilalanina si accumula e danneggia il cervello: lo screening alla nascita e la dieta lo impediscono",
+            bonus: {
+              titolo: "«Contiene una fonte di fenilalanina»",
+              testo: "L'hai letto sulle bibite light o sulle gomme da masticare? L'aspartame, un dolcificante, è formato da due amminoacidi, l'acido aspartico e la fenilalanina, e nell'intestino si scompone liberandoli. Per chi ha la fenilchetonuria è una fonte di fenilalanina da tenere in conto, e per questo le norme europee obbligano a segnalarlo in etichetta: l'avvertenza è pensata per loro.",
+              fonte: [
+                { testo: "Regolamento (UE) n. 1169/2011, allegato III (in italiano)", url: "https://eur-lex.europa.eu/eli/reg/2011/1169/oj?locale=it" },
+                { testo: "van Wegberg et al., The complete European guidelines on phenylketonuria, 2017", url: "https://pubmed.ncbi.nlm.nih.gov/29025426/" }
+              ]
+            }
+          },
+          {
+            // Domanda di ragionamento: non aggiunge una reazione allo schema
+            nome: "Ora ragiona",
+            descrizione: "In alcuni neonati lo screening trova la fenilalanina alta, ma la PAH è normale: il guasto sta nella produzione o nel riciclo della BH4. Sono malattie molto più rare della fenilchetonuria, e la dieta povera di fenilalanina da sola non basta.",
+            quesito: "Perché la dieta non basta?",
+            opzioni: [
+              {
+                testo: "La BH4 serve anche a produrre serotonina e dopamina",
+                corretta: true,
+                spiegazione: "Ricordi la TPH della serotonina? La BH4 serve a tutte le idrossilasi degli amminoacidi aromatici: la PAH, la TPH e la tirosina idrossilasi, che troverai nella prossima tappa, all'inizio della via della dopamina. Senza BH4 mancano anche questi neurotrasmettitori, e la cura comprende i loro precursori: il 5-HTP e la L-DOPA."
+              },
+              {
+                testo: "La BH4 è una vitamina e va presa con il cibo",
+                spiegazione: "La BH4 non è una vitamina: l'organismo la costruisce da solo, a partire dal GTP. Il punto è che non serve solo alla PAH: ricordi la serotonina?"
+              },
+              {
+                testo: "Senza BH4 la PAH produce una molecola tossica",
+                spiegazione: "Senza BH4 la PAH semplicemente non lavora. Pensa invece a quali altri enzimi hai visto lavorare con la BH4."
+              }
+            ],
+            riepilogo: "la BH4 serve a PAH, TPH e TH: se manca, oltre alla fenilalanina alta mancano serotonina e dopamina",
+            bonus: {
+              titolo: "Pelle e capelli più chiari",
+              testo: "Nelle persone con fenilchetonuria non trattata, pelle e capelli sono spesso più chiari. Dalla tirosina nasce infatti anche la melanina, il pigmento che incontrerai più avanti in questo percorso: la tirosina è poca, e la fenilalanina in eccesso ostacola l'enzima che avvia la produzione della melanina.",
+              fonte: [
+                { testo: "Daley e Corado, Phenylketonuria, StatPearls (2026)", url: "https://pubmed.ncbi.nlm.nih.gov/30570999/" },
+                { testo: "Opladen et al., linee guida sui deficit di BH4, Orphanet Journal of Rare Diseases, 2020", url: "https://pubmed.ncbi.nlm.nih.gov/32456656/" }
+              ]
+            }
+          }
+        ],
+
+        recap: {
+          pulsante: "Che cos'è la fenilchetonuria?",
+          titolo: "La fenilchetonuria: una malattia che si cura a tavola",
+          intro: "È la malattia ereditaria più frequente tra quelle del metabolismo degli amminoacidi, ed è un esempio di quanto conti una diagnosi precoce.",
+          sezioni: [
+            {
+              titolo: "Una malattia ereditaria",
+              paragrafi: [
+                "La fenilchetonuria è autosomica recessiva: si manifesta quando entrambe le copie del gene della PAH sono mutate, una ereditata dalla madre e una dal padre. I genitori, con una sola copia mutata, stanno bene: sono portatori sani. In media colpisce circa un neonato su 10.000, con differenze tra paesi.",
+                "Non è uguale per tutti: esistono forme lievi e forme gravi, a seconda di quanto la PAH mutata riesce ancora a lavorare."
+              ]
+            },
+            {
+              titolo: "La cura: una dieta speciale",
+              paragrafi: [
+                "Da oltre sessant'anni la terapia principale è una dieta povera di fenilalanina: pochi cibi ricchi di proteine, come carne, pesce, uova, formaggi e legumi, e speciali miscele di amminoacidi senza fenilalanina, che forniscono anche la tirosina. Le linee guida europee raccomandano di seguirla per tutta la vita.",
+                "Il controllo è particolarmente importante in gravidanza: se la fenilalanina della madre è alta, può danneggiare lo sviluppo del bambino."
+              ]
+            },
+            {
+              titolo: "Le cure più recenti",
+              paragrafi: [
+                "In circa una persona su cinque, di solito con le forme più lievi, la PAH mutata lavora meglio se riceve più BH4: un farmaco a base di BH4 permette a queste persone di mangiare più proteine. Esiste anche un enzima che demolisce la fenilalanina, ma va iniettato ogni giorno e può provocare reazioni immunitarie. Sono allo studio terapie geniche e a mRNA."
+              ]
+            }
+          ],
+          nota: "Queste descrizioni sono semplificate. Le informazioni hanno scopo didattico e non sostituiscono il parere del medico.",
+          fonti: [
+            { testo: "van Spronsen et al., Phenylketonuria, Nature Reviews Disease Primers (2021)", url: "https://pubmed.ncbi.nlm.nih.gov/34017006/" },
+            { testo: "Blau, van Spronsen e Levy, Phenylketonuria, The Lancet (2010)", url: "https://pubmed.ncbi.nlm.nih.gov/20971365/" },
+            { testo: "van Wegberg et al., The complete European guidelines on phenylketonuria (2017)", url: "https://pubmed.ncbi.nlm.nih.gov/29025426/" }
+          ]
+        }
       }
     ];
 
@@ -2442,6 +2586,23 @@
         titolo: "Dopamina", forme: ["dopamina"], formula: "C₈H₁₁NO₂",
         molecola: { nome: "Dopamina", benzene: true, oh3: true },
         testo: "È un'ammina biogena con un anello catecolico, cioè un benzene con due –OH vicini. Deriva dalla tirosina. Come neurotrasmettitore partecipa al controllo del movimento, della motivazione e della ricompensa."
+      },
+      fenilalanina: {
+        titolo: "Fenilalanina (Phe)", forme: ["fenilalanina", "Phe"], formula: "C₉H₁₁NO₂",
+        molecola: { nome: "Fenilalanina", benzene: true, senzaOH: true, cooh: true },
+        testo: "È un amminoacido essenziale: il corpo non sa produrla e deve riceverla con le proteine della dieta. La sua catena laterale porta un anello benzenico, senza altri gruppi. Oltre a far parte delle proteine, è la fonte della tirosina."
+      },
+      pah: {
+        titolo: "Fenilalanina idrossilasi (PAH)", forme: ["fenilalanina idrossilasi", "PAH"],
+        testo: "È l'enzima, attivo soprattutto nel fegato, che trasforma la fenilalanina in tirosina. Appartiene alle idrossilasi degli amminoacidi aromatici, come la TPH e la tirosina idrossilasi. Il gene che la codifica si chiama anch'esso PAH."
+      },
+      fenilchetonuria: {
+        titolo: "Fenilchetonuria (PKU)", forme: ["fenilchetonuria", "PKU"],
+        testo: "È una malattia ereditaria in cui la fenilalanina idrossilasi non funziona. In Italia si cerca in tutti i neonati con lo screening neonatale, e si cura con una dieta speciale. Il nome viene dai «fenilchetoni» trovati nelle urine dei primi pazienti."
+      },
+      aspartame: {
+        titolo: "Aspartame", forme: ["aspartame"],
+        testo: "È un dolcificante circa 200 volte più dolce dello zucchero. È formato da due amminoacidi uniti, l'acido aspartico e la fenilalanina, e per questo in etichetta deve riportare l'avvertenza «contiene una fonte di fenilalanina»."
       },
       tirosina: {
         titolo: "Tirosina (Tyr)", forme: ["tirosina", "Tyr"], formula: "C₉H₁₁NO₃",
@@ -3003,7 +3164,7 @@
       {
         nome: "BH4 e ferro", sottotitolo: "le idrossilasi",
         come: "Ferro e BH4 lavorano in coppia per attivare l'ossigeno molecolare: la BH4 cede elettroni e il ferro lega l'O₂ e ne spezza il legame. Un atomo di ossigeno finisce sul substrato come –OH, l'altro diventa acqua. Poi la BH4, ossidata, deve essere rigenerata.",
-        reazioni: [["TPH", "triptofano → 5-HTP", 0], ["TH", "tirosina → L-DOPA", 3], ["NOS", "arginina → ossido nitrico (con il ferro dell'eme)", 8]]
+        reazioni: [["TPH", "triptofano → 5-HTP", 0], ["PAH", "fenilalanina → tirosina", 13], ["TH", "tirosina → L-DOPA", 3], ["NOS", "arginina → ossido nitrico (con il ferro dell'eme)", 8]]
       },
       {
         nome: "SAM", sottotitolo: "il donatore di metili",
@@ -3133,7 +3294,7 @@
     const NUMERI = [[1, 70, 34], [2, 82, 5], [3, 60, -32], [4, 0, -37], [5, -36, -13], [6, -36, 24], [7, 0, 47]];
 
     // Molecole con l'anello benzenico (tirosina, L-DOPA, dopamina), nello stesso stile dell'indolo
-    function disegnaFenile({ nome, oh3, ohBeta, cooh, nMetile, chinone, iodi }) {
+    function disegnaFenile({ nome, oh3, ohBeta, cooh, nMetile, chinone, iodi, senzaOH, ohVerde }) {
       const v = [[30, 0], [15, 26], [-15, 26], [-30, 0], [-15, -26], [15, -26]];
       const interno = (a, b) => {   // doppi legami, disegnati dentro l'anello
         const p = v[a].map(x => x * .78), q = v[b].map(x => x * .78);
@@ -3143,10 +3304,12 @@
       return `
         <svg viewBox="-78 -91 236 152" role="img" aria-label="Formula di struttura: ${nome}">
           <path d="M${v.map(p => p.join(" ")).join("L")}Z ${chinone ? interno(5, 0) + interno(1, 2) : interno(0, 1) + interno(2, 3) + interno(4, 5)}"/>
-          <path d="M30 0 56-15 82 0 82-24${chinone ? "" : " M-30 0H-49"}"/>
+          <path d="M30 0 56-15 82 0 82-24${chinone || senzaOH || ohVerde ? "" : " M-30 0H-49"}"/>
           ${nMetile ? '<text x="76" y="-30">NH–<tspan class="aggiunto">CH₃</tspan></text>' : '<text x="82" y="-30" text-anchor="middle">NH₂</text>'}
           ${chinone
             ? '<path class="aggiunto" d="M-30-2.4H-47M-30 2.4H-47M-17.1-27.2-25.6-41.9M-12.9-24.8-21.4-39.5"/><text class="aggiunto" x="-54" y="5" text-anchor="middle">O</text><text class="aggiunto" x="-27" y="-46" text-anchor="middle">O</text>'
+            : senzaOH ? ""
+            : ohVerde ? '<line class="aggiunto" x1="-30" y1="0" x2="-49" y2="0"/><text class="aggiunto" x="-52" y="5" text-anchor="end">HO</text>'
             : '<text x="-52" y="5" text-anchor="end">HO</text>'}
           ${oh3 ? '<line class="aggiunto" x1="-15" y1="-26" x2="-26" y2="-45"/><text class="aggiunto" x="-28" y="-47" text-anchor="end">HO</text>' : ""}
           ${iodi ? '<path class="aggiunto" d="M-15-26-24-42 M-15 26-24 42"/><text class="aggiunto" x="-27" y="-46" text-anchor="middle">I</text><text class="aggiunto" x="-27" y="57" text-anchor="middle">I</text>' : ""}
@@ -3279,12 +3442,12 @@
       return `<svg viewBox="${area}" role="img" aria-label="Formula di struttura: ${nome}">${corpi[sagoma]}</svg>`;
     }
 
-    function disegnaMolecola({ nome, c5, cooh, acetile, soloAnello, numeri, benzene, oh3, ohBeta, nMetile, chinone, catena, sinistra, sinistraVerde, imidazolo, metileAnello, guanidina, ossidoNitrico, sagoma, con, iodi }) {
+    function disegnaMolecola({ nome, c5, cooh, acetile, soloAnello, numeri, benzene, oh3, ohBeta, nMetile, chinone, catena, sinistra, sinistraVerde, imidazolo, metileAnello, guanidina, ossidoNitrico, sagoma, con, iodi, senzaOH, ohVerde }) {
       if (sagoma) return disegnaSagoma({ nome, sagoma, con });
       if (guanidina) return disegnaGuanidina({ nome, guanidina, ossidoNitrico });
       if (imidazolo) return disegnaImidazolo({ nome, cooh, metileAnello });
       if (catena) return disegnaCatena({ nome, sinistra, sinistraVerde, cooh });
-      if (benzene) return disegnaFenile({ nome, oh3, ohBeta, cooh, nMetile, chinone, iodi });
+      if (benzene) return disegnaFenile({ nome, oh3, ohBeta, cooh, nMetile, chinone, iodi, senzaOH, ohVerde });
       const linea = (x1, y1, x2, y2, c = "") =>
         `<line class="${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
       return `
@@ -4183,7 +4346,9 @@
 
     /* ----- Percorsi ----- */
     // Le tappe di un percorso, come posizioni in VIE
-    const tappeDi = chiave => VIE.flatMap((v, i) => v.percorso === chiave ? [i] : []);
+    // "ordine" (facoltativo) mette una tappa aggiunta dopo prima di altre; senza, conta la posizione
+    const tappeDi = chiave => VIE.flatMap((v, i) => v.percorso === chiave ? [i] : [])
+      .sort((a, b) => (VIE[a].ordine ?? a) - (VIE[b].ordine ?? b));
     // Dove si trova una tappa: percorso, numero dentro il percorso e totale
     function posizione(i) {
       const percorso = PERCORSI.find(p => p.chiave === VIE[i].percorso);
