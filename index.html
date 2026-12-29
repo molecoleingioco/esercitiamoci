@@ -1867,6 +1867,145 @@
             { testo: "Bissell, Anderson e Bonkovsky, Porphyria (2017)", url: "https://pubmed.ncbi.nlm.nih.gov/28854095/" }
           ]
         }
+      },
+      {
+        menu: "Creatina",
+        percorso: "glicina",
+        breve: "Tre amminoacidi per una molecola: la riserva di energia dei muscoli.",
+        titolo: "Dalla glicina alla creatina",
+        intro: "La creatina è la riserva di energia rapida dei muscoli. Per costruirla servono tre amminoacidi: la glicina, l'arginina e la metionina, attraverso la SAM. E due organi diversi: il rene e il fegato.",
+
+        molecole: [
+          { nome: "Glicina", sigla: "Gly + arginina", sagoma: "glicina", con: "arginina" },
+          { nome: "Guanidinoacetato", sigla: "GAA", sagoma: "guanidinoacetato" },
+          { nome: "Creatina", sigla: "Cr", sagoma: "creatina" }
+        ],
+
+        passaggi: [
+          {
+            nome: "Trasferimento",
+            nota: "nel rene",
+            enzima: "Arginina:glicina amidinotransferasi",
+            siglaEnzima: "AGAT",
+            descrizione: "Nel rene l'arginina:glicina amidinotransferasi (AGAT) prende un pezzo della catena laterale dell'arginina e lo attacca al gruppo amminico della glicina. Si forma il guanidinoacetato, che passa nel sangue e raggiunge il fegato.",
+            quesito: "Che cosa cede l'arginina alla glicina?",
+            cofattore: "nessuno",
+            opzioni: [
+              {
+                testo: "Il gruppo amidinico in fondo alla catena laterale",
+                corretta: true,
+                spiegazione: "Il nome dell'enzima lo suggerisce: amidinotransferasi. Il gruppo amidinico, –C(=NH)–NH₂, passa dall'arginina all'azoto della glicina. All'arginina resta una catena che termina con un semplice gruppo amminico: è diventata ornitina, un amminoacido del ciclo dell'urea."
+              },
+              {
+                testo: "Un gruppo metile",
+                spiegazione: "Il metile arriverà nel passaggio successivo, e non dall'arginina. Guarda il nome dell'enzima: che cosa trasferisce?"
+              },
+              {
+                testo: "Il gruppo amminico del carbonio α",
+                spiegazione: "Quello resta all'arginina, che rimane un amminoacido. A spostarsi è un gruppo della catena laterale."
+              }
+            ],
+            bonus: {
+              titolo: "Un lavoro di squadra tra organi",
+              testo: "La creatina nasce in due tappe, in due organi: il rene forma il guanidinoacetato, il fegato lo trasforma in creatina. Poi il sangue la porta soprattutto ai muscoli, dove si trova quasi tutta la creatina del corpo. Ogni giorno un uomo adulto ne perde circa 2 grammi: metà, per chi mangia carne e pesce, arriva con la dieta; i vegetariani devono produrla quasi tutta da sé.",
+              fonte: { testo: "Brosnan, da Silva e Brosnan, Amino Acids, 2011", url: "https://pubmed.ncbi.nlm.nih.gov/21387089/" }
+            }
+          },
+          {
+            nome: "N-metilazione",
+            nota: "nel fegato",
+            enzima: "Guanidinoacetato N-metiltransferasi",
+            siglaEnzima: "GAMT",
+            descrizione: "Nel fegato la guanidinoacetato N-metiltransferasi (GAMT) aggiunge un gruppo metile all'azoto che lega il gruppo amidinico alla catena: il guanidinoacetato diventa creatina.",
+            quesito: "Quale molecola cede il metile, e che cosa diventa dopo?",
+            cofattore: "SAM",
+            opzioni: [
+              {
+                testo: "La SAM, che diventa S-adenosilomocisteina (SAH)",
+                corretta: true,
+                spiegazione: "È la quarta metiltransferasi del gioco con la SAM, dopo la ASMT, la PNMT e la HNMT. Ceduto il metile, la SAM diventa SAH, che la cellula ricicla in metionina."
+              },
+              {
+                testo: "L'acetil-CoA, che diventa coenzima A libero",
+                spiegazione: "L'acetil-CoA cede un acetile (–CO–CH₃), come nella AANAT della melatonina. La creatina ha invece un semplice metile."
+              },
+              {
+                testo: "Il tetraidrofolato, che diventa folato",
+                spiegazione: "I folati aiutano a rigenerare la metionina, da cui nasce il vero donatore di metili, ma alla GAMT il metile non lo cedono direttamente."
+              }
+            ],
+            bonus: {
+              titolo: "Una grande consumatrice di metili",
+              testo: "Produrre creatina costa caro: da sola consuma circa il 40% di tutti i gruppi metile che la SAM mette a disposizione del corpo, più di qualunque altra reazione di metilazione. E impiega tra il 20 e il 30% dei gruppi amidinici dell'arginina. La glicina invece non è un problema: il corpo ne produce facilmente.",
+              fonte: { testo: "Brosnan, da Silva e Brosnan, Amino Acids, 2011", url: "https://pubmed.ncbi.nlm.nih.gov/21387089/" }
+            }
+          },
+          {
+            // Domanda di ragionamento: non aggiunge una reazione allo schema
+            nome: "Ora ragiona",
+            descrizione: "Ogni giorno una piccola parte della creatina e della fosfocreatina dei muscoli si trasforma da sola, senza enzimi, in creatinina. La creatinina non serve più al corpo: passa nel sangue e viene eliminata con le urine. Negli esami del sangue la creatinina si usa per valutare il funzionamento dei reni.",
+            quesito: "Perché proprio la creatinina è utile per controllare i reni?",
+            opzioni: [
+              {
+                testo: "Si forma a ritmo quasi costante e la eliminano i reni: se filtrano meno, sale",
+                corretta: true,
+                spiegazione: "La quantità prodotta dipende soprattutto dalla massa muscolare, che cambia poco da un giorno all'altro, e quasi tutta viene eliminata filtrando il sangue nei reni. Se i reni filtrano meno, la creatinina si accumula nel sangue. Per questo il suo valore, corretto per età e sesso, serve a stimare la funzione dei reni."
+              },
+              {
+                testo: "Perché sono i reni a produrla",
+                spiegazione: "La creatinina nasce soprattutto nei muscoli, dalla creatina. Il rene, invece, la elimina: che cosa succede se lo fa male?"
+              },
+              {
+                testo: "Perché danneggia i reni, quindi è un segnale di pericolo",
+                spiegazione: "La creatinina non danneggia i reni: è solo un prodotto di scarto. È utile perché il suo livello dipende da quanto i reni riescono a eliminarla."
+              }
+            ],
+            riepilogo: "la creatinina si forma a ritmo quasi costante e la eliminano i reni: se filtrano meno, sale nel sangue",
+            bonus: {
+              titolo: "Integratori di creatina e falsi allarmi",
+              testo: "Gli integratori di creatina sono tra i più studiati nello sport: aumentano la creatina dei muscoli e migliorano le prestazioni negli sforzi brevi e intensi. Nelle persone sane sono considerati sicuri. Possono però far salire la creatinina nel sangue e simulare un problema ai reni che non c'è: per questo, prima di un esame del sangue, è bene dire al medico che li si sta prendendo. Chi ha già una malattia renale, invece, non dovrebbe usarli.",
+              fonte: [
+                { testo: "Kreider et al., Journal of the International Society of Sports Nutrition, 2017", url: "https://pubmed.ncbi.nlm.nih.gov/28615996/" },
+                { testo: "Vega e Huidobro, Revista Médica de Chile, 2019", url: "https://pubmed.ncbi.nlm.nih.gov/31859895/" }
+              ]
+            }
+          }
+        ],
+
+        recap: {
+          pulsante: "A cosa serve la creatina?",
+          titolo: "La creatina: la batteria di riserva",
+          intro: "La creatina non dà energia da sola: la conserva. Vediamo come fa, e che cosa succede quando il corpo non riesce a produrla.",
+          sezioni: [
+            {
+              titolo: "Una batteria che si ricarica",
+              paragrafi: [
+                "Nei muscoli a riposo un enzima, la creatina chinasi, usa l'ATP in eccesso per attaccare un gruppo fosfato alla creatina: si forma la fosfocreatina. Quando il muscolo parte di scatto, la stessa reazione va al contrario: la fosfocreatina cede il fosfato all'ADP e rigenera ATP in un istante.",
+                "È la riserva che conta nei primi secondi di uno sforzo intenso, come uno sprint o un salto: poi subentrano la glicolisi e i mitocondri, più lenti ma capaci di durare. Oltre ai muscoli, la usano molto il cuore e il cervello."
+              ]
+            },
+            {
+              titolo: "Quando manca la creatina",
+              tabella: {
+                colonne: ["", "Che cosa non funziona", "Che cosa si osserva"],
+                righe: [
+                  ["Carenza di AGAT", "Il rene non produce guanidinoacetato", "Ritardo dello sviluppo e del linguaggio"],
+                  ["Carenza di GAMT", "Il fegato non trasforma il guanidinoacetato, che si accumula", "Ritardo dello sviluppo, spesso epilessia e disturbi del comportamento"],
+                  ["Carenza del trasportatore", "La creatina non riesce a entrare nelle cellule, soprattutto nel cervello", "Ritardo dello sviluppo, epilessia; colpisce soprattutto i maschi"]
+                ]
+              },
+              paragrafi: [
+                "Sono malattie genetiche rare, che colpiscono soprattutto il cervello. Riconoscerle presto è importante: nei difetti di sintesi, AGAT e GAMT, dare creatina può aiutare molto, mentre se manca il trasportatore la creatina in più fatica a entrare nelle cellule."
+              ]
+            }
+          ],
+          nota: "Queste descrizioni sono semplificate. Le informazioni hanno scopo didattico e non sostituiscono il parere del medico.",
+          fonti: [
+            { testo: "Wyss e Kaddurah-Daouk, Creatine and creatinine metabolism (2000)", url: "https://pubmed.ncbi.nlm.nih.gov/10893433/" },
+            { testo: "Mercimek-Andrews e Salomons, Creatine Deficiency Disorders, GeneReviews (aggiornato nel 2025)", url: "https://pubmed.ncbi.nlm.nih.gov/20301745/" },
+            { testo: "Brosnan, da Silva e Brosnan, The metabolic burden of creatine synthesis (2011)", url: "https://pubmed.ncbi.nlm.nih.gov/21387089/" }
+          ]
+        }
       }
     ];
 
@@ -2433,6 +2572,44 @@
         titolo: "Piombo", forme: ["piombo"],
         testo: "È un metallo pesante tossico. In passato era usato nelle vernici, nella benzina e nelle tubature; oggi molte di queste fonti sono vietate. Si accumula nelle ossa e danneggia soprattutto il sistema nervoso, il sangue e i reni."
       },
+      creatina: {
+        titolo: "Creatina (Cr)", forme: ["creatina"], formula: "C₄H₉N₃O₂",
+        molecola: { nome: "Creatina", sagoma: "creatina" },
+        testo: "È una piccola molecola con un gruppo amidinico, un metile e un gruppo carbossilico. Non fa parte delle proteine. Si trova soprattutto nei muscoli, dove conserva energia sotto forma di fosfocreatina."
+      },
+      guanidinoacetato: {
+        titolo: "Guanidinoacetato (GAA)", forme: ["guanidinoacetato", "acido guanidinoacetico"], formula: "C₃H₇N₃O₂",
+        molecola: { nome: "Guanidinoacetato", sagoma: "guanidinoacetato" },
+        testo: "È l'intermedio della sintesi della creatina: una glicina con un gruppo amidinico sull'azoto. Si forma nel rene e viaggia nel sangue fino al fegato."
+      },
+      amidinico: {
+        titolo: "Gruppo amidinico", forme: ["gruppo amidinico", "gruppi amidinici"], formula: "–C(=NH)–NH₂",
+        testo: "È un carbonio legato a due azoti, uno con un doppio legame. Unito a un terzo azoto forma il gruppo guanidinico, come quello dell'arginina."
+      },
+      agat: {
+        titolo: "Arginina:glicina amidinotransferasi (AGAT)", forme: ["arginina:glicina amidinotransferasi", "AGAT"],
+        testo: "È il primo enzima della sintesi della creatina e ne regola la velocità. Lavora soprattutto nel rene, nei mitocondri. Quando c'è molta creatina, l'organismo ne produce di meno."
+      },
+      gamt: {
+        titolo: "Guanidinoacetato N-metiltransferasi (GAMT)", forme: ["guanidinoacetato N-metiltransferasi", "GAMT"],
+        testo: "È il secondo enzima della sintesi della creatina. Lavora soprattutto nel fegato e completa la molecola aggiungendo un gruppo metile."
+      },
+      ornitina: {
+        titolo: "Ornitina", forme: ["ornitina"], formula: "C₅H₁₂N₂O₂",
+        testo: "È un amminoacido che non fa parte delle proteine. Partecipa al ciclo dell'urea, con cui il fegato elimina l'azoto in eccesso, e serve a produrre le poliammine."
+      },
+      fosfocreatina: {
+        titolo: "Fosfocreatina", forme: ["fosfocreatina"],
+        testo: "È la creatina con un gruppo fosfato legato al gruppo amidinico. È una riserva di energia: può cedere il fosfato all'ADP e rigenerare ATP in pochi istanti."
+      },
+      creatinaChinasi: {
+        titolo: "Creatina chinasi", forme: ["creatina chinasi"],
+        testo: "È l'enzima che sposta un gruppo fosfato tra l'ATP e la creatina, in entrambe le direzioni. Se i muscoli o il cuore sono danneggiati, passa nel sangue: per questo si misura negli esami."
+      },
+      creatinina: {
+        titolo: "Creatinina", forme: ["creatinina"], formula: "C₄H₇N₃O",
+        testo: "È la forma ad anello della creatina, che si forma da sola, senza enzimi, chiudendo la molecola su se stessa e perdendo acqua. Il corpo non la usa: è un prodotto di scarto."
+      },
       tirosinasi: {
         titolo: "Tirosinasi", forme: ["tirosinasi"],
         testo: "È l'enzima chiave della produzione di melanina. Lavora nei melanosomi dei melanociti e trasforma la tirosina in dopachinone con due reazioni di fila. Non va confusa con la tirosina idrossilasi: il nome è simile, ma enzima, gene e cellule sono diversi."
@@ -2588,7 +2765,7 @@
       {
         nome: "SAM", sottotitolo: "il donatore di metili",
         come: "La SAM ha uno zolfo con carica positiva, che rende il metile vicino facile da cedere. L'enzima lo sposta sul suo bersaglio e la SAM diventa SAH, che la cellula ricicla in metionina. Il donatore è sempre lo stesso, ma il metile finisce su atomi diversi.",
-        reazioni: [["ASMT", "su un ossigeno: N-acetilserotonina → melatonina", 2], ["PNMT", "su un azoto della catena: noradrenalina → adrenalina", 4], ["HNMT", "su un azoto dell'anello: istamina → metilistamina", 7]]
+        reazioni: [["ASMT", "su un ossigeno: N-acetilserotonina → melatonina", 2], ["PNMT", "su un azoto della catena: noradrenalina → adrenalina", 4], ["HNMT", "su un azoto dell'anello: istamina → metilistamina", 7], ["GAMT", "su un azoto vicino al gruppo amidinico: guanidinoacetato → creatina", 11]]
       },
       {
         nome: "Rame", sottotitolo: "ossigeno senza BH4",
@@ -2603,7 +2780,7 @@
       {
         nome: "Altri aiutanti", sottotitolo: "un solo enzima ciascuno",
         come: "Alcune reazioni del gioco usano cofattori o cosubstrati che compaiono una volta sola: l'acetil-CoA cede un acetile, lo zinco tiene in posizione due molecole di ALA, l'acqua rompe il legame dell'ammide.",
-        reazioni: [["AANAT", "acetil-CoA: serotonina → N-acetilserotonina", 2], ["ALAD", "zinco: 2 ALA → porfobilinogeno", 10], ["Glutaminasi", "acqua: glutammina → glutammato", 6]]
+        reazioni: [["AANAT", "acetil-CoA: serotonina → N-acetilserotonina", 2], ["ALAD", "zinco: 2 ALA → porfobilinogeno", 10], ["Glutaminasi", "acqua: glutammina → glutammato", 6], ["AGAT", "nessun cofattore: arginina + glicina → guanidinoacetato", 11]]
       }
     ];
 
@@ -2625,11 +2802,11 @@
         ]
       },
       {
-        quesito: "La ASMT, la PNMT e la HNMT spostano lo stesso gruppo, preso dalla stessa molecola. Quale?",
+        quesito: "La ASMT, la PNMT, la HNMT e la GAMT spostano lo stesso gruppo, preso dalla stessa molecola. Quale?",
         opzioni: [
-          { testo: "Un metile, dalla SAM", corretta: true, spiegazione: "Il donatore è lo stesso, ma il metile finisce su atomi diversi: un ossigeno nella melatonina, l'azoto della catena nell'adrenalina, un azoto dell'anello nella metilistamina." },
-          { testo: "Un acetile, dall'acetil-CoA", spiegazione: "L'acetil-CoA serve alla AANAT, nella sintesi della melatonina. Le tre metiltransferasi lo dicono già nel nome che cosa trasferiscono." },
-          { testo: "Un gruppo –OH, dall'ossigeno", spiegazione: "Aggiungere –OH è il lavoro delle idrossilasi. Queste tre sono metiltransferasi." }
+          { testo: "Un metile, dalla SAM", corretta: true, spiegazione: "Il donatore è lo stesso, ma il metile finisce su atomi diversi: un ossigeno nella melatonina, l'azoto della catena nell'adrenalina, un azoto dell'anello nella metilistamina, l'azoto vicino al gruppo amidinico nella creatina." },
+          { testo: "Un acetile, dall'acetil-CoA", spiegazione: "L'acetil-CoA serve alla AANAT, nella sintesi della melatonina. Le quattro metiltransferasi lo dicono già nel nome che cosa trasferiscono." },
+          { testo: "Un gruppo –OH, dall'ossigeno", spiegazione: "Aggiungere –OH è il lavoro delle idrossilasi. Queste quattro sono metiltransferasi." }
         ]
       },
       {
@@ -2798,7 +2975,7 @@
     }
 
     // Molecole con un disegno proprio: chinurenina, acido 3-idrossiantranilico, glicina, ALA, porfobilinogeno
-    function disegnaSagoma({ nome, sagoma }) {
+    function disegnaSagoma({ nome, sagoma, con = "succinil-CoA" }) {
       const v = [[30, 0], [15, 26], [-15, 26], [-30, 0], [-15, -26], [15, -26]];
       const interno = (p, q) => {
         const a = p.map(x => x * .78), b = q.map(x => x * .78), d = [b[0] - a[0], b[1] - a[1]];
@@ -2807,6 +2984,17 @@
       const benzene = `<path d="M${v.map(p => p.join(" ")).join("L")}Z ${interno(v[0], v[1])}${interno(v[2], v[3])}${interno(v[4], v[5])}"/>`;
       const doppio = (x1, y1, x2, y2, classe = "") => `<path${classe} d="M${x1 - 2.4} ${y1}V${y2} M${x1 + 2.4} ${y1}V${y2}"/>`;   // C=O verticale
       const verde = ' class="aggiunto"';
+      // Guanidinoacetato e creatina: gruppo amidinico a sinistra, legato all'azoto della glicina
+      const guanidinica = (amidinoVerde, metile) => {
+        const a = amidinoVerde ? verde : "";
+        return `<g transform="translate(30 0)">
+          <path${a} d="M-54-23-72.2-12.5 M-56.4-23V-41 M-51.6-23V-41 M-54-23-35.8-12.5"/>
+          <path d="M-20.2-12.5-2-23 18-11.5"/>
+          <text${a} x="-74.5" y="-3.5" text-anchor="end">H₂N</text><text${a} x="-59" y="-46">NH</text>
+          <text x="-28" y="-3.5" text-anchor="middle">N</text>
+          ${metile ? `<path${verde} d="M-28-2V12"/><text${verde} x="-28" y="28" text-anchor="middle">CH₃</text>` : '<text x="-28" y="11" text-anchor="middle">H</text>'}
+          <text x="20" y="-4">COOH</text></g>`;
+      };
       const corpi = {
         chinurenina: `<g transform="translate(-22 8)">${benzene}
           <path${verde} d="M15-26 26-45"/><text${verde} x="31" y="-49" text-anchor="end">H₂N</text>
@@ -2819,7 +3007,9 @@
         glicina: `<g transform="translate(10 0)">
           <path d="M-4-9 16-21 42-6 64 7"/>${doppio(42, -6, 42, -30)}
           <text x="-6" y="-1" text-anchor="end">H₂N</text><text x="42" y="-36" text-anchor="middle">O</text><text x="66" y="12">OH</text>
-          <text class="piccolo" x="20" y="44" text-anchor="middle">+ succinil-CoA</text></g>`,
+          <text class="piccolo" x="20" y="44" text-anchor="middle">+ ${con}</text></g>`,
+        guanidinoacetato: guanidinica(true, false),
+        creatina: guanidinica(false, true),
         ala: `<g transform="translate(14 0)">
           <path d="M-58-13-40-23-14-8 12-23 38-8 58-20"/>${doppio(-14, -8, -14, 14, verde)}
           <text x="-60" y="-3" text-anchor="end">H₂N</text><text${verde} x="-14" y="27" text-anchor="middle">O</text><text x="60" y="-15">COOH</text></g>`,
@@ -2832,8 +3022,8 @@
       return `<svg viewBox="-78 -91 236 152" role="img" aria-label="Formula di struttura: ${nome}">${corpi[sagoma]}</svg>`;
     }
 
-    function disegnaMolecola({ nome, c5, cooh, acetile, soloAnello, numeri, benzene, oh3, ohBeta, nMetile, chinone, catena, sinistra, sinistraVerde, imidazolo, metileAnello, guanidina, ossidoNitrico, sagoma }) {
-      if (sagoma) return disegnaSagoma({ nome, sagoma });
+    function disegnaMolecola({ nome, c5, cooh, acetile, soloAnello, numeri, benzene, oh3, ohBeta, nMetile, chinone, catena, sinistra, sinistraVerde, imidazolo, metileAnello, guanidina, ossidoNitrico, sagoma, con }) {
+      if (sagoma) return disegnaSagoma({ nome, sagoma, con });
       if (guanidina) return disegnaGuanidina({ nome, guanidina, ossidoNitrico });
       if (imidazolo) return disegnaImidazolo({ nome, cooh, metileAnello });
       if (catena) return disegnaCatena({ nome, sinistra, sinistraVerde, cooh });
