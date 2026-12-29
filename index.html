@@ -2099,10 +2099,15 @@
             ],
             bonus: {
               titolo: "T4 o T3: chi lavora davvero",
-              testo: "La tiroide produce soprattutto T4, ma l'ormone più attivo è la T3. Nei tessuti, enzimi chiamati deiodinasi tolgono uno iodio alla T4 e la trasformano in T3, proprio dove e quando serve. Le deiodinasi contengono selenio, uno degli oligoelementi indispensabili. La levotiroxina, il farmaco più usato quando la tiroide lavora poco, è proprio T4 sintetica: ci pensano poi le deiodinasi.",
+              testo: [
+                "La tiroide produce soprattutto T4, ma l'ormone più attivo è la T3. Nei tessuti, enzimi chiamati deiodinasi tolgono uno iodio alla T4 e la trasformano in T3, proprio dove e quando serve. Le deiodinasi contengono selenio, uno degli oligoelementi indispensabili. La levotiroxina, il farmaco più usato quando la tiroide lavora poco, è proprio T4 sintetica: ci pensano poi le deiodinasi.",
+                "Il selenio entra nelle deiodinasi in un modo sorprendente. Ricordi UGA, il codone di stop? Nell'mRNA delle deiodinasi c'è una sequenza speciale, nella parte finale, che cambia il suo significato: quando il ribosoma incontra UGA non si ferma, ma inserisce la selenocisteina, una cisteina con un atomo di selenio al posto dello zolfo. È chiamata il 21° amminoacido. Se nelle deiodinasi la si sostituisce con una normale cisteina, l'enzima lavora molto peggio."
+              ],
               fonte: [
                 { testo: "Arrojo e Drigo et al., Biochimica et Biophysica Acta, 2013", url: "https://pubmed.ncbi.nlm.nih.gov/22967761/" },
-                { testo: "Köhrle, The deiodinase family: selenoenzymes regulating thyroid hormone availability and action, Cellular and Molecular Life Sciences, 2000", url: "https://pubmed.ncbi.nlm.nih.gov/11215512/" }
+                { testo: "Köhrle, The deiodinase family: selenoenzymes regulating thyroid hormone availability and action, Cellular and Molecular Life Sciences, 2000", url: "https://pubmed.ncbi.nlm.nih.gov/11215512/" },
+                { testo: "St Germain, Galton e Hernandez, Endocrinology, 2009", url: "https://pubmed.ncbi.nlm.nih.gov/19179439/" },
+                { testo: "Gonzalez-Flores et al., The molecular biology of selenocysteine, Biomolecular Concepts, 2013", url: "https://pubmed.ncbi.nlm.nih.gov/25436585/" }
               ]
             }
           },
@@ -2839,6 +2844,10 @@
       selenio: {
         titolo: "Selenio", forme: ["selenio"],
         testo: "È un oligoelemento indispensabile, presente in pesce, uova, carne e cereali. Fa parte di pochi enzimi molto importanti, tra cui le deiodinasi e alcuni enzimi antiossidanti."
+      },
+      selenocisteina: {
+        titolo: "Selenocisteina", forme: ["selenocisteina"],
+        testo: "È la cisteina con un atomo di selenio al posto dello zolfo, ed è chiamata il 21° amminoacido. Non ha un codone tutto suo: il ribosoma la inserisce leggendo UGA, che di solito è un codone di stop, solo negli mRNA che contengono una sequenza speciale."
       },
       levotiroxina: {
         titolo: "Levotiroxina", forme: ["levotiroxina"],
